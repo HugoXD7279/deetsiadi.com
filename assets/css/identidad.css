@@ -1,0 +1,175 @@
+/* Tipografías y colores de las camisetas de la delegación. */
+@font-face{font-family:Nunito;src:url(/assets/fonts/nunito-latin-wght-normal.woff2) format('woff2');font-style:normal;font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url(/assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(/assets/fonts/courier-prime-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root {
+  --ink:#192f4b;
+  --accent:#185d96;
+  --line:#c9e0f0;
+  --sky:#6ea5d8;
+  --paper:linear-gradient(90deg,#699fce17 1px,transparent 1px) center / 32px 32px,
+          linear-gradient(#699fce17 1px,transparent 1px) center / 32px 32px;
+  --text:Nunito,system-ui,sans-serif;
+  --poster:"Bebas Neue",Impact,sans-serif;
+  --typewriter:"Courier Prime",monospace;
+}
+body,body .wp-site-blocks :is(nav,button,p,a,h1,h2,h3,h4,li) {font-family:var(--text)}
+body {font-weight:500}
+header .site-brand .wp-block-site-title a {font-weight:1000;font-size:1.13em;letter-spacing:.025em;line-height:1;color:#283348}
+header .site-brand .wp-block-site-title span {color:#4288c4}
+header .site-brand .wp-block-site-tagline {font-weight:600;line-height:1.25}
+header .site-header nav.wp-block-navigation a.wp-block-navigation-item__content {font-weight:800;letter-spacing:-.02em}
+header .site-header nav a:after {height:4px;bottom:2px;transform:scaleX(0) rotate(-3deg);border-radius:80% 20% 65% 35%}
+header .site-header nav a:is(:hover,[aria-current],:focus-visible,[data-section]):after {transform:scaleX(1) rotate(-3deg)}
+.wp-site-blocks>footer.site-footer-container {background:#f4faff;border-color:var(--line)}
+footer.site-footer-container nav.wp-block-navigation a {font-weight:750}
+footer.site-footer-container .wp-block-social-link {box-shadow:0 3px 0 #17395916}
+footer.site-footer-container nav ul.wp-block-navigation__submenu-container {background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 24px #18477419}
+body:not(.home,.legal,.page-id-49,.page-id-185,.page-id-18,.page-id-165) .wp-site-blocks>main {
+  background:linear-gradient(transparent,white 300px),var(--paper),#e9f6ff;
+}
+body:is(.page-id-49,.page-id-185,.page-id-18,.page-id-165) .wp-site-blocks>main,
+.home .wp-site-blocks>main {background:var(--paper),linear-gradient(118deg,#f5fbff,#d6edfc)}
+main .entry-content :is(h1,h2,h3,h4) {font-weight:900;letter-spacing:-.035em}
+main .entry-content :is(h1,h2,h3,h4) strong {font-weight:inherit}
+body:not(.home) main .entry-content>h1,main .entry-content>.cabecera h1,
+body .visita h2.wp-block-heading {
+  font:400 clamp(44px,5.9vw,82px)/1 var(--poster);
+  font-size:clamp(44px,5.9vw,82px)!important;
+  letter-spacing:.005em;
+}
+body:not(.home) main .entry-content>.cabecera h1 {font-size:clamp(37px,5vw,71px)!important;max-width:16em}
+body .wp-site-blocks main .wp-block-button .wp-block-button__link {
+  font-weight:850;font-size:17px;padding:.7em 1.65em;line-height:1.3;
+  box-shadow:0 4px 0 #103f68;background:var(--accent);border-radius:16px!important;
+}
+body .wp-site-blocks main .wp-block-button .wp-block-button__link:active {transform:translateY(3px);box-shadow:0 1px 0 #103f68}
+main .wp-block-accordion-heading button.wp-block-accordion-heading__toggle {font-weight:800}
+main .wp-block-accordion .wp-block-accordion-heading__toggle-icon {color:var(--accent)}
+main .wp-block-accordion .wp-block-accordion-item.is-open .wp-block-accordion-panel {color:#324e69;line-height:1.7}
+main .wp-block-lightbox-container img,main .wp-lightbox-container img {border-radius:14px}
+.page-id-147 main .entry-content h2 {font-size:clamp(25px,3vw,42px)!important}
+.page-id-147 main .wp-block-column figure img:first-child {outline-color:#cee7f9}
+.page-id-147 main figure+h3.wp-block-heading {font-weight:700}
+body.legal main {padding:clamp(26px,6vw,80px) 25px;line-height:1.75}
+body.legal h1 {font:400 clamp(38px,6vw,62px)/1.1 var(--poster)}
+body.legal h2 {font-weight:900;letter-spacing:-.025em}
+@media (prefers-color-scheme:light) {
+  body.legal {background:linear-gradient(transparent,white 320px),var(--paper),#eff9ff;color:var(--ink)}
+}
+/* Composición original de cada área, con el rótulo Barbra detrás de su ajolote. */
+.sello {display:grid;place-items:center;isolation:isolate;width:clamp(96px,10vw,140px);aspect-ratio:1;flex-shrink:0}
+main .sello img {grid-area:1/1;display:block;width:100%;height:auto;max-height:100%;object-fit:contain;aspect-ratio:1}
+main .sello .rotulo {width:100%;opacity:.83;transform:rotate(-5deg)}
+main .sello .mascota {width:76%;align-self:center;z-index:1;filter:drop-shadow(0 5px 3px #32486725)}
+.sello.comunicaciones .rotulo {transform:rotate(-12deg) translateX(-22%)}
+.sello.comunicaciones .mascota {transform:translateX(10%)}
+.sello.unipersonales .mascota {width:67%}
+.directorio .destino .sello {width:clamp(145px,18vw,235px);display:grid}
+.directorio .destino .sello.actividades .rotulo {transform:scale(1.15) rotate(-5deg)}
+.directorio .destino .sello .mascota {width:69%}
+.directorio .destino .sello.infraestructuras .mascota {width:66%}
+.directorio .destino h2 {font-size:clamp(22px,2.1vw,31px);color:var(--ink);font-weight:900}
+.directorio .destino span:not(.sello) {font:700 17px/1.3 var(--typewriter);text-transform:uppercase;letter-spacing:.04em}
+.page-id-165 .entry-content>.sello {margin:auto;width:min(210px,60%)}
+.page-id-165 .sello img.mascota {width:88%;transform:rotate(-7deg)}
+.page-id-147 .sello {width:clamp(84px,9vw,116px)}
+@media(hover:hover) {
+  .destino:hover .sello .rotulo {transform:rotate(3deg) scale(1.04)}
+  .destino:hover .sello .mascota {transform:translateY(-6%) scale(1.12) rotate(-4deg)}
+}
+/* Inicio */
+.home .entry-content>.portada {
+  width:var(--width);max-width:1320px;margin:clamp(25px,3vw,52px) auto 0;
+  display:grid;grid-template-columns:69% 29%;gap:2%;align-items:center;
+}
+.portada .wp-block-cover {
+  height:auto;aspect-ratio:1.69;border-radius:26px;
+  box-shadow:0 0 0 6px white,0 12px 30px #1449681a;
+}
+.portada .wp-block-cover__inner-container>.wp-block-group {padding:0 5% 4.5%!important}
+.portada .wp-block-cover__inner-container p.wp-block-paragraph {
+  max-width:none;font-size:clamp(32px,4.15vw,62px)!important;letter-spacing:-.045em;line-height:1.03;
+}
+.portada .wp-block-cover__inner-container p.wp-block-paragraph:first-child strong {font-weight:950}
+.portada .wp-block-cover__inner-container p.wp-block-paragraph+p.wp-block-paragraph {
+  margin-top:.5em!important;font-size:clamp(14px,1.3vw,19px)!important;text-wrap:pretty;
+}
+.portada p+p strong {font-weight:600}
+.emblema {position:relative;display:grid;aspect-ratio:1;width:100%;place-items:center;isolation:isolate}
+.emblema>* {grid-area:1/1}
+.emblema .rotulo {display:block;width:72%;height:auto;transform:rotate(4deg)}
+.orbita {position:absolute;width:110%;overflow:visible}
+.despegue {position:relative;width:99%;border:0;background:transparent;cursor:pointer;padding:0;outline-offset:3px;touch-action:manipulation;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.despegue img {display:block;width:100%;height:auto;filter:drop-shadow(0 9px 5px #0f375532);transform:rotate(-8deg)}
+.despegue i {position:absolute;left:50%;top:50%;width:7%;aspect-ratio:1;pointer-events:none;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)}
+.home .entry-content>.nosotros {max-width:1280px;padding-block:clamp(32px,3.8vw,60px)}
+.home .presentacion h2,.home .grados h2 {font:400 clamp(40px,4.4vw,65px)/1 var(--poster);letter-spacing:.008em}
+.presentacion h2:before {display:none}
+.presentacion p {font-size:clamp(17px,1.42vw,21px);line-height:1.6;font-weight:550;letter-spacing:-.01em}
+.home .entry-content>.grados {width:100%;max-width:none;margin:0;padding:clamp(40px,4.5vw,78px) var(--gutter);text-align:center;background:white;border-top:1px solid var(--line)}
+.grados h2 {margin:0 auto}
+.grados ul {display:flex;flex-wrap:wrap;justify-content:center;max-width:1320px;margin:clamp(28px,3vw,48px) auto 0;padding:0;list-style:none;gap:32px 2%}
+.grados li {width:18.4%;margin:0}
+.grados li a {display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:800;font-size:clamp(16px,1.28vw,20px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance;border-radius:20px}
+.grados img {display:block;width:min(100%,182px);height:auto;filter:drop-shadow(0 5px 1px #2446700f)}
+.grados .sigla {display:flex;align-items:center;gap:4px;font:700 16px/1.3 var(--typewriter);letter-spacing:.05em;margin-top:8px;color:#245e98}
+.grados li:nth-child(2) .sigla {color:#a04047}
+.grados li:nth-child(3) .sigla {color:#965600}
+.grados li:nth-child(4) .sigla {color:#146b61}
+.grados li:nth-child(5) .sigla {color:#72539d}
+.grados a:is(:hover,:focus-visible) span:last-child {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:1000px) {
+  .grados li {width:30%}
+  .grados img {max-width:145px}
+  .home .entry-content>.portada {grid-template-columns:71% 27%}
+  .portada .wp-block-cover__inner-container p.wp-block-paragraph:first-child {font-size:clamp(26px,3.8vw,38px)!important}
+  header .site-brand .wp-block-site-title a {font-size:17px}
+}
+@media(max-width:782px) {
+  .directorio .destino .sello {grid-row:span 2;width:100%;margin:0;padding:0;align-self:center;display:grid}
+  .directorio .destino .sello .mascota {grid-row:1;width:77%}
+  .cabecera .sello,.visita .sello {width:90px}
+  .directorio .destino h2 {font-size:clamp(18px,4.9vw,24px)}
+  .directorio .destino span:not(.sello) {font-size:14px}
+  .home .entry-content>.nosotros {padding-bottom:20px}
+  .escuela {max-width:350px}
+}
+@media(max-width:740px) {
+  .portada .wp-block-cover__inner-container p.wp-block-paragraph:first-child {word-break:normal}
+  .home .entry-content>.portada {width:calc(100% - 32px);display:block;position:relative;margin-top:22px}
+  .portada .wp-block-cover {aspect-ratio:auto;box-shadow:0 0 0 4px white,0 8px 18px #204a721a;border-radius:20px}
+  .portada .wp-block-cover__inner-container>.wp-block-group {padding:0 5% 22px!important}
+  .portada .wp-block-cover__inner-container p.wp-block-paragraph:first-child {max-width:65%;font-size:clamp(24px,7vw,39px)!important;text-wrap:balance}
+  .portada .wp-block-cover__inner-container p.wp-block-paragraph+p.wp-block-paragraph {max-width:100%;font-size:clamp(14px,3.8vw,18px)!important}
+  .emblema {position:absolute;width:33%;right:1%;top:calc((100vw - 32px)*.5625 - 17vw)}
+  .emblema .rotulo {filter:drop-shadow(0 0 2px #fff);width:73%}
+  .orbita ellipse {stroke:#d9f4ff}
+  .despegue {width:102%}
+  .presentacion p {font-size:16px}
+  .grados ul {gap:28px 4%}
+  .grados li {width:48%}
+  .grados li a {font-size:clamp(14px,3.75vw,18px);overflow-wrap:anywhere;gap:5px}
+  .grados img {width:min(90%,150px)}
+  .grados .sigla {font-size:14px;margin-top:5px}
+  .page-id-147 main h2 {gap:4px}
+  .page-id-147 main .entry-content h2 {font-size:clamp(21px,6.4vw,32px)!important}
+  body:not(.home) main .entry-content>h1 {font-size:clamp(36px,10vw,54px)!important}
+  body:not(.home) main .entry-content>.cabecera h1 {font-size:clamp(33px,8.5vw,47px)!important}
+}
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes ingravidez {0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-4%) rotate(-3deg)}}
+  @keyframes destello {0%,100%{transform:scale(.7)}55%{transform:scale(1.13) rotate(15deg)}}
+  @keyframes recorrido {to{stroke-dashoffset:-56}}
+  .orbita path {animation:destello 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  .orbita path:nth-of-type(2) {animation-delay:-1.6s}
+  .orbita path:nth-of-type(3) {animation-delay:-.8s}
+  .orbita ellipse {animation:recorrido 7s linear infinite}
+  .despegue img {animation:ingravidez 4s ease-in-out infinite}
+  .grados a img,.grados .sigla svg,.despegue {transition:transform .38s var(--ease)}
+  .grados a:is(:hover,:focus-visible) img {transform:translateY(-6px) scale(1.06) rotate(-5deg)}
+  .grados li:nth-child(even) a:is(:hover,:focus-visible) img {transform:translateY(-6px) scale(1.06) rotate(5deg)}
+  .grados a:is(:hover,:focus-visible) .sigla svg {transform:translate(2px,-2px)}
+  .despegue:is(:hover,:focus-visible) {transform:scale(1.07)}
+}

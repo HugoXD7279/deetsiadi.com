@@ -10,7 +10,7 @@
   --width:min(1280px,100% - var(--gutter)*2);
   --ease:cubic-bezier(.2,.8,.25,1);
 }
-body {color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}
+body {color:var(--ink);font-family:'Nunito',system-ui,sans-serif}
 .wp-site-blocks {padding:0!important;display:flex;flex-direction:column;min-height:100svh}
 .wp-site-blocks>main {width:100%;margin:0 auto!important;flex:1}
 .wp-site-blocks>header {position:relative;z-index:5;background:white;border-bottom:1px solid #dfeaf2}
@@ -34,7 +34,7 @@ header nav a:after {
 header nav.wp-block-navigation a:is(:hover,[aria-current],:focus-visible,[data-section]) {color:var(--accent)}
 header nav a:is(:hover,[aria-current],:focus-visible,[data-section]):after {transform:scaleX(1)}
 body :focus-visible {outline:3px solid #308dd3;outline-offset:4px}
-main :is(h1,h2,h3,h4) {font-family:'DM Sans',system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+main :is(h1,h2,h3,h4) {font-family:'Nunito',system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
 main .entry-content {margin:0 auto}
 main .mascota {display:block;object-fit:contain;pointer-events:none;user-select:none}
 body:not(.home) main {padding:clamp(32px,4vw,70px) var(--gutter) clamp(55px,6vw,105px)}
@@ -50,7 +50,7 @@ main .wp-block-button .wp-block-button__link {
 }
 main .wp-block-button .wp-block-button__link:hover {background:#0d4779;box-shadow:0 6px 16px #22538322}
 main .wp-block-accordion {border-bottom:1px solid var(--line);margin-block-start:0;padding:6px 0}
-main .wp-block-accordion-heading button {font:600 clamp(17px,1.8vw,22px)/1.4 'DM Sans',sans-serif;letter-spacing:-.012em}
+main .wp-block-accordion-heading button {font:600 clamp(17px,1.8vw,22px)/1.4 'Nunito',sans-serif;letter-spacing:-.012em}
 main .wp-block-accordion-heading button:is(:hover,[aria-expanded=true]) {color:var(--accent);text-decoration:none}
 main .wp-block-accordion-panel {padding-bottom:18px}
 
@@ -79,9 +79,6 @@ main .wp-block-accordion-panel {padding-bottom:18px}
   margin-top:12px!important;font-size:clamp(16px,1.43vw,22px)!important;letter-spacing:0;line-height:1.35;
 }
 .portada p+p strong {font-weight:400}
-.vuelo {position:absolute;width:clamp(228px,24vw,365px);right:0;bottom:-4%;z-index:2;pointer-events:none}
-.vuelo svg {display:block;width:100%;height:auto;overflow:visible}
-.vuelo img {position:absolute;inset:0 auto auto 6%;width:61%;transform:rotate(-9deg);filter:drop-shadow(0 6px 5px #042c532b)}
 .home .entry-content>.nosotros {
   width:var(--width);max-width:1210px;display:grid;grid-template-columns:55% 40%;align-items:center;
   gap:5%;margin:0 auto;padding:clamp(38px,3vw,60px) 0;
@@ -103,7 +100,7 @@ body:is(.page-id-49,.page-id-185,.page-id-165) main .entry-content {width:100%}
 .destino+.destino {border-left:1px solid #b6d6ec}
 .destino .mascota {width:clamp(140px,14vw,194px);aspect-ratio:1}
 .destino h2 {font-size:clamp(23px,2vw,31px);margin:0;line-height:1.2}
-.destino span {margin-top:auto;display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:600;font-size:18px;padding:4px}
+.destino span:not(.sello) {margin-top:auto;display:flex;align-items:center;gap:9px;color:var(--accent);font-weight:600;font-size:18px;padding:4px}
 .visita {display:grid;grid-template-columns:44% 56%;align-items:center}
 .visita h2, .page-id-147 main h2 {display:flex;justify-content:center;align-items:center;gap:16px}
 .visita h2 {font-size:clamp(36px,4vw,60px);font-weight:700}
@@ -149,7 +146,6 @@ footer.site-footer-container nav a:hover {color:var(--accent)}
   header nav .is-menu-open .wp-block-navigation__responsive-container-content a.wp-block-navigation-item__content {font-size:clamp(20px,5vw,25px);padding:10px 0;font-weight:600}
   .home .entry-content>.nosotros {width:calc(100% - 2*var(--gutter));grid-template-columns:58% 40%;gap:2%}
   .portada .wp-block-cover__inner-container p.wp-block-paragraph {max-width:76%}
-  .vuelo {width:215px}
   .directorio .destino {padding:0 12px}
   .page-id-147 main .wp-block-columns {gap:22px}
   .page-id-147 main .wp-block-column h3:first-child {min-height:2.6em;display:grid;align-content:center}
@@ -174,7 +170,7 @@ footer.site-footer-container nav a:hover {color:var(--accent)}
   .destino+.destino {border-left:0;border-top:1px solid #b6d6ec}
   .destino .mascota {grid-row:span 2;width:100%;align-self:center}
   .directorio .destino h2 {text-align:left!important;font-size:clamp(19px,5.25vw,24px)}
-  .destino span {margin:0;padding:0;align-self:start;font-size:16px}
+  .destino span:not(.sello) {margin:0;padding:0;align-self:start;font-size:16px}
 }
 @media(max-width:740px) {
   .home .entry-content>.portada {width:calc(100% - 28px)}
@@ -187,10 +183,6 @@ footer.site-footer-container nav a:hover {color:var(--accent)}
   .portada .wp-block-cover__inner-container>.wp-block-group {padding:0 6% 24px!important}
   .portada .wp-block-cover__inner-container p.wp-block-paragraph {max-width:78%;font-size:clamp(26px,7vw,39px)!important;text-wrap:balance}
   .portada .wp-block-cover__inner-container p.wp-block-paragraph+p.wp-block-paragraph {font-size:clamp(14px,3.8vw,18px)!important;max-width:100%;text-wrap:pretty;color:#e3f3ff}
-  .vuelo {top:calc((100vw - 28px)*.5625 - 10vw);width:38%;right:0;bottom:auto}
-  .vuelo svg {opacity:.8}
-  .vuelo img {left:16%;width:73%}
-  .vuelo svg path:first-child {display:none}
   .presentacion p {font-size:16px;margin-top:12px}
   .cabecera {flex-direction:column-reverse;margin-bottom:32px}
   .cabecera h1,main .entry-content>h1 {font-size:clamp(28px,7.8vw,42px)!important}
@@ -203,9 +195,6 @@ footer.site-footer-container nav a:hover {color:var(--accent)}
 /* Animaciones cortas y opcionales. El contenido siempre está disponible sin JS. */
 @media (prefers-reduced-motion:no-preference) {
   @keyframes aparecer {from{opacity:0;transform:translateY(14px)}}
-  @keyframes despegar {from{opacity:0;transform:translateY(12px) rotate(4deg)}}
-  @keyframes flotar {0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-7px) rotate(-6deg)}}
-  @keyframes trazo {from{stroke-dashoffset:-56}}
   @keyframes mostrar {from{opacity:0}}
   @keyframes desplegar {from{opacity:.15;transform:translateY(-5px)}}
   header nav a:after {transition:transform .32s var(--ease)}
@@ -214,9 +203,6 @@ footer.site-footer-container nav a:hover {color:var(--accent)}
   .portada p,.presentacion,body:not(.home) .entry-content>h1,.cabecera,.visita,.directorio .destino {animation:aparecer .6s var(--ease) backwards}
   .portada p+p,.destino:nth-child(2) {animation-delay:.09s}
   .presentacion,.destino:nth-child(3) {animation-delay:.17s}
-  .vuelo {animation:despegar .85s .25s var(--ease) backwards}
-  .vuelo img {animation:flotar 4.8s 1s ease-in-out infinite}
-  .vuelo path:first-child {animation:trazo 5s linear infinite}
   .is-menu-open {animation:mostrar .22s ease-out}
   .is-menu-open li {animation:aparecer .34s var(--ease) backwards}
   .is-menu-open li:nth-child(2n) {animation-delay:.04s}
@@ -233,9 +219,6 @@ footer.site-footer-container nav a:hover {color:var(--accent)}
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 .portada .wp-block-cover {width:100%;margin-inline:0!important}
-@media(min-width:741px) {
-  .vuelo {bottom:-1%;right:1.2%}
-}
 .home main {overflow-x:clip}
 @media(min-width:971px) and (max-width:1090px) {
   header .site-brand .wp-block-site-tagline {max-width:155px}
