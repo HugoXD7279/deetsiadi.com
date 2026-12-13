@@ -1,0 +1,44 @@
+/* La escena se desplaza con la página, sin interceptar la rueda ni el gesto táctil. */
+.home .entry-content>.recorrido,.page-id-18 .entry-content>.recorrido {
+  width:100%;margin:0 auto;max-width:none;position:relative
+}
+.home .recorrido .nosotros {
+  width:var(--width);max-width:1280px;display:grid;grid-template-columns:48% 49%;align-items:center;
+  gap:3%;margin:0 auto;padding-block:clamp(20px,3vw,54px)
+}
+.recorrido .escuela {text-align:center;min-width:0;max-width:625px}
+.plano {position:relative;isolation:isolate}
+.plano canvas {display:block;width:100%}
+.ubicacion {
+  position:absolute;bottom:67%;left:50%;transform:translateX(-50%);background:#ad0b30;
+  text-decoration:none!important;line-height:1.16;color:white!important;white-space:nowrap;
+  border-radius:14px;box-shadow:0 6px 12px #79042720;padding:9px 16px;opacity:0
+}
+.ubicacion strong {display:block;font-size:clamp(16px,1.7vw,23px);font-weight:900}
+.ubicacion span {display:block;margin-top:3px;font-size:clamp(12px,1vw,15px);font-weight:650}
+.ubicacion:hover strong {text-decoration:underline}
+.escuela .localizar {
+  background:transparent;font:800 16px/1.3 Nunito,sans-serif;
+  color:var(--accent);border:0;cursor:pointer;padding:10px 12px;min-height:44px
+}
+.localizar::after {content:"↓";display:inline-block;margin-left:10px}
+.abierta .localizar::after {content:"↑"}
+.localizar:hover {text-decoration:underline;text-underline-offset:4px}
+@media (max-width:782px) {
+  .home .recorrido .nosotros {grid-template-columns:100%;gap:16px;padding:38px 0 25px}
+  .recorrido .escuela {max-width:445px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .page-id-18 .recorrido[style]>.visita {min-height:calc(100svh - 360px)}
+  .recorrido[style]::after {content:"";display:block;height:clamp(350px,70svh,680px)}
+  .recorrido[style]>:first-child {position:sticky;top:var(--top)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .localizar::after {content:none!important}
+}
+.plano canvas {
+  mask-image:radial-gradient(ellipse 66% 68% at center,black 68%,transparent 100%),
+    linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),
+    linear-gradient(transparent,#000 7%,#000 93%,transparent);
+  mask-composite:intersect;
+}

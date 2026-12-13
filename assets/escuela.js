@@ -2,12 +2,19 @@
 // https://www.upv.es/entidades/etsiadi/localizacion-y-planos/
 // Alzados de referencia: https://www.upv.es/plano/imagenes/V_7BG.jpg y V_7EG.jpg
 (() => {
-function escuela(canvas, giro, altura) {
+const clamp=t=>Math.max(0,Math.min(1,t));
+function ease(t) { t=clamp(t); return t*t*(3-2*t); }
+function escuela(canvas, giro, altura, avance) {
+  const abrir=ease(avance/.51), cerca=ease((avance-.39)/.56);
+  const foco=ease((avance-.31)/.24), escala=1+cerca*3.6;
+  giro*=1-abrir;
+  altura=altura*(1-abrir)+cerca*.56;
   const c=canvas.getContext('2d');
   c.setTransform(canvas.width/970,0,0,canvas.height/700,0,0);
+  c.globalAlpha=1;
   c.clearRect(0,0,970,700);
   const cos=Math.cos(giro), sen=Math.sin(giro);
-  const tinta='#27567c', luz='#f3fbff', sombra='#b2daf1', cristal='#93c4e6';
+  const tinta='#27567c', luz='#f3fbff', sombra='#b2daf1';
   // El eje x=0 une el centro del acceso, el patio y la pasarela.
   const frente=-13, fondoHall=94, inicioAlas=frente+fondoHall;
   const largoAlas=590-inicioAlas;
@@ -16,11 +23,16 @@ function escuela(canvas, giro, altura) {
     const X=x*cos-(y-295)*sen, Y=x*sen+(y-295)*cos;
     return [491.5+X*1.035+Y*.50,417.25+(X*.27-Y*.45)*(1+altura)-z];
   }
+  // Centro del despacho V.7B.0.021. La cámara se aproxima sobre la planta real.
+  const [u0,v0]=punto([124.5,358.5,47]);
+  c.translate(485,350+cerca*90);
+  c.scale(escala,escala);
+  c.translate(-485-(u0-485)*cerca,-350-(v0-350)*cerca);
   function linea(vertices, relleno, grosor=0.9, color=tinta) {
     c.beginPath();
     for(const v of vertices) c.lineTo(...punto(v));
     if(relleno) { c.closePath(); c.fillStyle=relleno; c.fill(); }
-    c.lineWidth=grosor; c.strokeStyle=color; c.stroke();
+    c.lineWidth=grosor/Math.sqrt(escala); c.strokeStyle=color; c.stroke();
   }
   function plano(x,y,z,a,b,color,grosor) {
     linea([[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z]],color,grosor);
@@ -29,6 +41,7 @@ function escuela(canvas, giro, altura) {
     linea([[x,y,z],[x+a,y+b,z],[x+a,y+b,z+h],[x,y,z+h]],color,grosor);
   }
   function cuerpo(x,y,z,a,b,h) {
+    if(z===0){z=35;h-=35;}
     pared(x,y,z,a,0,h,luz,1.5);
     pared(x+a,y,z,0,b,h,sombra,1.5);
     plano(x,y,z+h,a,b,'#e1f4ff',1.4);
@@ -40,6 +53,7 @@ function escuela(canvas, giro, altura) {
       const margen=vidrio?1.1:2.55;
       const a=paso-2*margen;
       const X=x+A*(i*paso+margen),Y=y+B*(i*paso+margen);
+      if(!z && j===0) continue;
       const Z=z+j*35+margen;
       const alto=35-2*margen;
       const coord=(d,h)=>[X+A*d,Y+B*d,Z+h];
@@ -75,33 +89,29 @@ function escuela(canvas, giro, altura) {
     const alto=55;
     const cornisa=73;
     cuerpo(-271,frente,0,167,fondoHall,cornisa);
-    pared(-104,frente,0,0,fondo,alto,'#719dbb');
-    pared(-104,18,0,ancho,0,alto,'#39698d');
+    pared(-104,frente,35,0,fondo,alto-35,'#719dbb');
+    pared(-104,18,35,ancho,0,alto-35,'#39698d');
     for(let i=0;i<7;i++) {
       const x=-104+ancho*i/7;
-      pared(x,18,0,2.4,0,alto,'#b8d7e9');
-      linea([[x+16,18,0],[x+16,18,28]],null,.85,luz);
+      pared(x,18,35,2.4,0,alto-35,'#b8d7e9');
     }
-    for(const z of [8,25,32,42,50]) linea([[-104,18,z],[104,18,z]],null,1,sombra);
-    for(let i=0;i<9;i++) plano(-104,-19+i*4,i*.8,ancho,4,luz,.75);
+    for(const z of [42,50]) linea([[-104,18,z],[104,18,z]],null,1,sombra);
     plano(-104,frente,alto,ancho,fondo,'#80a6bd');
     cuerpo(104,frente,0,167,fondoHall,cornisa);
     pared(-104,frente,alto,ancho,0,cornisa-alto,luz);
     plano(-271,frente,cornisa,542,fondoHall,'#e1f4ff',1.45);
     plano(-267,frente+4,cornisa,534,fondoHall-8,'#c7e0f0');
     plano(-265,frente+6,cornisa,530,fondoHall-12,'#e1f4ff');
-    for(let i=1;i<6;i++) {
+    for(let i=3;i<6;i++) {
       const z=cornisa*i/6;
       for(const x of [-271,104]) linea([[x,frente,z],[x+167,frente,z]],null,.52,'#93b7cc');
       linea([[271,frente,z],[271,inicioAlas,z]],null,.52,'#93b7cc');
     }
-    for(const x of [-221,-190,-159]) pared(x,frente,22,3,0,20,'#386680');
     for(const y of [5,48]) {
       pared(271,y,44,0,18,14,'#547fa3');
       linea([[271,y,50],[271,y+18,50]],null,.85,luz);
     }
-    for(const y of [30,39,48]) pared(271,y,13,0,7,10,'#749dbb');
-    linea([[-104,frente,0],[-104,frente,alto],[104,frente,alto],[104,frente,0]],null,2.2);
+    linea([[-104,frente,35],[-104,frente,alto],[104,frente,alto],[104,frente,35]],null,2.2);
   }
   function ala(x,sur) {
     const pisos=sur?5:4;
@@ -128,6 +138,106 @@ function escuela(canvas, giro, altura) {
     }
     cuerpo(x+82,inicioAlas+28,178,44,48,9);
   }
+  // P0, primera página del plano oficial de la escuela. Vista desde el hall.
+  // El patio queda entre las alas. La pasarela cruza antes del despacho.
+  function plantaCero() {
+    const z=35, alto=11*abrir;
+    function sala(x,y,a,b,color) {
+      plano(x,y,z,a,b,color,1.1);
+      if (!alto) return;
+      pared(x,y+b,z,a,0,alto,'#b1d1e6',.72);
+      pared(x,y,z,0,b,alto,'#8eb7d5',.72);
+      linea([[x,y,z+alto],[x,y+b,z+alto],[x+a,y+b,z+alto]],null,2.4,'#f8fcff');
+    }
+    for (const x of [-258,104]) {
+      pared(x,81,0,154,0,z,luz);
+      pared(x+154,81,0,0,509,z,sombra);
+      for(let j=0;j<17;j++) {
+        const y=83+29.85*j;
+        pared(x+154,y,2,0,25.9,30,'#709ec0');
+        for(const h of [10,18,26]) linea([[x+154,y,h],[x+154,y+26,h]],null,.65,'#d7eaf6');
+      }
+      plano(x,81,z,154,509,'#f9fdff',1.2);
+    }
+    plano(-104,318,z,208,27,'#f4fcff');
+    pared(-104,318,0,208,0,z,'#8fbad7');
+    if(abrir>0) {
+      // Aulas exteriores, corredor longitudinal y despachos junto al patio.
+      for(const sur of [false,true]) {
+        const extremos=sur?[81,159,266,373,481,534,590]:[81,159,212,267,322,427,547,590];
+        const xx=sur?165:-258;
+        for(let i=extremos.length-2;i>=0;i--)
+          sala(xx,extremos[i],93,extremos[i+1]-extremos[i],'#daebf6');
+      }
+      const interiores=[81,130,211,266,318,345,372,399,423,452,481,520,590];
+      for(let i=interiores.length-2;i>=0;i--) {
+        const y=interiores[i],l=interiores[i+1]-y;
+        if(y===318) continue;
+        sala(-145,y,41,l,'#deeff9');
+        sala(104,y,41,l,y===345?'#ffebea':'#deeff9');
+      }
+      for(const x of [-145,104]) for(const y of [81,520]) {
+        for(let n=0;n<11;n++) linea([[x+4,y+3+n*3.9,z],[x+36,y+3+n*3.9,z]],null,1,'#86a9c5');
+      }
+      // Las dos puertas de Delegación dan al pasillo del ala sur.
+      for(const y of [345,372]) {
+        pared(145,y,z,0,17,alto,'#b5d5e9',.8);
+        pared(145,y+24,z,0,3,alto,'#b5d5e9',.8);
+      }
+    }
+    for(const x of [-271,104]){
+      pared(x,frente,0,167,0,z,luz,1.4);
+      pared(x+167,frente,0,0,fondoHall,z,sombra);
+      for(const h of [12,24]) linea([[x,frente,h],[x+167,frente,h]],null,.65,'#93b7cc');
+    }
+    for(const x of [-221,-190,-159]) pared(x,frente,22,3,0,13,'#386680');
+    for(const y of [30,39,48]) pared(271,y,13,0,7,10,'#749dbb');
+    pared(-104,18,0,208,0,z,'#39698d');
+    for(let i=0;i<7;i++) {
+      const x=-104+29.714*i;
+      pared(x,18,0,2.4,0,z,'#b8d7e9');
+      linea([[x+16,18,0],[x+16,18,28]],null,.85,luz);
+    }
+    for(const h of [8,25,32]) linea([[-104,18,h],[104,18,h]],null,1,sombra);
+    for(let i=0;i<9;i++) plano(-104,-19+i*4,i*.8,208,4,luz,.75);
+    plano(-271,frente,z,167,fondoHall,'#e1f4ff');
+    plano(104,frente,z,167,fondoHall,'#e1f4ff');
+    plano(-104,18,z,208,63,'#f9fdff');
+    if (abrir>0) {
+      sala(168,frente,103,63,'#c7e4f6');
+      sala(-271,frente,87,72,'#c7e4f6');
+      sala(-184,frente,78,33,'#c7e4f6');
+      c.save();
+      c.globalAlpha=abrir;
+      c.font='bold 22px Nunito, sans-serif';
+      c.textAlign='center';
+      c.fillStyle=tinta;
+      for(const [text,x,y] of [['7B',209,217],['7E',-209,189],['Hall',0,50]]) c.fillText(text,...punto([x,y,z+1]));
+      c.restore();
+    }
+    if(foco>0){
+      c.save();
+      c.globalAlpha=foco;
+      const roof=z+alto+1;
+      pared(104,345,z,41,0,alto,'#b6173c',1,'#9b1539');
+      pared(145,345,z,0,27,alto,'#dd294b',1,'#9b1539');
+      plano(104,345,roof,41,27,'#ff485a',1.6);
+      linea([[104,345,roof],[145,345,roof],[145,372,roof],[104,372,roof],[104,345,roof]],null,1.8,'#a30e32');
+      const [px,py]=punto([124.5,358.5,roof]);
+      c.translate(px,py);
+      const k=(1.7+cerca*.5)/escala;
+      c.scale(k,k);
+      c.fillStyle='#be1034';
+      c.strokeStyle='white';c.lineWidth=3;
+      c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-3,-8,-21,-19,-21,-33);
+      c.arc(0,-33,21,Math.PI,0);c.bezierCurveTo(21,-19,3,-8,0,0);
+      c.fill();c.stroke();
+      c.beginPath();c.arc(0,-33,7,0,Math.PI*2);c.fillStyle='white';c.fill();
+      c.restore();
+    }
+  }
+
+
   c.lineJoin='round';
   c.globalAlpha=.48;
   for(const x of [-258,-104,104,258]) linea([[x,-90,0],[x,678,0]],null,.8);
@@ -135,10 +245,14 @@ function escuela(canvas, giro, altura) {
   c.globalAlpha=1;
   plano(-308,-55,0,615,681,'#d9edf9',.65);
   plano(-258,0,0,516,590,'#c6e7f5');
-  plano(-92,94,0,184,164,'#acd5d9');
+  plano(-92,94,0,184,210,'#acd5d9');
+  plantaCero();
+  if (abrir>=1) return;
+  c.globalAlpha=1-ease((abrir-.35)/.65);
+  c.translate(0,-abrir*322);
   ala(-258,false);
-  cuerpo(-104,264,0,208,29,141);
-  huecos(-104,264,0,7,4,208,false,true);
+  cuerpo(-104,318,0,208,29,141);
+  huecos(-104,318,0,7,4,208,false,true);
   ala(104,true);
   acceso();
   for(const [x,y,texto] of [[-198,inicioAlas+125,'7E'],[183,inicioAlas+125,'7B']]) {
@@ -151,32 +265,65 @@ function escuela(canvas, giro, altura) {
   }
 }
 
-const canvas = document.querySelector('.escuela canvas');
+const canvas=document.querySelector('.escuela canvas');
 if (!canvas) return;
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-let x=0, y=0, targetX=0, targetY=0, frame;
-function draw() {
-  frame=0;
-  if (motion.matches && Math.abs(targetX-x)+Math.abs(targetY-y)>.004) {
-    x+=(targetX-x)*.15;
-    y+=(targetY-y)*.15;
-    frame=requestAnimationFrame(draw);
+const tour=canvas.closest('.recorrido');
+const section=tour.firstElementChild;
+const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+const button=tour.querySelector('.localizar');
+const label=tour.querySelector('.ubicacion');
+let x=0,y=0,tx=0,ty=0,raf=0,start=0,distance=1,manual=true;
+let progress=-1;
+
+function resize(){
+  const margin=(document.documentElement.clientHeight-section.offsetHeight)/2;
+  const naturalTop=tour.getBoundingClientRect().top+scrollY;
+  const top=Math.min(naturalTop,margin,document.documentElement.clientHeight-section.offsetHeight-8);
+  tour.style.setProperty('--top',top+'px');
+  const travel=tour.offsetHeight-section.offsetHeight;
+  start=Math.max(0,naturalTop-top);
+  const available=document.documentElement.scrollHeight-document.documentElement.clientHeight-start;
+  distance=Math.max(1,Math.min(travel,available));
+  progress=-1;
+  request();
+}
+function request(){ if(!raf) raf=requestAnimationFrame(draw); }
+function draw(){
+  raf=0;
+  const p=motion.matches ? clamp((scrollY-start)/distance*1.18) : Number(manual);
+  const moving=motion.matches && Math.abs(tx-x)+Math.abs(ty-y)>.004;
+  if (moving) {
+    x+=(tx-x)*.19;
+    y+=(ty-y)*.19;
+    request();
   } else {
-    x=targetX;
-    y=targetY;
+    if(p===progress && x===tx && y===ty) return;
+    x=tx;y=ty;
   }
-  escuela(canvas, x*.135, y*.12);
+  progress=p;
+  escuela(canvas,x*.135,y*.12,p);
+  const open=p>.84;
+  label.style.opacity=ease((p-.76)/.19);
+  label.inert=!open;
+  tour.classList.toggle('abierta',open);
+  const title=open?'Ver edificio completo':'Ver la delegación';
+  if(button.textContent!==title) button.textContent=title;
+  button.setAttribute('aria-expanded',String(open));
 }
-function aim(a,b) {
-  targetX=a;
-  targetY=b;
-  if (!frame) frame=requestAnimationFrame(draw);
-}
-canvas.addEventListener('pointermove', e => {
-  if (!motion.matches || e.pointerType==='touch') return;
-  aim(2*e.offsetX/canvas.clientWidth-1,2*e.offsetY/canvas.clientHeight-1);
+button.addEventListener('click',()=>{
+  if (!motion.matches) { manual=!manual;request();return; }
+  window.scrollTo({top:Math.max(0,start+(progress>.84?0:distance*.91)),behavior:'smooth'});
 });
-canvas.addEventListener('pointerleave',()=>aim(0,0));
-motion.addEventListener('change',()=>aim(0,0));
-draw();
+canvas.addEventListener('pointermove', e=>{
+  if (!motion.matches || e.pointerType==='touch'||progress>.5) return;
+  tx=2*e.offsetX/canvas.clientWidth-1;ty=2*e.offsetY/canvas.clientHeight-1;
+  request();
+});
+canvas.addEventListener('pointerleave',()=>{tx=ty=0;request()});
+motion.addEventListener('change',()=>{manual=true;tx=ty=0;resize()});
+window.addEventListener('scroll',request,{passive:true});
+window.addEventListener('resize',resize);
+window.addEventListener('load',resize);
+new ResizeObserver(resize).observe(section);
+resize();
 })();
