@@ -37,7 +37,7 @@
       }
     });
     window.addEventListener('resize', () => {
-      if (expanded() && matchMedia('(min-width:600px)').matches) menu(false);
+      if (expanded() && matchMedia('(min-width:971px)').matches) menu(false);
     });
   }
 
@@ -94,4 +94,25 @@
       viewer.showModal();
     });
   }
+})();
+
+// Presenta las fotos y el edificio al entrar en pantalla, una sola vez.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      observer.unobserve(element);
+      if (reduced.matches) continue;
+      element.animate([
+        {opacity:0,transform:'translateY(16px)'},
+        {opacity:1,transform:'translateY(0)'}
+      ], {duration:520, delay:Math.min(order++, 3)*65, easing:'cubic-bezier(.2,.8,.25,1)', fill:'backwards'});
+    }
+  });
+  document.querySelectorAll('.page-id-147 main .wp-block-column:has(figure), .escuela, main .wp-lightbox-container')
+    .forEach(element => observer.observe(element));
 })();
