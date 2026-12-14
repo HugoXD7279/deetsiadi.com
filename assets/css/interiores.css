@@ -363,9 +363,17 @@ input[type=checkbox]{width:16px;height:16px}
 
 .feed .picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .feed .picker select{width:100%;max-width:320px;font-size:16px}
-.feed .picker a,.feed .notice a{min-height:44px;display:inline-flex;align-items:center;gap:4px}
-.feed .notice{margin:0;text-align:right}
-.feed .notice a{font-size:14px;color:var(--accent)}
+.feed .picker a{min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.reader .frame.pending{background:var(--band) url(/assets/oficina/horario.svg) center/80px no-repeat}
+.reader .frame:is(.pending,.unavailable) iframe{opacity:0}
+.reader .frame.unavailable{height:0}
+.feed .notice{margin:0;color:var(--muted)}
+.feed .notice:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .reader iframe{transition:opacity .35s var(--ease)}
+ .reader .frame.pending{animation:waiting-post 1.4s ease-in-out infinite alternate}
+ @keyframes waiting-post{to{background-size:90px}}
+}
 @media(max-width:540px){
  .feed .picker select{padding-inline:6px}
  .feed .picker a{font-size:14px}
