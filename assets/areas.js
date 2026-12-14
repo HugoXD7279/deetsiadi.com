@@ -11,9 +11,29 @@
    destination.querySelector('span').textContent = item.dataset.task;
  }
  if (destination) {
-   for (const item of subjects) {
-     item.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse') display(item)});
-     item.addEventListener('focus',()=>display(item));
+   // Al cruzar otras filas camino del cartel, conservar la consulta elegida.
+   const list=document.querySelector('.kinds');
+   let lastX, pending;
+   function cancelPreview(){
+     clearTimeout(pending);
+     lastX=undefined;
+   }
+   list.addEventListener('pointerleave',cancelPreview);
+   list.addEventListener('pointermove',event=>{
+     if(event.pointerType!=='mouse'||!destination.offsetWidth)return;
+     const item=event.target.closest('a');
+     const headingRight=event.clientX>lastX;
+     lastX=event.clientX;
+     clearTimeout(pending);
+     if(!item||item.classList.contains('chosen'))return;
+     if(headingRight)pending=setTimeout(()=>display(item),150);
+     else display(item);
+   });
+   for(const item of subjects){
+     item.addEventListener('focus',()=>{
+       cancelPreview();
+       display(item);
+     });
    }
    display(subjects[0]);
    return;
