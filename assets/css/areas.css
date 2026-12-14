@@ -136,3 +136,34 @@
 .profile .sheet .inkmark{position:absolute;top:14%;right:5%;width:18%;rotate:11deg;stroke:#18233a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;z-index:3;transition:rotate .4s var(--ease)}
 .profile .sheet:hover .inkmark{rotate:-2deg}
 .people-note .icon{width:.9em;height:.9em}
+
+/* Fichas de las áreas */
+.profile .feature{padding-block:clamp(28px,4vw,64px)}
+.profile .feature h1+p{max-width:42ch!important;text-wrap:pretty}
+.inside .profile .band{padding-block:clamp(28px,3.8vw,56px)}
+.profile .band .split{align-items:center;grid-template-columns:1fr 1fr}
+.profile .band h2{font-size:clamp(28px,3vw,44px)}
+.profile .band .row{padding-block:18px}
+.profile .band .row strong{font-size:clamp(18px,1.55vw,24px)}
+.profile .siblings{padding-block:20px}
+@media(max-width:800px){
+ .profile .band .split{grid-template-columns:1fr;gap:20px}
+ .profile .feature .actions{gap:4px 16px}
+ .profile .feature .actions a{font-size:15px;gap:7px}
+ .profile .feature .actions .pill{padding-inline:14px}
+ .profile .band .row{padding-block:14px}
+ .profile .band h2+p{margin-top:10px}
+ .profile .siblings{padding-block:14px}
+}
+@media(max-width:680px){
+ .profile .feature{padding-block:12px 28px}
+ .profile .feature h1+p{margin-top:10px}
+ .profile .feature .actions{margin-top:16px}
+ .profile .feature .people-note{margin-top:16px}
+}
+@media(max-width:365px){
+ .profile .people-note{gap:10px;font-size:14px}
+ .profile .feature .actions{column-gap:12px}
+ .profile .feature .actions a{font-size:14px}
+ .profile .feature .actions .link .icon{display:none}
+}
