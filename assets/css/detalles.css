@@ -365,7 +365,10 @@
 .bottom:has(.upstairs){padding-block:14px}
 @media(max-width:400px){.upstairs{gap:6px}.campus-sketch{width:94px}.upstairs span{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.upstairs:hover .campus-sketch{transform:translateY(-3px)}.campus-sketch{transition:transform .32s var(--ease)}}
-.people figure:target img{outline:3px solid var(--accent);outline-offset:4px}
+.people figure:target img{outline:2px solid var(--accent);outline-offset:4px}
+.people figure:target,#equipo-deportes:target{scroll-margin-top:clamp(72px,24svh,240px)}
+#equipo-unipersonales{scroll-margin-top:32px}
+#equipo-unipersonales:target,.people:has(#equipo-deportes:target) [id^="equipo-deportes-"] figcaption{color:var(--accent)}
 
 /* Un directorio ilustrado, sin tarjetas. */
 .roll .long-name{font-size:3.3cqw;white-space:nowrap}
