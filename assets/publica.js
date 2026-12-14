@@ -101,6 +101,7 @@ const clean=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim
 const stop=new Set('a al algo con cual cuando como de del el en es esta estan ha hay he la las lo los me mi mis no o para por puedo que quiero se son tengo un una y donde necesito hacer ir ver'.split(' '));
 function tokenize(q){return clean(q).split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w))}
 const catalog=directory.map(([name,url,keywords,art,badge])=>({name,url,art,badge,title:clean(name),tokens:tokenize(name+' '+keywords)}));
+const shortcuts=['taquilla','curriculum','horario','examen','beca','vida','contacto'].map(art=>catalog.find(row=>row.art===art));
 // Mantener el dibujo de cada destino al pasar de accesos rápidos a resultados.
 function illustration({art,url,badge}){
  if(badge)return '/assets/'+badge;
@@ -178,7 +179,7 @@ function filter(){
   &&!words.some(t=>['telefono','correo','email','mail','llamar'].includes(t));
  if(locationQuery&&words.length===1&&['dele','delegacion','deetsiadi'].includes(words[0]))words.push('ubicacion');
  const initial=!words.length||words.every(word=>word.length<2);
- const found=initial?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
+ const found=initial?shortcuts:catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(!found.length||initial);
  const hits=$('#hits');
  hits.classList.toggle('count',!!found.length&&!initial);
@@ -194,6 +195,12 @@ function filter(){
    const showMap=url==='/contacto/'&&locationQuery&&found.length&&!initial;
    const title=!found.length?'Pregúntanos':showMap?'Cómo llegar a la Dele':name;
    const caption=resultTitle(title,initial||found.length<2?[]:words);
+   if(initial&&row.art==='curriculum'){
+     const prefix=document.createElement('span');
+     prefix.className='full-term';
+     prefix.textContent='Evaluación ';
+     caption.replaceChildren(prefix,'Curricular');
+   }
    link.href=showMap?'/contacto/#ubicacion':url;
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
    const use=document.createElementNS(icon.namespaceURI,'use');
@@ -229,7 +236,7 @@ modal.addEventListener('click',e=>{if(e.target===modal){
 const viewport=window.visualViewport;
 function fitSearch(){
  if(!viewport||viewport.scale!==1)return;
- modal.classList.toggle('compact-search',viewport.height<190);
+ modal.classList.toggle('compact-search',viewport.height<280);
  modal.style.setProperty('--visible',viewport.height+'px');
 }
 modal.addEventListener('close',()=>viewport?.removeEventListener('resize',fitSearch));
