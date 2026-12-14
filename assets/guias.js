@@ -21,8 +21,11 @@
      parts[i].classList.toggle('filled',box.checked);
    });
    result.textContent=format(total)+' de 60 ECTS';
-   document.querySelector('.periods').textContent=[...periods]
-    .map(([key,n])=>key+' · '+format(n)).join('     /     ');
+   document.querySelector('.periods').replaceChildren(...Array.from(periods,([key,n])=>{
+     const part=document.createElement('span');
+     part.textContent=key+' '+format(n)+' ECTS';
+     return part;
+   }));
    document.querySelector('#clear').disabled=total===0;
    try {sessionStorage.setItem(key,JSON.stringify(boxes.map(box=>box.checked)))} catch {}
  }

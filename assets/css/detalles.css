@@ -474,3 +474,40 @@
 @media(min-width:1000px){
  .study-list .discipline i{display:grid;grid-template-columns:6em 12em;text-align:left}
 }
+
+/* Fichas de grado */
+.inside .degree-guide .band{padding-block:clamp(24px,3vw,48px)}
+.degree-guide .band h2{font-size:clamp(24px,2.4vw,36px)}
+.degree-guide .facts{margin:24px 0 0;gap:20px 16px}
+.degree-guide .facts dd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.degree-guide .facts small{font:600 14px/1.2 DM,sans-serif}
+.degree-guide .facts dt{margin-top:4px}
+.degree-guide .periods{white-space:normal;display:flex;flex-wrap:wrap;gap:4px 20px;font-variant-numeric:tabular-nums}
+.degree-guide td label{min-height:40px}
+.degree-guide td{padding-block:5px}
+.degree-guide td:not(:nth-child(2)){font-variant-numeric:tabular-nums}
+.degree-guide tbody tr:has(:checked){background:color-mix(in srgb,var(--accent) 10%,transparent)}
+@media(min-width:620px){.degree-guide .facts{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:800px){
+ .degree-guide .mast{padding-block:24px 32px}
+ .degree-guide .facts dt{font-size:15px}
+ .degree-guide .copyhead>p{margin-top:16px!important}
+ .degree-guide .actions{gap:8px 16px}
+ .degree-guide .actions a{font-size:15px}
+ .degree-guide .actions .pill{padding-inline:14px}
+ .degree-guide .split{gap:12px}
+}
+.degree-guide th:first-child{padding-right:10px}
+.degree-guide th:nth-child(3){padding-right:8px}
+.degree-guide th abbr{text-decoration:none}
+@media(max-width:540px){
+ .degree-guide th{letter-spacing:0;font:700 13px/1.2 DM,sans-serif;text-transform:none}
+ .degree-guide .periods{gap:6px 12px;font-size:14px}
+ .degree-guide td label{gap:6px}
+}
+@media(max-width:365px){
+ .degree-guide .actions{gap:8px 12px}
+ .degree-guide .actions a{font-size:14px}
+ .degree-guide .actions .link .icon{display:none}
+ .degree-guide .actions .pill{padding-inline:10px}
+}
