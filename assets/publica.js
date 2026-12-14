@@ -288,6 +288,7 @@ $('#find').onclick=()=>{
  filter();
  fitSearch();
  viewport?.addEventListener('resize',fitSearch);
+ viewport?.addEventListener('scroll',fitSearch);
  modal.showModal();
  query.focus();
 };
@@ -298,10 +299,17 @@ modal.addEventListener('click',e=>{if(e.target===modal){
 const viewport=window.visualViewport;
 function fitSearch(){
  if(!viewport||viewport.scale!==1)return;
+ // Algunos teclados desplazan además el borde superior de la zona visible.
+ modal.style.top=viewport.offsetTop+'px';
  modal.classList.toggle('compact-search',viewport.height<280);
  modal.style.setProperty('--visible',viewport.height+'px');
 }
-modal.addEventListener('close',()=>viewport?.removeEventListener('resize',fitSearch));
+modal.addEventListener('close',()=>{
+ if(modal.open)return;
+ viewport?.removeEventListener('resize',fitSearch);
+ viewport?.removeEventListener('scroll',fitSearch);
+ modal.style.removeProperty('top');
+});
 query.oninput=filter;
 query.onkeydown=e=>{
  if(e.isComposing||e.keyCode===229)return;
