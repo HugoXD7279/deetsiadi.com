@@ -4,7 +4,16 @@
  const box = frame.parentElement;
  const status = document.querySelector('.reader .notice');
  const outside = document.querySelector('#outside');
+ const visits = document.querySelector('#visitas');
  let timer,resizeTimer;
+ // Si la publicación ya quedó arriba, conserva el punto de lectura de la agenda.
+ function updatePreview(change){
+   if(!visits||box.getBoundingClientRect().bottom>0)return change();
+   const top=visits.getBoundingClientRect().top;
+   change();
+   const delta=visits.getBoundingClientRect().top-top;
+   if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+ }
  // El evento load también se dispara si se bloquea el marco.
  window.addEventListener('message',event=>{
    if(event.origin!=='https://www.instagram.com'||event.source!==frame.contentWindow)return;
@@ -18,13 +27,17 @@
      const height=data.details?.height;
      if(!Number.isFinite(height)||height<200||height>2000)return;
      clearTimeout(resizeTimer);
-     resizeTimer=setTimeout(()=>{frame.style.height=Math.ceil(height)+'px'},100);
+     resizeTimer=setTimeout(()=>updatePreview(()=>{frame.style.height=Math.ceil(height)+'px'}),100);
    }
    clearTimeout(timer);
-   box.classList.remove('pending','unavailable');
-   box.removeAttribute('aria-busy');
-   frame.inert=false;
-   status.textContent='';
+   if(box.hasAttribute('aria-busy')||box.classList.contains('unavailable')){
+     updatePreview(()=>{
+       box.classList.remove('pending','unavailable');
+       box.removeAttribute('aria-busy');
+       frame.inert=false;
+       status.textContent='';
+     });
+   }
  });
  function syncPost(){
    const url = 'https://www.instagram.com/' + picker.value + '/';
@@ -47,11 +60,11 @@
      next.src=embed;
      frame.replaceWith(next);
      frame=next;
-     timer=setTimeout(()=>{
+     timer=setTimeout(()=>updatePreview(()=>{
        box.classList.replace('pending','unavailable');
        box.removeAttribute('aria-busy');
        status.textContent='No se ha cargado la vista previa.';
-     },6500);
+     }),6500);
    }
  }
  picker.addEventListener('change', syncPost);
