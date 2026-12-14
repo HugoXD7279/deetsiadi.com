@@ -612,7 +612,7 @@
 .study-list .degree-filter input{grid-area:1/1/2/4;min-width:0;width:100%;height:48px;padding:10px 56px 10px 30px;background:none;border:0;border-radius:4px}
 .study-list #clearCourse{grid-area:1/3}
 .study-list #clearCourse:hover{color:var(--accent)}
-.study-list .degree-filter input:not(:placeholder-shown){padding-right:100px}
+.study-list:not(.single-match) .degree-filter:has(#showAll[hidden]) input:not(:placeholder-shown){padding-right:100px}
 .study-list .degree-filter span{grid-area:1/2;pointer-events:none;justify-self:end;font-variant-numeric:tabular-nums;font-size:14px}
 .study-list .degree-filter:has(#showAll:not([hidden])) span{grid-area:2/1/3/3;justify-self:start}
 .study-list #showAll{grid-area:2/2/3/4;justify-self:end;min-height:44px;font-size:15px}
@@ -647,6 +647,16 @@
  .discipline .orbit{width:min(98%,192px);margin-bottom:12px}
  .discipline .orbit img{width:78%}
  .discipline :is(strong,.short-name){font-size:clamp(15px,4.2vw,17px);margin-bottom:8px;overflow-wrap:anywhere}
+}
+/* Una coincidencia conserva la escala del dibujo y aprovecha la línea para el nombre. */
+.single-match .constellation:not(.short-view){container-type:inline-size}
+.single-match .constellation:not(.short-view) .discipline{
+ --slot:calc((100cqw + var(--gutter)) / var(--count) - var(--gutter));
+ flex-basis:min(100%,360px)
+}
+.single-match .constellation:not(.short-view) .orbit{width:min(calc(var(--slot)*.94),244px)}
+@media(max-width:680px){
+ .single-match .constellation:not(.short-view) .orbit{width:min(calc(var(--slot)*.98),192px)}
 }
 .constellation.short-view{margin-top:12px;row-gap:16px;--count:1}
 .short-view .discipline{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;text-align:left;max-width:380px;text-wrap:pretty}

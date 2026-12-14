@@ -348,6 +348,7 @@ if(courseFilter){
    const item=catalog.find(entry=>entry.url===row.getAttribute('href'));
    return {row,code:clean(row.querySelector('small span').textContent),tokens:tokenize(row.textContent).concat(item?.tokens||[])};
  });
+ const list=bar.closest('.study-list'),status=bar.querySelector('[role=status]');
  const updateCourses=()=>{
   clearCourse.hidden=!courseFilter.value;
   const words=courseTerms(courseFilter.value).filter(t=>t!=='upv'&&t!=='etsiadi').slice(0,12);
@@ -359,7 +360,9 @@ if(courseFilter){
   entries.forEach(entry=>entry.row.hidden=!matches.includes(entry));
   const size=matches.length;
   $('#showAll').hidden=!!size;
-  bar.querySelector('[role=status]').textContent=!words.length?'':size?size+' de '+rows.length:'Sin resultados';
+  list.classList.toggle('single-match',size===1);
+  status.classList.toggle('sr',size===1);
+  status.textContent=!words.length?'':size?size+' de '+rows.length:'Sin resultados';
  };
  const clearCourse=addClearButton(courseFilter,'clearCourse',updateCourses);
  // Ajustar solo cuando el teclado ocupa parte de la pantalla, sin interferir con el zoom.
