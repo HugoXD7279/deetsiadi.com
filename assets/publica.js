@@ -53,11 +53,11 @@ const directory=[
  ["Área de Política Universitaria", "/areas/politica/", "junta propuestas representante comisión gobierno política Llevar una propuesta a la Junta"],
  ["Área de Unipersonales", "/areas/unipersonales/", "participar unirme equipo colaborar secretaría delegado apuntar apuntarme colaborar ayudar participar ayudaros mano entrar venir coordinación Unirme a la Dele"],
  ['Grados y notas de corte','/grados/','grado comparar plazas créditos estudios'],
- ['Ingeniería Aeroespacial','/grados/ingenieria-aeroespacial/','gia grado aero'],
- ['Ingeniería en Diseño Industrial y Desarrollo de Productos','/grados/diseno-industrial-desarrollo-productos/','gididp grado'],
- ['Ingeniería Eléctrica','/grados/ingenieria-electrica/','giel grado'],
- ['Ingeniería Electrónica Industrial y Automática','/grados/ingenieria-electronica-industrial-automatica/','gieia grado'],
- ['Ingeniería Mecánica','/grados/ingenieria-mecanica/','gim grado'],
+ ['Ingeniería Aeroespacial','/grados/ingenieria-aeroespacial/','gia grado aero',null,'grados/gia.webp'],
+ ['Ingeniería en Diseño Industrial y Desarrollo de Productos','/grados/diseno-industrial-desarrollo-productos/','gididp grado',null,'grados/gididp.webp'],
+ ['Ingeniería Eléctrica','/grados/ingenieria-electrica/','giel grado',null,'grados/giel.webp'],
+ ['Ingeniería Electrónica Industrial y Automática','/grados/ingenieria-electronica-industrial-automatica/','gieia grado',null,'grados/gieia.webp'],
+ ['Ingeniería Mecánica','/grados/ingenieria-mecanica/','gim grado',null,'grados/gim.webp'],
  ['Másteres','/masteres/','master masters posgrado'],
  ...[
    ['muiaero','Aeronáutica','ingeniería'],
@@ -69,7 +69,7 @@ const directory=[
    ['muimeca','Mecatrónica','ingeniería'],
    ['muim','Mantenimiento','ingeniería'],
    ['muime','Movilidad eléctrica','ingeniería']
- ].map(([code,title,terms])=>['Máster en '+title,'https://www.upv.es/estudios/master/'+code+'/',code+' '+terms]),
+ ].map(([code,title,terms])=>['Máster en '+title,'https://www.upv.es/estudios/master/'+code+'/',code+' '+terms,null,'masteres/'+code+'.webp']),
  ['Trámites y herramientas','/herramientas/','gestiones documentos'],
  ['Vida universitaria','/actividades-2/','campus servicios'],
  ['Preguntas frecuentes','/preguntas-frecuentes/','dudas faq incidencias problemas'],
@@ -84,7 +84,17 @@ modal.prepend($('#find svg').cloneNode(true));
 const clean=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const stop=new Set('a al algo con cual cuando como de del el en es esta estan ha hay he la las lo los me mi mis no o para por puedo que quiero se son tengo un una y donde necesito hacer ir ver'.split(' '));
 function tokenize(q){return clean(q).split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w))}
-const catalog=directory.map(([name,url,keywords,art])=>({name,url,art,title:clean(name),tokens:tokenize(name+' '+keywords)}));
+const catalog=directory.map(([name,url,keywords,art,badge])=>({name,url,art,badge,title:clean(name),tokens:tokenize(name+' '+keywords)}));
+// Mantener el dibujo de cada destino al pasar de accesos rápidos a resultados.
+function illustration({art,url,badge}){
+ if(badge)return '/assets/'+badge;
+ if(art)return '/assets/oficina/'+art+'.svg';
+ if(url.startsWith('/areas/'))return '/assets/mascotas/'+(url.split('/')[2]||'general')+'.webp';
+ const section=url.split('/')[1];
+ const file=({grados:'grados',masteres:'masteres',herramientas:'tramites','preguntas-frecuentes':'dudas',
+  'actividades-2':url.includes('/deportes/')?'deporte':'vida','equipo-nuevo':'contacto',privacidad:'tramites'})[section];
+ return '/assets/oficina/'+(file||'estudios')+'.svg';
+}
 function near(a,b){
  if(a.length<5||Math.abs(a.length-b.length)>1)return false;
  let i=0;
@@ -119,8 +129,16 @@ function filter(){
  const initial=!words.length||words.every(word=>word.length<2);
  const found=initial?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(!found.length||(initial&&!!q));
- $('#hits').textContent=initial?'':!found.length?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
- results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(({name,url,art})=>{
+ const hits=$('#hits');
+ hits.classList.toggle('count',!!found.length&&!initial);
+ hits.replaceChildren();
+ if(!initial){
+   const label=document.createElement('span');
+   label.textContent=!found.length?'Sin resultados':found.length===1?'1 resultado':found.length+' resultados';
+   hits.append(label);
+ }
+ results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(row=>{
+   const {name,url}=row;
    const link=document.createElement('a'),caption=document.createElement('span');
    caption.textContent=name;
    link.href=url;
@@ -130,13 +148,11 @@ function filter(){
    icon.setAttribute('aria-hidden','true');
    use.setAttribute('href',link.origin===location.origin?'#i-right':'#i-ext');
    icon.append(use);
-   if(initial&&art){
-     const drawing=new Image(36,36);
-     drawing.alt='';
-     drawing.src='/assets/oficina/'+art+'.svg';
-     link.append(drawing);
-   }
-   link.append(caption,icon);
+   const drawing=new Image(36,36);
+   drawing.alt='';
+   drawing.loading='lazy';
+   drawing.src=illustration(row);
+   link.append(drawing,caption,icon);
    return link;
  }));
  results.scrollTop=0;

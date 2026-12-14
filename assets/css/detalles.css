@@ -179,7 +179,12 @@
 #searchBox:has(#query:focus) #hits{border-color:var(--accent)}
 #results{grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain}
 #results a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 8px;min-height:46px;font:500 17px/1.25 DM,sans-serif;letter-spacing:-.02em;border-radius:10px}
-#hits:empty{padding:0 0 6px}
+#hits:empty,#hits.count{padding:0 0 6px}
+#hits.count span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#results img{object-fit:contain}
+@media(hover:hover){
+ #results a:not(:hover,:focus-visible) use[href="#i-right"]{visibility:hidden}
+}
 #results img{flex:none;filter:drop-shadow(0 1px 0 #fff8)}
 #results a:has(img){justify-content:start;padding-block:6px;gap:12px}
 #results .icon{margin-left:auto;flex:none;width:17px;color:var(--accent)}
