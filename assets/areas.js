@@ -61,12 +61,25 @@
      dialog.scrollTop+=field.top-frame.top-Math.max(8,Math.min(52,frame.height-field.height-12));
    }
  }
+ const actionLabel=trigger.lastChild;
+ const defaultLabel=actionLabel.textContent;
+ let opener=trigger;
+ const resume=()=>reason.selectedIndex>0&&text.value.trim()!=='';
  dialog.addEventListener('close',()=>{
+   if(dialog.open)return;
    viewport?.removeEventListener('resize',fitLetter);
    viewport?.removeEventListener('scroll',fitLetter);
+   actionLabel.textContent=resume()?' Retomar borrador':defaultLabel;
+   opener.focus({preventScroll:true});
  });
- function open() {
+ function restore(){
+   text.value=drafts.get(reason.value)||'';
    update();
+ }
+ function open(index,source=trigger) {
+   opener=source;
+   reason.selectedIndex=index;
+   restore();
    dialog.showModal();
    dialog.scrollTop=0;
    reason.focus({preventScroll:true});
@@ -74,11 +87,24 @@
    viewport?.addEventListener('resize',fitLetter);
    viewport?.addEventListener('scroll',fitLetter);
  }
- trigger.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();open()}});
- reason.onchange=()=>{
-   text.value=drafts.get(reason.value)||'';
-   update();
- };
+ function bind(link,getIndex){
+   link.setAttribute('aria-haspopup','dialog');
+   link.addEventListener('click',e=>{
+     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+     e.preventDefault();
+     open(getIndex(),link);
+   });
+ }
+ bind(trigger,()=>resume()?reason.selectedIndex:0);
+ // Las consultas de la misma área comparten los borradores sin recargar la página.
+ for(const link of document.querySelectorAll('.inline-note[href]')){
+   const url=new URL(link.href);
+   const index=Number(url.searchParams.get('consulta'))-1;
+   if(url.origin===location.origin&&url.pathname===location.pathname&&reason.options[index]){
+     bind(link,()=>index);
+   }
+ }
+ reason.onchange=restore;
  start.onclick=()=>{
    if(text.value.trim())return;
    text.value='Hola, Dele:\n\n'+reason.selectedOptions[0].dataset.start+'\n\n¡Gracias!';
@@ -110,8 +136,9 @@
  const query=new URLSearchParams(location.search);
  const selected=Number(query.get('consulta'));
  if(Number.isInteger(selected)&&selected>0&&selected<=reason.options.length){
-   reason.selectedIndex=selected-1;
-   history.replaceState(null,'',location.pathname);
-   open();
+   query.delete('consulta');
+   const params=query.toString();
+   history.replaceState(null,'',location.pathname+(params?'?'+params:'')+location.hash);
+   open(selected-1);
  }
 })();
