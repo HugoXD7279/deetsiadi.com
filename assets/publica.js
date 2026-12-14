@@ -154,6 +154,12 @@ function fitSearch(){
 modal.addEventListener('close',()=>viewport?.removeEventListener('resize',fitSearch));
 query.oninput=filter;
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&results.dataset.empty==='false')results.firstElementChild?.click();if(e.key==='ArrowDown'){e.preventDefault();results.firstElementChild?.focus()}};
+// El navegador puede resolver un enlace de la misma página sin descargarla.
+results.addEventListener('click',e=>{
+ const link=e.target.closest('a');
+ if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ if(link.origin===location.origin)modal.close();
+});
 results.addEventListener('keydown',e=>{
  if(e.key==='ArrowDown'){e.preventDefault();e.target.nextElementSibling?.focus()}
  if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling||query).focus()}
