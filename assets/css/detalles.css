@@ -546,8 +546,18 @@
  .top #nav a:after{content:'';width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
  .top #nav a:hover:after,.top #nav a:focus-visible:after{translate:2px}
  .top #nav a:focus-visible{outline-offset:-2px}
+ body:has(.top #nav.open){overflow:hidden}
+ .top:has(#nav.open)::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(3px)
+ }
  .top #nav.open{padding:8px 18px;max-height:calc(100dvh - 92px)}
  .top #nav a{white-space:normal;padding:11px 6px}
+}
+@media(max-width:1059px) and (prefers-reduced-motion:no-preference){
+ .top:has(#nav.open)::before{animation:menu-shade .22s var(--ease)}
+ .top #nav.open{animation-duration:.26s}
+ @keyframes menu-shade{from{opacity:0}}
 }
 @media(max-width:359px){
  .wrap.top{width:calc(100% - 32px)}
