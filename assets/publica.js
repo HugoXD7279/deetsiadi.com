@@ -35,7 +35,15 @@ const directory=[
  ['Actividades e Instagram','/actividades-2/actividades/','eventos agenda cine truc insta calendario'],
  ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail'],
  ['Deportes y Trofeo UPV','/actividades-2/deportes/','selección pruebas equipos fútbol baloncesto voleibol'],
- ['Equipo y áreas','/equipo-nuevo/','delegados coordinadores académicas comunicaciones política universitaria'],
+ ['Equipo 2025/26','/equipo-nuevo/','delegados coordinadores archivo'],
+ ['Áreas de la Dele','/areas/','equipo contactar participar'],
+ ["Área de Académicas", "/areas/academicas/", "examen revision nota profesor incidencia guía docente notas Revisar un examen"],
+ ["Área de Infraestructuras", "/areas/infraestructuras/", "aulas avería instalaciones llave llave rota batas Pedir una taquilla"],
+ ["Área de Actividades", "/areas/actividades/", "evento taller inscripciones cine torneo fiesta proponer plan Proponer un plan"],
+ ["Área de Deportes", "/areas/deportes/", "competir equipos entrenamiento partido deporte prueba selección Jugar con la Escuela"],
+ ["Área de Comunicaciones", "/areas/comunicaciones/", "cartel redes instagram difundir publicar aviso comunicación Difundir un evento"],
+ ["Área de Política Universitaria", "/areas/politica/", "junta propuestas representante comisión gobierno política Llevar una propuesta a la Junta"],
+ ["Área de Unipersonales", "/areas/unipersonales/", "participar unirme equipo colaborar secretaría delegado voluntario coordinación Unirme a la Dele"],
  ['Aulas y planos de la ETSIADI','/etsiadi/','escuela edificios horarios estudios campus secretaría tfg prácticas polilabs'],
  ['Grados y notas de corte','/grados/','comparar plazas créditos estudios'],
  ['Ingeniería Aeroespacial','/grados/ingenieria-aeroespacial/','gia grado aero'],
@@ -54,9 +62,9 @@ const modal=$('#searchBox'),query=$('#query'),results=$('#results');
 const clean=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 function filter(){
  const q=clean(query.value);
- const found=q?directory.filter(([name,,words])=>q.split(/\s+/).every(w=>clean(name+' '+words).includes(w))):directory.slice(0,7);
+ const found=q?directory.filter(([name,,words])=>q.split(/\s+/).every(w=>['la','de','las','el','un','una','al','a','para','del','los','en'].includes(w)||clean(name+' '+words).includes(w))):directory.slice(0,7);
  $('#hits').textContent=!q?'Accesos frecuentes':found.length===0?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
- results.replaceChildren(...(found.length?found:[directory[6]]).map(([name,url])=>{
+ results.replaceChildren(...(found.length?found:[directory.find(item=>item[1]==="/contacto/")]).map(([name,url])=>{
    const link=document.createElement('a');link.textContent=name;link.href=url;return link;
  }));
 }
@@ -73,8 +81,41 @@ results.addEventListener('keydown',e=>{
 document.addEventListener('keydown',e=>{
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#find').click()}
 });
+const courseFilter=$('#filter');
+if(courseFilter){
+ const rows=all('.discipline');
+ const updateCourses=()=>{
+  const text=clean(courseFilter.value);
+  rows.forEach(row=>row.hidden=!clean(row.textContent).includes(text));
+  const size=rows.filter(row=>!row.hidden).length;
+  $('.degree-filter [role=status]').textContent=size?size+' de '+rows.length:'Sin resultados';
+ };
+ $('.degree-filter').hidden=false;
+ courseFilter.oninput=updateCourses;
+ window.addEventListener('pageshow',updateCourses);
+ updateCourses();
+}
+const copyEmail=$('.copyEmail');
+if(copyEmail) copyEmail.onclick=async()=>{
+ const address=copyEmail.previousElementSibling;
+ try{
+  await navigator.clipboard.writeText(address.textContent);
+  copyEmail.textContent='Copiado';
+  copyEmail.nextElementSibling.textContent='Dirección copiada';
+ }catch{
+  const range=document.createRange();range.selectNodeContents(address);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  copyEmail.nextElementSibling.textContent='Copia la dirección seleccionada';
+ }
+};
+if(location.pathname==='/equipo-nuevo/'){
+ const target=$('.people a[href="/areas/'+location.hash.slice(1).replace(/[^a-z]/g,'')+'/"]');
+ if(target) location.replace(target.href);
+}
+
+
 if(location.pathname==='/'){
- const oldLinks={equipo:'equipo-nuevo/',vida:'actividades-2/actividades/',dudas:'preguntas-frecuentes/',herramientas:'herramientas/',contacto:'contacto/',masters:'masteres/',actividades:'actividades-2/actividades/',deportes:'actividades-2/deportes/',infraestructuras:'actividades-2/taquillas/',comunicaciones:'equipo-nuevo/',academicas:'equipo-nuevo/',politica:'equipo-nuevo/',unipersonales:'equipo-nuevo/'};
+ const oldLinks={"equipo": "areas/", "areas": "areas/", "vida": "actividades-2/actividades/", "dudas": "preguntas-frecuentes/", "herramientas": "herramientas/", "contacto": "contacto/", "masters": "masteres/", "academicas": "areas/academicas/", "infraestructuras": "areas/infraestructuras/", "actividades": "areas/actividades/", "deportes": "areas/deportes/", "comunicaciones": "areas/comunicaciones/", "politica": "areas/politica/", "unipersonales": "areas/unipersonales/"};
  const destination=oldLinks[location.hash.slice(1)];if(typeof destination==='string')location.replace('/'+destination);
 }
 

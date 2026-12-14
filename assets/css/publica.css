@@ -219,3 +219,47 @@ dialog form{font-size:1.2rem;font-weight:700}dialog button{width:40px;height:40p
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:appear .24s var(--ease)}}
 .quick>.wave{width:100%;height:clamp(24px,4.5vw,72px);color:var(--band)}
 html:not([data-theme=light]) .quick img{filter:drop-shadow(0 1px 3px #ffffff38)}
+
+/* Servicios y consultas de la Delegación */
+.object{filter:drop-shadow(0 2px 0 #fff6dd) drop-shadow(2px 0 0 #fff6dd) drop-shadow(-2px -1px 0 #fff6dd) drop-shadow(0 6px 5px #07132820)}
+.quick .object{width:clamp(34px,3.2vw,48px);transform:rotate(-5deg);filter:drop-shadow(0 1px 0 #fff4dc) drop-shadow(1px 0 0 #fff4dc) drop-shadow(-1px -1px 0 #fff4dc)!important}
+.quick .wrap{padding-top:18px}
+.quick a:hover .object{transform:translateY(-3px) rotate(5deg)}
+.quick .wrap a{gap:11px}
+.who,.bulletin{display:grid;align-items:center;padding-block:clamp(56px,6.6vw,104px);grid-template-columns:4fr 8fr;gap:40px}
+.who h2{display:block;font-size:clamp(66px,7vw,100px);line-height:.96;margin-bottom:36px}
+.who h2 em{font-size:.92em;left:.12em}
+.who .link{color:var(--pink)}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
+.tasks a,.kinds a{display:flex;position:relative;align-items:center;gap:16px;border-bottom:1px solid var(--rule);padding:16px 0;transition:color .25s,transform .28s var(--ease)}
+.tasks img,.kinds img{width:clamp(54px,4.8vw,76px);height:auto;flex:none;transition:transform .32s var(--ease)}
+.tasks a span,.kinds a span{display:flex;flex-direction:column;gap:4px;line-height:1.21;flex:1}
+.tasks strong{font:700 clamp(12px,1vw,15px)/1.2 CourierP,monospace;text-transform:uppercase;letter-spacing:.025em;color:var(--inkArea)}
+.tasks small{order:-1;font-size:clamp(18px,1.52vw,22px);letter-spacing:-.03em}
+.tasks .right,.kinds .right{width:20px;margin-left:auto;flex-shrink:0}
+.tasks a:is(:hover,:focus-visible) .right,.kinds a:is(:hover,:focus-visible) .right{transform:translateX(4px)}
+.tasks a:is(:hover,:focus-visible) img,.kinds a:is(:hover,:focus-visible) img{transform:translateY(-4px) rotate(-8deg)}
+.tasks a:last-child{grid-column:span 2}
+[data-theme=light] .tasks strong{color:var(--blue)}
+.home #ubicacion .map-section{padding-block:clamp(40px,5vw,80px)}
+.home .degrees{padding-block:clamp(48px,6vw,84px)}
+.bulletin{border-top:1px solid var(--rule);grid-template-columns:1fr auto;padding-block:clamp(36px,4vw,64px)}
+.bulletin h2{font-size:clamp(42px,5.4vw,76px)}.bulletin .pill{margin-top:24px}
+.bulletin img{width:clamp(145px,19vw,256px);margin-right:6vw;transform:rotate(-8deg)}
+@media(max-width:1100px){
+ .who{grid-template-columns:1fr;gap:24px}
+ .who>div{display:grid;grid-template-columns:1fr auto;align-items:end}
+ .who .micro{grid-column:1/-1}.who h2{margin-bottom:4px;font-size:58px}.who br{display:none}
+}
+@media(max-width:720px){
+ .who{padding-block:40px}
+ .who .micro{display:none}.who>div{display:block}.who h2{font-size:48px;margin:0 0 8px}
+ .who .link{min-height:36px}.who{gap:8px}
+ .tasks{display:block}.tasks a{padding:10px 0;gap:14px}.tasks small{font-size:17px}
+ .tasks img{width:49px}.tasks strong{font-size:12px}
+ .bulletin{gap:8px}.bulletin img{width:24vw;margin:0}
+ .quick .wrap a{gap:8px}.quick .object{width:32px}
+ .quick .wrap{padding-top:6px;gap:0 18px}.quick a{min-height:56px}
+}
+@media(max-width:365px){.quick .object{width:26px}.quick .wrap{gap:0 8px}.quick .wrap a{gap:6px}.who h2{font-size:41px}}
+@media(prefers-reduced-motion:no-preference){.bulletin .object{animation:float 4.2s ease-in-out 2}}
