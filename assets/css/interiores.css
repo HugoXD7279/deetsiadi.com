@@ -242,10 +242,15 @@ input[type=checkbox]{width:16px;height:16px}
  .service .actions{column-gap:12px}
  .service .actions a{font-size:14px}
 }
-.curricular .detail strong{color:var(--ink)}
+.thresholds{margin:0}
+.thresholds>div,.curricular .official a{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;min-height:48px;padding-block:10px}
+.thresholds>div+div,.curricular .official a+a{border-top:1px solid var(--rule)}
+.thresholds dt{color:var(--muted);text-wrap:balance}
+.thresholds dd{margin:0;color:var(--accent);font-weight:700;font-size:1.2em;white-space:nowrap}
+.curricular .official a{flex-wrap:wrap;align-items:center;font-weight:700}
+.curricular .official span{font-weight:500;text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
 .curricular summary{font-size:clamp(17px,1.45vw,22px);padding-block:18px}
 .curricular .split .detail p{margin-block:0 12px}
-.curricular .detail a{display:inline-block}
 @media(max-width:800px){
  .curricular .mast h1 em{display:block;width:fit-content}
  .curricular .split{gap:16px}
