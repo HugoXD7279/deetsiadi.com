@@ -209,18 +209,39 @@ if(courseFilter){
  updateCourses();
 }
 const copyEmail=$('.copyEmail');
-if(copyEmail) copyEmail.onclick=async()=>{
+if(copyEmail){
  const address=copyEmail.previousElementSibling;
- try{
-  await navigator.clipboard.writeText(address.textContent);
-  copyEmail.textContent='Copiado';
-  copyEmail.nextElementSibling.textContent='Dirección copiada';
- }catch{
-  const range=document.createRange();range.selectNodeContents(address);
-  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-  copyEmail.nextElementSibling.textContent='Copia la dirección seleccionada';
+ const status=copyEmail.nextElementSibling;
+ let reset;
+ function clearNotice(){
+  clearTimeout(reset);
+  copyEmail.textContent='Copiar';
+  status.classList.add('sr');
+  status.textContent='';
  }
-};
+ copyEmail.onclick=async()=>{
+  if(copyEmail.ariaBusy==='true')return;
+  clearNotice();
+  copyEmail.setAttribute('aria-busy','true');
+  try{
+   await navigator.clipboard.writeText(address.textContent);
+   copyEmail.textContent='Copiado';
+   status.textContent='Dirección copiada';
+   reset=setTimeout(clearNotice,2200);
+  }catch{
+   const range=document.createRange();
+   range.selectNodeContents(address);
+   const selection=window.getSelection();
+   selection?.removeAllRanges();
+   selection?.addRange(range);
+   status.classList.remove('sr');
+   status.textContent='No se pudo copiar. Copia el correo manualmente.';
+  }finally{
+   copyEmail.removeAttribute('aria-busy');
+  }
+ };
+ window.addEventListener('pagehide',clearNotice);
+}
 if(location.pathname==='/equipo-nuevo/'){
  const target=$('.people a[href="/areas/'+location.hash.slice(1).replace(/[^a-z]/g,'')+'/"]');
  if(target) location.replace(target.href);

@@ -139,7 +139,7 @@ input[type=checkbox]{width:16px;height:16px}
 .inside .miniart .object{width:78%}
 .handoff,.byline,.degree-filter{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
 .handoff{border-top:1px solid var(--rule);padding-block:24px;justify-content:space-between;font-size:clamp(18px,1.7vw,25px);font-weight:700;letter-spacing:-.038em}
-.handoff .link,.copyEmail,.people a{color:var(--accent)}.copyEmail{min-height:40px}
+.handoff .link,.copyEmail,.people a{color:var(--accent)}.copyEmail{min-height:44px;min-width:4.5em}
 .byline{margin-top:16px;gap:6px 20px;font-size:16px}
 .byline a{text-decoration:underline;text-underline-offset:5px}
 .degree-filter{margin-block:24px 12px}.degree-filter input{color:var(--ink);background:var(--bg);padding:14px 20px;border-radius:28px;border:1px solid var(--rule);width:min(100%,436px);font:500 16px DM}
@@ -173,7 +173,8 @@ input[type=checkbox]{width:16px;height:16px}
 .visit .planet{position:absolute;width:18%;right:3%;top:-2%}
 .inside .visit .copyhead h1{font-size:clamp(34px,9vw,66px);min-height:0;max-width:76%}
 .visit .copyhead>p{margin-top:16px!important}
-.visit .byline{gap:4px 16px;margin-top:8px;flex-wrap:nowrap;font-size:clamp(14px,4vw,17px)}
+.visit .byline [role=status]:not(.sr){flex-basis:100%;font-size:14px;color:var(--muted)}
+.visit .byline{gap:4px 12px;margin-top:8px;font-size:clamp(14px,4vw,17px)}
 .visit .actions{gap:8px 18px;margin-top:16px}
 .visit .actions .link,.visit .actions .pill{font-size:clamp(14px,3.8vw,18px);gap:6px}
 .visit .actions .pill{padding:10px 16px;min-height:44px}
