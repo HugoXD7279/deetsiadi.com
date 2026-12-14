@@ -30,9 +30,17 @@ const directory=[
  ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donación llave candado taquilla recoger renovar llaves','taquilla'],
  ['Evaluación curricular','/herramientas/evaluacion-curricular/','simulador media compensar notas bloque curricular exc requisitos currículum curriculum','curriculum'],
  ['Becas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca ayudas','beca'],
- ['Horarios','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo clases horario clase upv clase','horario'],
+ ['Horarios','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo subgrupo prácticas clases horario clase upv clase','horario'],
  ['Exámenes','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen upv fechas','examen'],
- ['Actividades','/actividades-2/actividades/','eventos agenda cine truc insta calendario torneo cineforum instagram','vida'],
+ ['Actividades','/actividades-2/actividades/','planes eventos agenda cine truc insta calendario torneo cineforum instagram','vida'],
+ ['Estudios ETSIADI','/etsiadi/','escuela edificios horarios estudios campus'],
+ ['Mapa de aulas','https://www.upv.es/entidades/etsiadi/localizacion-de-aulas/','aula donde encontrar edificio ocupación S04 7b 7e escuela etsiadi localización'],
+ ['Planos de la Escuela','https://www.upv.es/entidades/etsiadi/localizacion-y-planos/','planta edificio 7b 7e etsiadi'],
+ ['Taller Henry Ford','https://www.upv.es/entidades/etsiadi/talleres/','N04 horario protocolo'],
+ ['PoliLabs y VPN','https://www.upv.es/entidades/etsiadi/configurar-acceder-a-polilabs-y-vpn/','acceso casa remoto configurar'],
+ ['Secretaría de la ETSIADI','https://www.upv.es/entidades/etsiadi/contactar-con-secretaria/','matrícula certificados expediente secretaría escuela cita'],
+ ['Prácticas en empresa','https://www.upv.es/entidades/etsiadi/encuentra-tu-practica/','empresas prácticas externas'],
+ ['TFG y TFM','https://www.upv.es/entidades/etsiadi/tfg-tfm/','trabajo fin grado fin máster proyecto defensa'],
  ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail está encontrar encontraros oficina visitaros llamar','contacto'],
  ['Deportes y Trofeo UPV','/actividades-2/deportes/','selección pruebas equipos fútbol baloncesto voleibol'],
  ['Equipo 2025/26','/equipo-nuevo/','delegados coordinadores archivo'],
@@ -44,7 +52,6 @@ const directory=[
  ["Área de Comunicaciones", "/areas/comunicaciones/", "cartel redes instagram difundir publicar aviso comunicación Difundir un evento"],
  ["Área de Política Universitaria", "/areas/politica/", "junta propuestas representante comisión gobierno política Llevar una propuesta a la Junta"],
  ["Área de Unipersonales", "/areas/unipersonales/", "participar unirme equipo colaborar secretaría delegado apuntar apuntarme colaborar ayudar participar ayudaros mano entrar venir coordinación Unirme a la Dele"],
- ['Aulas y planos de la ETSIADI','/etsiadi/','escuela edificios horarios estudios campus secretaría tfg prácticas polilabs'],
  ['Grados y notas de corte','/grados/','comparar plazas créditos estudios'],
  ['Ingeniería Aeroespacial','/grados/ingenieria-aeroespacial/','gia grado aero'],
  ['Ingeniería en Diseño Industrial y Desarrollo de Productos','/grados/diseno-industrial-desarrollo-productos/','gididp grado'],
@@ -88,7 +95,7 @@ function score(row,terms){
 function filter(){
  const q=clean(query.value);
  const words=tokenize(q).slice(0,12);
- const found=!q?catalog.slice(0,7):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
+ const found=!q?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(found.length===0);
  $('#hits').textContent=!q?'':!found.length?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
  results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(({name,url,art})=>{
