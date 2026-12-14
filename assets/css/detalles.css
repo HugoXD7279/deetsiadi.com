@@ -278,7 +278,7 @@
 .flight{position:absolute;top:-3%;width:112%;left:-13%;color:var(--mint);overflow:visible}
 .flight g{color:var(--bg)}
 .hero h1 .spark,.art:before{display:none}
-.keepsake{position:absolute;inset:15.5% 4.8% auto;transform:rotate(3.8deg);transform-style:preserve-3d;transition:transform .75s cubic-bezier(.27,.64,.24,1)}
+.keepsake{position:absolute;inset:15.5% 4.8% auto;transform:rotate(3.8deg);transform-style:preserve-3d;transition:transform .68s cubic-bezier(.37,.03,.19,1)}
 .keepsake .print,.yearbook{width:100%;backface-visibility:hidden;transform:rotateY(0);rotate:none!important;animation:none;left:auto;top:auto;margin:0;box-shadow:0 12px 28px #0709143d}
 .keepsake .print{position:relative;padding:2%;text-align:center}
 .turn{display:inline-flex;align-items:center;gap:1cqw;font:400 4.25cqw/1.35 Yellowtail;color:#30273b;pointer-events:auto;margin-top:1cqw}
@@ -295,7 +295,19 @@
 .roll a:is(:hover,:focus-visible){transform:translateY(-3%) rotate(0) scale(1.09)}
 .backline{display:flex;justify-content:space-between;font:700 clamp(12px,2.7cqw,20px) DM;border-top:1px dashed #73584370}
 .backline>*{display:grid;align-items:center;min-height:max(30px,5.5cqw)}
-.art .bow,.art .tape,.art .mascot{transition:translate .55s var(--ease),opacity .3s}
+.art .bow,.art .tape,.art .mascot{transition:translate .43s .22s var(--ease),opacity .22s .3s}
+.art.turned :is(.bow,.tape,.mascot){transition-delay:0s;transition-duration:.32s,.14s}
+.art .turn:focus-visible{outline:none}
+.art .roll a:focus-visible img{box-shadow:0 0 0 2px #fff,0 0 0 5px #843520}
+.art .roll a:focus-visible{outline:0;text-decoration:underline;text-underline-offset:.1em}
+.art .backline a,.art .backline button{padding-inline:4px}
+.art .roll a{min-width:0}
+.art .roll .long-name{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ .art .keepsake{transition-property:transform,scale;transition-duration:.68s,.24s}
+ .art .keepsake:has(.turn:active,.return-photo:active){scale:.98}
+ .art .roll a:active{transform:scale(.97)}
+}
 .turned .keepsake{transform:rotate(-2deg) rotateY(180deg)}
 .turned .bow,.turned .tape{opacity:0}
 .turned .mascot{translate:29% 42%;opacity:0}
