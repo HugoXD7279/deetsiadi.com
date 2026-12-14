@@ -156,6 +156,20 @@ function searchTerms(q){
  }
  return specific;
 }
+// En listas largas, resaltar la palabra completa conserva las tildes y la lectura.
+function resultTitle(title,terms){
+ const caption=document.createElement('span');
+ if(!terms.length){caption.textContent=title;return caption}
+ for(const part of title.split(/([\p{L}\d]+)/u)){
+   if(!part)continue;
+   if(terms.some(t=>t.length>=2&&clean(part).startsWith(t))){
+     const emphasis=document.createElement('b');
+     emphasis.textContent=part;
+     caption.append(emphasis);
+   }else caption.append(part);
+ }
+ return caption;
+}
 function filter(){
  clearQuery.hidden=!query.value;
  const q=clean(query.value);
@@ -176,9 +190,10 @@ function filter(){
  }
  results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(row=>{
    const {name,url}=row;
-   const link=document.createElement('a'),caption=document.createElement('span');
+   const link=document.createElement('a');
    const showMap=url==='/contacto/'&&locationQuery&&found.length&&!initial;
-   caption.textContent=showMap?'Cómo llegar a la Dele':name;
+   const title=!found.length?'Pregúntanos':showMap?'Cómo llegar a la Dele':name;
+   const caption=resultTitle(title,initial||found.length<2?[]:words);
    link.href=showMap?'/contacto/#ubicacion':url;
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
    const use=document.createElementNS(icon.namespaceURI,'use');
