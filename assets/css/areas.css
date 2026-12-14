@@ -189,3 +189,18 @@
  .inside .atlas{padding-top:10px}
 }
 .profile .fault-links{display:flex;flex-wrap:wrap;column-gap:clamp(16px,5vw,32px)}
+
+/* Consultas en horizontal */
+@media(min-width:540px) and (max-height:500px) and (orientation:landscape){
+ .profile .feature{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;padding-block:8px 20px;align-items:start}
+ .profile .feature>div:first-child{display:block}
+ .profile .feature .stack{grid-area:auto;width:clamp(128px,100svh - 170px,90%);margin:12px auto}
+ .profile .feature .eyebrow{display:none}
+ .inside .profile .feature h1{font-size:clamp(34px,5.6vw,52px)}
+ .inside .profile .feature h1+p{font-size:16px;line-height:1.35;margin-top:8px}
+ .profile .feature .actions{margin-top:12px;gap:4px 12px}
+ .profile .feature .actions a{font-size:15px;gap:6px}
+ .profile .feature .pill{min-height:44px;padding:10px 14px}
+ .profile .feature .people-note{margin-top:14px}
+ .profile .people-note img{width:40px;height:44px}
+}
