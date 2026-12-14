@@ -51,13 +51,12 @@ const directory=[
  ['Ingeniería Eléctrica','/grados/ingenieria-electrica/','giel grado'],
  ['Ingeniería Electrónica Industrial y Automática','/grados/ingenieria-electronica-industrial-automatica/','gieia grado'],
  ['Ingeniería Mecánica','/grados/ingenieria-mecanica/','gim grado'],
- ['Másteres','/masteres/','posgrado aeronautica mecatronica mantenimiento diseño ingenieria movilidad eléctrica fluidos drones muse space engineering mudfiac muiaero muid muimeca muim mumfc muime musantta'],
+ ['Másteres','/masteres/','master posgrado aeronautica mecatronica mantenimiento diseño ingenieria movilidad eléctrica fluidos drones muse space engineering mudfiac muiaero muid muimeca muim mumfc muime musantta'],
  ['Trámites y herramientas','/herramientas/','gestiones documentos'],
  ['Vida universitaria','/actividades-2/','campus servicios'],
  ['Preguntas frecuentes','/preguntas-frecuentes/','dudas faq incidencias problemas'],
  ['Puertas abiertas · UPV','/actividades-2/actividades/#visitas','visita instituto familia familias centros itinerario jornadas'],
  ['Comparar dos grados','/grados/?comparar=giel,gieia','comparador'],
- ['Comparar dos másteres','/masteres/?comparar=muiaero,muse','comparador master'],
  ['Intranet' ,'https://intranet.deetsiadi.com/','acceso login'],
  ['Privacidad','/privacidad/','datos personales']
 ];
