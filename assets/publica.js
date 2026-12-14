@@ -27,9 +27,9 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))showMenu(false)});
 matchMedia('(min-width:1060px)').addEventListener('change',()=>showMenu(false));
 const directory=[
- ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donación llave candado taquilla recoger renovar llaves','taquilla'],
+ ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donación llave candado taquilla recoger renovar solicitar pido pedir solicitud llaves','taquilla'],
  ['Evaluación curricular','/herramientas/evaluacion-curricular/','simulador media compensar notas bloque curricular exc requisitos currículum curriculum','curriculum'],
- ['Becas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca ayudas','beca'],
+ ['Becas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca ayudas pedir pido solicitar solicitud','beca'],
  ['Horarios','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo subgrupo prácticas clases horario clase upv clase','horario'],
  ['Exámenes','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen upv fechas','examen'],
  ['Actividades','/actividades-2/actividades/','planes eventos agenda cine truc insta calendario torneo cineforum instagram','vida'],
@@ -52,13 +52,24 @@ const directory=[
  ["Área de Comunicaciones", "/areas/comunicaciones/", "cartel redes instagram difundir publicar aviso comunicación Difundir un evento"],
  ["Área de Política Universitaria", "/areas/politica/", "junta propuestas representante comisión gobierno política Llevar una propuesta a la Junta"],
  ["Área de Unipersonales", "/areas/unipersonales/", "participar unirme equipo colaborar secretaría delegado apuntar apuntarme colaborar ayudar participar ayudaros mano entrar venir coordinación Unirme a la Dele"],
- ['Grados y notas de corte','/grados/','comparar plazas créditos estudios'],
+ ['Grados y notas de corte','/grados/','grado comparar plazas créditos estudios'],
  ['Ingeniería Aeroespacial','/grados/ingenieria-aeroespacial/','gia grado aero'],
  ['Ingeniería en Diseño Industrial y Desarrollo de Productos','/grados/diseno-industrial-desarrollo-productos/','gididp grado'],
  ['Ingeniería Eléctrica','/grados/ingenieria-electrica/','giel grado'],
  ['Ingeniería Electrónica Industrial y Automática','/grados/ingenieria-electronica-industrial-automatica/','gieia grado'],
  ['Ingeniería Mecánica','/grados/ingenieria-mecanica/','gim grado'],
- ['Másteres','/masteres/','master posgrado aeronautica mecatronica mantenimiento diseño ingenieria movilidad eléctrica fluidos drones muse space engineering mudfiac muiaero muid muimeca muim mumfc muime musantta'],
+ ['Másteres','/masteres/','master masters posgrado'],
+ ...[
+   ['muiaero','Aeronáutica','ingeniería'],
+   ['muse','Space Engineering','espacial'],
+   ['musantta','Aeronaves no tripuladas','drones sistemas tecnologías asociadas'],
+   ['mumfc','Mecánica de fluidos computacional',''],
+   ['muid','Ingeniería del Diseño',''],
+   ['mudfiac','Diseño y fabricación integrada','asistidos computador'],
+   ['muimeca','Mecatrónica','ingeniería'],
+   ['muim','Mantenimiento','ingeniería'],
+   ['muime','Movilidad eléctrica','ingeniería']
+ ].map(([code,title,terms])=>['Máster en '+title,'https://www.upv.es/estudios/master/'+code+'/',code+' '+terms]),
  ['Trámites y herramientas','/herramientas/','gestiones documentos'],
  ['Vida universitaria','/actividades-2/','campus servicios'],
  ['Preguntas frecuentes','/preguntas-frecuentes/','dudas faq incidencias problemas'],
@@ -82,22 +93,33 @@ function near(a,b){
  return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
 }
 function score(row,terms){
+ // Un prefijo genérico no debe desplegar las nueve titulaciones.
+ if(terms.length===1){
+   const term=terms[0];
+   if('grados'.startsWith(term)&&row.url==='/grados/')return 10;
+   if('masteres'.startsWith(term)||term==='masters'){
+     if(row.url==='/masteres/')return 10;
+     if(row.url.includes('/estudios/master/')&&!row.tokens.some(t=>t!=='master'&&t.startsWith(term)))return 0;
+   }
+ }
  let points=0;
  for(const word of terms){
    if(row.title.split(' ').includes(word))points+=6;
    else if(row.tokens.includes(word))points+=4;
+   else if(word.length>=2&&row.title.startsWith(word))points+=3;
    else if(word.length>=2&&row.tokens.some(t=>t.startsWith(word)))points+=2;
    else if(row.tokens.some(t=>near(word,t)))points++;
    else return 0;
  }
- return points;
+ return points+(row.title===terms.join(' ')?2:0);
 }
 function filter(){
  const q=clean(query.value);
  const words=tokenize(q).slice(0,12);
- const found=!q?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
- results.dataset.empty=String(found.length===0);
- $('#hits').textContent=!q?'':!found.length?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
+ const initial=!words.length||words.every(word=>word.length<2);
+ const found=initial?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
+ results.dataset.empty=String(!found.length||(initial&&!!q));
+ $('#hits').textContent=initial?'':!found.length?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
  results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(({name,url,art})=>{
    const link=document.createElement('a'),caption=document.createElement('span');
    caption.textContent=name;
@@ -108,7 +130,7 @@ function filter(){
    icon.setAttribute('aria-hidden','true');
    use.setAttribute('href',link.origin===location.origin?'#i-right':'#i-ext');
    icon.append(use);
-   if(!q&&art){
+   if(initial&&art){
      const drawing=new Image(36,36);
      drawing.alt='';
      drawing.src='/assets/oficina/'+art+'.svg';
@@ -142,9 +164,18 @@ document.addEventListener('keydown',e=>{
 const courseFilter=$('#filter');
 if(courseFilter){
  const rows=all('.discipline');
+ const entries=rows.map(row=>{
+   const item=catalog.find(entry=>entry.url===row.getAttribute('href'));
+   return {row,code:clean(row.querySelector('small span').textContent),tokens:tokenize(row.textContent).concat(item?.tokens||[])};
+ });
  const updateCourses=()=>{
-  const text=clean(courseFilter.value);
-  rows.forEach(row=>row.hidden=!text.split(/\s+/).every(t=>clean(row.textContent).includes(t)));
+  const words=tokenize(courseFilter.value).slice(0,12);
+  const exact=entries.find(entry=>words.includes(entry.code));
+  let matches=exact?[exact]:entries.filter(({tokens})=>words.every(word=>tokens.some(t=>t.includes(word))));
+  if(!matches.length){
+   matches=entries.filter(({tokens})=>words.every(word=>tokens.some(t=>t.includes(word)||near(word,t))));
+  }
+  entries.forEach(entry=>entry.row.hidden=!matches.includes(entry));
   const size=rows.filter(row=>!row.hidden).length;
   $('#showAll').hidden=!!size;
   $('.degree-filter [role=status]').textContent=size?size+' de '+rows.length:'Sin resultados';
