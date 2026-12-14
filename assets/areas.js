@@ -5,7 +5,9 @@
  function display(item) {
    for (const link of subjects) link.classList.toggle('chosen',link === item);
    for (const art of sheets) art.hidden = art.dataset.sheet !== item.dataset.key;
-   destination.href = item.href;
+   const action = new URL(item.href);
+   action.searchParams.set('consulta','1');
+   destination.href = action.href;
    destination.querySelector('span').textContent = item.dataset.task;
  }
  if (destination) {
