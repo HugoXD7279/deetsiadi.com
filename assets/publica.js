@@ -291,7 +291,19 @@ function fitSearch(){
 }
 modal.addEventListener('close',()=>viewport?.removeEventListener('resize',fitSearch));
 query.oninput=filter;
-query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&results.dataset.empty==='false'){e.preventDefault();results.firstElementChild?.click()}if(e.key==='ArrowDown'){e.preventDefault();results.firstElementChild?.focus()}};
+query.onkeydown=e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.key==='Escape'){
+  e.preventDefault();
+  modal.close();
+ }else if(e.key==='Enter'&&results.dataset.empty==='false'){
+  e.preventDefault();
+  results.firstElementChild?.click();
+ }else if(e.key==='ArrowDown'){
+  e.preventDefault();
+  results.firstElementChild?.focus();
+ }
+};
 // El navegador puede resolver un enlace de la misma página sin descargarla.
 results.addEventListener('click',e=>{
  const link=e.target.closest('a');
