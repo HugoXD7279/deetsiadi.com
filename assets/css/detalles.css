@@ -715,6 +715,21 @@
 }
 #albumView div button:first-child .icon{rotate:180deg}
 
+/* Dos filas de accesos en ventanas de poca altura. */
+@media(min-width:660px) and (max-width:799px) and (min-height:481px) and (max-height:630px){
+ .home{--cap:clamp(60px,12svh,72px)}
+ .home .top{height:var(--cap)}
+ .front{min-height:calc(100svh - var(--cap))}
+ .home .hero{padding-block:12px 32px}
+ .home .hero .art{width:min(102%,calc(100svh - 190px));justify-self:center}
+ .home .hero h1{font-size:min(36cqw,calc(41svh - 115px));width:2.78em;height:1.4em;margin:10px 0 16px}
+ .home .hero h1 em{font-size:.77em}
+ .home .hero .actions{margin-top:12px}
+ .home .hero .pill{min-height:44px;padding-block:10px}
+ .home .quick>.wave{height:24px}
+ .home .quick .wrap{padding-block:0 10px}
+}
+
 /* Móviles pequeños en horizontal */
 @media(min-width:540px) and (max-width:1059px) and (max-height:480px){
  .home .top{height:60px}
