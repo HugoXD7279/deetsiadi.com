@@ -292,8 +292,31 @@ if(courseFilter){
   bar.querySelector('[role=status]').textContent=!words.length?'':size?size+' de '+rows.length:'Sin resultados';
  };
  const clearCourse=addClearButton(courseFilter,'clearCourse',updateCourses);
+ // Ajustar solo cuando el teclado ocupa parte de la pantalla, sin interferir con el zoom.
+ const gallery=$('.constellation');
+ let settle;
+ function fitCourses(){
+   clearTimeout(settle);
+   if(!viewport||!gallery)return;
+   const typing=viewport.scale===1&&innerHeight-viewport.height>100&&document.activeElement===courseFilter;
+   gallery.classList.toggle('short-view',typing&&viewport.height<320);
+   if(!typing){gallery.style.removeProperty('padding-bottom');return}
+   settle=setTimeout(()=>{
+     if(document.activeElement!==courseFilter)return;
+     const top=courseFilter.getBoundingClientRect().top-viewport.offsetTop;
+     const first=gallery.querySelector('.discipline:not([hidden])');
+     const bottom=(first||bar).getBoundingClientRect().bottom-viewport.offsetTop;
+     if(top<0||bottom>viewport.height){
+       const dy=top-8;
+       const missing=scrollY+dy+innerHeight-document.documentElement.scrollHeight;
+       if(missing>0)gallery.style.paddingBottom=((parseFloat(gallery.style.paddingBottom)||0)+missing)+'px';
+       window.scrollBy({top:dy,behavior:'instant'});
+     }
+   },90);
+ }
+ viewport?.addEventListener('resize',fitCourses);
  bar.hidden=false;
- courseFilter.oninput=updateCourses;
+ courseFilter.oninput=()=>{updateCourses();fitCourses()};
  $('#showAll').onclick=clearCourse.onclick;
  window.addEventListener('pageshow',updateCourses);
  updateCourses();
