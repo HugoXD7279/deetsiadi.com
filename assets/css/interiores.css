@@ -280,3 +280,26 @@ input[type=checkbox]{width:16px;height:16px}
  .people small{margin-top:4px}
  .people a{padding:0;min-height:26px}
 }
+
+/* Preguntas frecuentes */
+.questions{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-content:start;column-gap:6%;padding-block:clamp(32px,4vw,64px)}
+.questions .faq-intro{display:flex;flex-direction:column;align-items:flex-start}
+.questions .planet{position:relative;inset:auto;width:min(49%,192px);margin:0 0 24px;order:-1}
+.inside .questions h1{font-size:clamp(58px,6.6vw,104px)}
+.questions h1 em{display:block;width:fit-content;margin-left:10%}
+.inside .questions section{grid-area:1/2/3/3;padding:0;align-self:start}
+.questions .faq-contact{margin-top:32px;align-self:start}
+.questions summary{font-size:clamp(18px,1.52vw,22px);padding-block:18px}
+.questions .detail{padding-right:28px}
+.questions .detail a{color:var(--accent)}
+@media(max-width:860px){
+ .questions{display:block;padding-block:24px 32px}
+ .questions .faq-intro{flex-direction:row;justify-content:space-between;align-items:center;margin-bottom:24px}
+ .questions .planet{order:0;margin:0 4px 0 0;width:min(22vw,108px)}
+ .inside .questions h1{font-size:clamp(34px,9vw,67px)}
+ .questions h1 em{display:inline-block;margin-left:0}
+ .questions summary{font-size:17px;padding-block:15px}
+ .questions summary:after{width:16px;height:16px}
+ .questions .detail{padding-right:12px}
+ .questions .faq-contact{margin-top:24px}
+}
