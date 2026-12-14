@@ -475,13 +475,18 @@
  .home .who>div{align-items:center}
  .home .who .link{font-size:15px;gap:4px}
  .home .who h2{font-size:clamp(36px,8.5vw,52px)}
- .home .tasks{gap:0;margin-top:clamp(16px,2.4svh,24px)}
+ .home .tasks{container:areas / inline-size;gap:0;margin-top:clamp(16px,2.4svh,24px)}
  .home .tasks a{width:100%;flex-direction:row;text-align:left;gap:12px;padding:clamp(5px,1.1svh,8px) 0;border-bottom:1px solid var(--rule)}
  .home .tasks a:last-child{border-bottom:0}
  .home .tasks i{width:clamp(48px,8.6svh,min(17vw,80px))}
- .home .tasks a strong{font-size:clamp(17px,2.7svh,19px)}
- .home .tasks a small{font-size:clamp(14px,2.1svh,15px)}
+ .home .tasks a span{min-width:0;hyphens:auto;overflow-wrap:anywhere}
+ .home .tasks a strong{font-size:clamp(1.0625rem,2.7svh,1.1875rem)}
+ .home .tasks a small{font-size:clamp(.875rem,2.1svh,.9375rem)}
  .home .tasks a .right{display:block;color:var(--spot)}
+}
+@container areas (max-width:16.5em){
+ .home .tasks a{flex-wrap:wrap;justify-content:space-between;gap:4px;padding-block:12px}
+ .home .tasks a span{order:1;flex:0 0 100%}
 }
 .home .who .link{min-height:44px}
 @media(max-width:360px){
