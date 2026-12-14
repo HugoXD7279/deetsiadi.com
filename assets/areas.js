@@ -47,11 +47,32 @@
    draftLink.href='mailto:'+email+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body());
    status.textContent='';
  }
+ // Con el teclado abierto la altura visible puede ser menor que la del diálogo.
+ const viewport=window.visualViewport;
+ function fitLetter(){
+   if(!viewport||viewport.scale!==1||!dialog.open)return;
+   const height=Math.round(viewport.height);
+   dialog.style.setProperty('--visible',height+'px');
+   dialog.style.top=viewport.offsetTop+'px';
+   if(document.activeElement!==text)return;
+   const frame=dialog.getBoundingClientRect();
+   const field=text.getBoundingClientRect();
+   if(field.bottom>frame.bottom-8||field.top<frame.top+8){
+     dialog.scrollTop+=field.top-frame.top-Math.max(8,Math.min(52,frame.height-field.height-12));
+   }
+ }
+ dialog.addEventListener('close',()=>{
+   viewport?.removeEventListener('resize',fitLetter);
+   viewport?.removeEventListener('scroll',fitLetter);
+ });
  function open() {
    update();
    dialog.showModal();
    dialog.scrollTop=0;
    reason.focus({preventScroll:true});
+   fitLetter();
+   viewport?.addEventListener('resize',fitLetter);
+   viewport?.addEventListener('scroll',fitLetter);
  }
  trigger.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();open()}});
  reason.onchange=()=>{
