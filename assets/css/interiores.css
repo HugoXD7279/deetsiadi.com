@@ -223,6 +223,9 @@ input[type=checkbox]{width:16px;height:16px}
 .service-pair h2{font-size:clamp(26px,2.7vw,40px)}
 .inside .service-pair p{margin:12px 0;max-width:42ch}
 .service-pair .link{margin-top:auto;color:var(--accent)}
+.coat-links{display:flex;flex-wrap:wrap;column-gap:clamp(16px,4vw,32px);margin-top:auto}
+.lockers .service-pair .link{min-height:44px}
+@media(max-width:420px){.coat-links .link{font-size:15px;gap:4px}.coat-links .icon{width:16px}}
 .inside .lockers .archive{padding-block:12px}
 .lockers .archive details{border:0}
 .lockers .archive summary{font-size:17px}
