@@ -471,15 +471,16 @@
 .home .tasks a:is(:hover,:focus-visible) img{transform:translateY(-5px) rotate(-5deg) scale(1.07)}
 @media(max-width:1199px){.home .tasks a{width:25%}.home .tasks i{width:min(85%,128px)}}
 @media(max-width:680px){
+ .home .who{padding-block:clamp(24px,4.4svh,44px)}
  .home .who>div{align-items:center}
  .home .who .link{font-size:15px;gap:4px}
  .home .who h2{font-size:clamp(36px,8.5vw,52px)}
- .home .tasks{gap:0}
- .home .tasks a{width:100%;flex-direction:row;text-align:left;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule)}
+ .home .tasks{gap:0;margin-top:clamp(16px,2.4svh,24px)}
+ .home .tasks a{width:100%;flex-direction:row;text-align:left;gap:12px;padding:clamp(5px,1.1svh,8px) 0;border-bottom:1px solid var(--rule)}
  .home .tasks a:last-child{border-bottom:0}
- .home .tasks i{width:clamp(62px,17vw,80px)}
- .home .tasks a strong{font-size:19px}
- .home .tasks a small{font-size:15px}
+ .home .tasks i{width:clamp(48px,8.6svh,min(17vw,80px))}
+ .home .tasks a strong{font-size:clamp(17px,2.7svh,19px)}
+ .home .tasks a small{font-size:clamp(14px,2.1svh,15px)}
  .home .tasks a .right{display:block;color:var(--spot)}
 }
 .home .who .link{min-height:44px}
