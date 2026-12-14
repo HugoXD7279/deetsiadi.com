@@ -161,8 +161,21 @@ results.addEventListener('click',e=>{
  if(link.origin===location.origin)modal.close();
 });
 results.addEventListener('keydown',e=>{
- if(e.key==='ArrowDown'){e.preventDefault();e.target.nextElementSibling?.focus()}
- if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling||query).focus()}
+ if(e.altKey||e.ctrlKey||e.metaKey||!e.key.startsWith('Arrow'))return;
+ const links=[...results.children],index=links.indexOf(e.target);
+ if(index<0)return;
+ const columns=getComputedStyle(results).display==='grid'?2:1;
+ const last=links.length-1;
+ let next;
+ if(e.key==='ArrowDown')next=Math.min(index+columns,last);
+ if(e.key==='ArrowUp')next=index-columns;
+ if(columns===2&&index!==last){
+   if(e.key==='ArrowLeft'&&index%2===1)next=index-1;
+   if(e.key==='ArrowRight'&&index%2===0)next=index+1;
+ }
+ if(next===undefined)return;
+ e.preventDefault();
+ (links[next]||query).focus();
 });
 document.addEventListener('keydown',e=>{
  if(!document.querySelector('dialog[open]')&&!e.target.matches('input,textarea,select')&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#find').click()}
