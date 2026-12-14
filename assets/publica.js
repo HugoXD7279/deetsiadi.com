@@ -122,6 +122,10 @@ function near(a,b){
  return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
 }
 function score(row,terms){
+ if(terms.length===2&&terms[0]==='aula'&&terms[1]==='examen'){
+   if(row.art==='examen')return 2;
+   return row.name==='Mapa de aulas'?1:0;
+ }
  // Un prefijo genérico no debe desplegar las nueve titulaciones.
  if(terms.length===1){
    const term=terms[0];
@@ -155,11 +159,17 @@ function searchTerms(q){
  const terms=courseTerms(q);
  const specific=terms.filter(t=>t!=='upv'&&t!=='etsiadi');
  if(!specific.length)return terms;
- // La Escuela publica los horarios y exámenes de los cinco grados en dos páginas comunes.
- const resources=specific.filter(t=>/^(horarios?|examen|examenes|fechas)$/.test(t));
+ // Un mismo calendario de exámenes reúne los grados y másteres de la Escuela.
+ const exams=specific.some(t=>t==='examen'||t==='examenes');
+ const resources=specific.filter(t=>/^(horarios?|examen|examenes|fechas?|calendario|aulas?|curricular|curriculum|evaluacion|simulador|calcular|media|bloque|requisitos)$/.test(t));
  if(resources.length){
    const rest=specific.filter(t=>!resources.includes(t));
-   if(rest.length&&catalog.some(row=>row.badge?.startsWith('grados/')&&rest.every(t=>row.tokens.includes(t))))return resources;
+   const degree=catalog.some(row=>row.badge&&(exams||row.badge.startsWith('grados/'))&&rest.every(t=>row.tokens.includes(t)));
+   if(exams&&degree){
+     if(resources.some(t=>t==='aula'||t==='aulas'))return ['aula','examen'];
+     if(resources.includes('calendario'))return ['fechas','examenes'];
+   }
+   if(rest.length&&degree)return resources;
  }
  // Las notas de corte y las plazas están en la ficha de cada grado.
  if(specific.includes('corte')||specific.includes('plazas')){
@@ -186,6 +196,16 @@ function resultTitle(title,terms){
  return caption;
 }
 // Solo abrir una consulta cuando la intención está clara.
+function academicInquiry(q){
+ if(/\bcorte\b/.test(q))return;
+ const issue=/\b(incidencias?|problemas?)\b/.test(q);
+ if(issue&&/\b(clase|profesor|profesora|docente)\b/.test(q)){
+   return {name:'Incidencia en clase',url:'/areas/academicas/?consulta=2'};
+ }
+ if(/\b(examen|examenes|notas?|calificacion)\b/.test(q)&&/\b(revisar|revision|reclamar|reclamacion|no me cuadra|no me sale)\b/.test(q)){
+   return {name:'Revisión de examen',url:'/areas/academicas/?consulta=1'};
+ }
+}
 function lockerInquiry(q){
  const base='/areas/infraestructuras/?consulta=';
  if(/\bbatas?\b/.test(q)){
@@ -206,7 +226,7 @@ function filter(){
  if(locationQuery&&words.length===1&&['dele','delegacion','deetsiadi'].includes(words[0]))words.push('ubicacion');
  const initial=!words.length||words.every(word=>word.length<2);
  const code=words.filter(t=>t!=='grado'&&t!=='master');
- const exact=lockerInquiry(q)||code.length===1&&catalog.find(row=>row.badge?.endsWith('/'+code[0]+'.webp')
+ const exact=lockerInquiry(q)||academicInquiry(q)||code.length===1&&catalog.find(row=>row.badge?.endsWith('/'+code[0]+'.webp')
    &&words.every(word=>row.tokens.includes(word)));
  const found=initial?shortcuts:exact?[exact]:catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(!found.length||initial);
