@@ -299,8 +299,12 @@ input[type=checkbox]{width:16px;height:16px}
 .inside .questions section{grid-area:1/2/3/3;padding:0;align-self:start}
 .questions .faq-contact{margin-top:32px;align-self:start}
 .questions summary{font-size:clamp(18px,1.52vw,22px);padding-block:18px}
-.questions .detail{padding-right:28px}
-.questions .detail a{color:var(--accent)}
+.questions .detail:has(.links){margin-bottom:12px}
+.questions .detail p{margin-bottom:0;text-wrap:pretty}
+.questions .links{margin-top:0;gap:0 24px}
+.questions .detail p+.links{margin-top:4px}
+.questions .links a{gap:4px;font-size:clamp(16px,1.26vw,19px)}
+.questions .links .icon{width:1em;height:1em}
 @media(max-width:860px){
  .questions{display:block;padding-block:24px 32px}
  .questions .faq-intro{flex-direction:row;justify-content:space-between;align-items:center;margin-bottom:24px}
@@ -309,7 +313,7 @@ input[type=checkbox]{width:16px;height:16px}
  .questions h1 em{display:inline-block;margin-left:0}
  .questions summary{font-size:17px;padding-block:15px}
  .questions summary:after{width:16px;height:16px}
- .questions .detail{padding-right:12px}
+ .questions .links{column-gap:16px}
  .questions .faq-contact{margin-top:24px}
 }
 
