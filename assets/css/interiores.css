@@ -247,6 +247,11 @@ input[type=checkbox]{width:16px;height:16px}
  .service .actions a{font-size:14px}
 }
 .thresholds{margin:0}
+.curricular .swipe{display:none}
+@media(pointer:coarse){
+ .curricular .steps{display:none}
+ .curricular .swipe{display:inline}
+}
 .thresholds>div,.curricular .official a{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;min-height:48px;padding-block:10px}
 .thresholds>div+div,.curricular .official a+a{border-top:1px solid var(--rule)}
 .thresholds dt{color:var(--muted);text-wrap:balance}
