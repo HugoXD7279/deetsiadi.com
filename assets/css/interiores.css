@@ -339,3 +339,15 @@ input[type=checkbox]{width:16px;height:16px}
 @media(max-width:390px){
  .inside .sports h1{font-size:10vw}
 }
+
+.studies .planet{max-width:184px}
+.study-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 8%}
+.inside .study-index section{padding:0}
+.inside .study-index h2{font-size:clamp(26px,2.5vw,36px);margin-bottom:8px}
+.inside .study-index .row{padding-block:14px}
+.study-index strong{font-size:clamp(18px,1.5vw,22px)}
+.inside .studies>.study-index{padding-block:32px 48px}
+@media(max-width:720px){
+ .study-index{grid-template-columns:1fr}
+ .inside .study-index .row{padding-block:12px}
+}
