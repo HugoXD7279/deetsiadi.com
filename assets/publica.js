@@ -216,7 +216,11 @@ function lockerInquiry(q){
  if(/\b(sin llave|incidencias?|atasc[a-z]*|averia[a-z]*|rot[ao]s?|perdi[a-z]*|perder|problemas?|falla|no (se )?(abre|cierra|funciona|va)|no puedo (abrir|cerrar))\b/.test(q)){
    return {url:base+'2',name:'Incidencia en una taquilla',art:'taquilla'};
  }
- if(!/\btaquillas?\b/.test(q)||/\b(devolver|devolucion|recogida|recoger)\b/.test(q))return;
+ if(/\b(devolver|devolucion)\b/.test(q))return;
+ if(/\b(recogida|recoger|recojo|recogen|recogemos)\b/.test(q)){
+   return {url:'/actividades-2/taquillas/#recogida',name:'Recogida de llaves',art:'taquilla'};
+ }
+ if(!/\btaquillas?\b/.test(q))return;
  if(/\b(formulario|plazos?|disponibilidad|quedan|libres?|cuando se (piden|solicitan))\b/.test(q)){
    const name=/\bformulario\b/.test(q)?'Pedir el formulario de taquillas':'Consultar plazo y disponibilidad';
    return {url:base+'1',name,art:'taquilla'};
