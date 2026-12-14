@@ -467,7 +467,12 @@
  .home .tasks a small{font-size:15px}
  .home .tasks a .right{display:block;color:var(--spot)}
 }
-@media(max-width:405px){.home .who .link{font-size:0;gap:5px}.home .who .link:before{content:'Áreas';font-size:15px}.home .who .link .right{font-size:16px}}
+.home .who .link{min-height:44px}
+@media(max-width:360px){
+ .home .who>div{gap:6px}
+ .home .who h2{font-size:clamp(30px,10.1vw,36px)}
+ .home .who .link .right{font-size:16px}
+}
 @media(min-width:1200px) and (min-height:720px){.home .quick .object{width:clamp(42px,3.8vw,60px)}}
 @media(min-width:1200px){
  .home .tasks a strong{font-size:clamp(16px,1.26vw,18px)}
