@@ -100,7 +100,7 @@ iframe.single{height:clamp(710px,64vw,850px)}
  .row small{font-size:15px}.inside .row{padding-block:16px}
  .inside .row i{max-width:none;flex-basis:100%;text-align:left;padding-left:74px}
  .inside .row:has(i){flex-wrap:wrap;row-gap:2px}
- .picker{gap:12px}.reader{max-width:610px}iframe{height:calc(90vw + 208px);max-height:710px}iframe.single{height:calc(100vw + 245px);max-height:800px}
+ .picker{gap:12px}.reader{max-width:610px}iframe{height:calc(90vw + 208px)}iframe.single{height:calc(100vw + 245px)}
 }
 @media(max-width:539px){
 

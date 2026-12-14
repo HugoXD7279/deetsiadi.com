@@ -4,7 +4,7 @@
  const box = frame.parentElement;
  const status = document.querySelector('.reader .notice');
  const outside = document.querySelector('#outside');
- let timer;
+ let timer,resizeTimer;
  // El evento load también se dispara si se bloquea el marco.
  window.addEventListener('message',event=>{
    if(event.origin!=='https://www.instagram.com'||event.source!==frame.contentWindow)return;
@@ -13,6 +13,13 @@
      try{data=JSON.parse(data)}catch{return}
    }
    if(data?.type!=='MOUNTED'&&data?.type!=='MEASURE')return;
+   if(data.type==='MEASURE'){
+     // El perfil envía alturas transitorias mientras monta la cuadrícula.
+     const height=data.details?.height;
+     if(!Number.isFinite(height)||height<200||height>2000)return;
+     clearTimeout(resizeTimer);
+     resizeTimer=setTimeout(()=>{frame.style.height=Math.ceil(height)+'px'},100);
+   }
    clearTimeout(timer);
    box.classList.remove('pending','unavailable');
    box.removeAttribute('aria-busy');
@@ -28,12 +35,14 @@
    if(frame.src !== embed){
      // Cambiar el src del marco activo añade cada publicación al historial de la página.
      clearTimeout(timer);
+     clearTimeout(resizeTimer);
      box.hidden=false;
      box.classList.remove('unavailable');
      box.classList.add('pending');
      box.setAttribute('aria-busy','true');
      status.textContent='';
      const next=frame.cloneNode(false);
+     next.style.removeProperty('height');
      next.inert=true;
      next.src=embed;
      frame.replaceWith(next);
