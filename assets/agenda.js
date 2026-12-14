@@ -16,12 +16,23 @@
  const local=(event,options)=>event.begin.toLocaleDateString('es-ES',{timeZone:'Europe/Madrid',...options});
  const ticket=$('#nextSession');
  const picker=$('#session');
- const requested=new URLSearchParams(location.search).get('fecha');
+
  const stamp=d=>d.toISOString().replace(/[-:]|\.\d+/g,'');
- let lastFile;
+ let lastFile, expiry;
  function display(){
    const event=dates.find(d=>d.date===picker.value);
-   if(!event)return;
+   $('.sessions .actions').hidden=!event;
+   $('.sessions small').hidden=!event;
+   $('.pass').hidden=!event;
+   if(lastFile)URL.revokeObjectURL(lastFile);
+   lastFile=null;
+   if(!event){
+     $('#visitInfo strong').textContent='Esa visita ya no está disponible.';
+     $('#visitInfo p').textContent='';
+     $('#bookVisit').removeAttribute('href');
+     $('#ical').removeAttribute('href');
+     return;
+   }
    const {date,name,kind,url,begin,finish,start}=event;
    const families=kind==='familias';
    const time=families?'Empieza a las 9:00':'De 9:30 a 13:45';
@@ -40,7 +51,6 @@
      'LOCATION:Edificio Nexus (6G) en el campus de Vera\\, València',
      'DESCRIPTION:Itinerario 2. Requiere inscripción previa.'+(families?' Fin estimado.':''),
      'URL:'+url.slice(0,68)+'\r\n '+url.slice(68),'END:VEVENT','END:VCALENDAR',''];
-   if(lastFile)URL.revokeObjectURL(lastFile);
    lastFile=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
    $('#ical').href=lastFile;
    $('#ical').download='ETSIADI-'+date+'.ics';
@@ -48,6 +58,8 @@
  function refresh(){
    const available=dates.filter(event=>event.begin>Date.now());
    const first=available[0];
+   clearTimeout(expiry);
+   if(first)expiry=setTimeout(refresh,Math.min(86400000,Math.max(1,first.begin-Date.now())));
    if(ticket && first){
      ticket.hidden=false;
      ticket.querySelector('time').dateTime=first.date;
@@ -65,16 +77,29 @@
      };
    }else if(ticket)ticket.hidden=true;
    if(!picker)return;
-   const selected=picker.value||requested;
+   const selected=picker.value||new URLSearchParams(location.search).get('fecha');
    $('#agenda').hidden=true;
    $('.sessions').hidden=!first;
    $('#pastVisit').hidden=!!first;
-   if(!first){$('.intro').hidden=true;return}
+   $('.intro').hidden=!first;
+   if(!first){
+     picker.replaceChildren();
+     display();
+     return;
+   }
    picker.replaceChildren(...available.map(event=>new Option(local(event,{weekday:'short',day:'numeric',month:'short'})+' ('+(event.kind==='centros'?'Centros':'Familias')+')',event.date)));
-   if(available.some(event=>event.date===selected))picker.value=selected;
+   if(selected){
+     if(!available.some(event=>event.date===selected)){
+       const prompt=new Option('Elige otra fecha','');
+       prompt.disabled=true;
+       picker.prepend(prompt);
+       picker.value='';
+     }else picker.value=selected;
+   }
    display();
  }
  if(picker)picker.onchange=()=>{
+   picker.querySelector('option:disabled')?.remove();
    display();
    history.replaceState(null,'','?fecha='+picker.value+'#visitas');
  };
