@@ -363,6 +363,9 @@
  .home .quick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  .home .quick .quick-group:last-child a:first-child{border-bottom:1px solid var(--rule)}
 }
+@media(max-width:720px){
+ .quick a .icon.ext{display:block;width:1em;height:1em;margin-left:-4px;flex:none}
+}
 @container shortcut (max-width:9em){
  .quick a .object,.quick a .icon{display:none}
 }
