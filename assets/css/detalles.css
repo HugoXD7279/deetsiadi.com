@@ -352,6 +352,7 @@
 @media(min-width:1200px) and (min-height:720px){.home .quick .object{width:clamp(42px,3.8vw,60px)}}
 @media(min-width:1200px){
  .home .tasks a strong{font-size:clamp(16px,1.26vw,18px)}
+ .home .tasks i{width:min(10.9vw,150px)}
  .home .tasks a[data-key="politica"]{width:16.5%}
  .home .tasks a[data-key="deportes"],.home .tasks a[data-key="academicas"]{width:13%}
 }
