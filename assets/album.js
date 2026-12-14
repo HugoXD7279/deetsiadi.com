@@ -67,5 +67,14 @@
    swipe(photo,view);
  }
  viewer.onclick=e=>{if(e.target===viewer && (e.clientX<viewer.offsetLeft||e.clientX>viewer.offsetLeft+viewer.offsetWidth||e.clientY<viewer.offsetTop||e.clientY>viewer.offsetTop+viewer.offsetHeight))viewer.close()};
- viewer.onclose=()=>pages[current].focus({preventScroll:true});
+ viewer.onclose=()=>{
+   if(viewer.open)return;
+   const selected=pages[current];
+   selected.focus({preventScroll:true});
+   const bounds=selected.getBoundingClientRect();
+   if(bounds.bottom<=0||bounds.top>=innerHeight||
+      (bounds.height<=innerHeight&&(bounds.top<0||bounds.bottom>innerHeight))){
+     window.scrollBy({top:bounds.top+(bounds.height-innerHeight)/2,behavior:'instant'});
+   }
+ };
 })();
