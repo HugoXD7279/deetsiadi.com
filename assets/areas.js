@@ -31,10 +31,14 @@
  const subject = ()=>area+', '+reason.value;
  const start=dialog.querySelector('#start');
  const drafts=new Map();
+ const copy=dialog.querySelector('#copyLetter');
+ let revision=0;
  const body=()=>text.value.trim()||'Hola, Dele:\n\n';
  function update() {
    drafts.set(reason.value,text.value);
-   start.hidden=text.value.length>0;
+   revision++;
+   copy.hidden=!text.value.trim();
+   start.hidden=!copy.hidden;
    dialog.querySelector('#incomplete').hidden=!/\[[^\]]+\]/.test(text.value);
    if(hint.textContent!==reason.selectedOptions[0].dataset.hint){
      hint.textContent=reason.selectedOptions[0].dataset.hint;
@@ -55,7 +59,7 @@
    update();
  };
  start.onclick=()=>{
-   if(text.value)return;
+   if(text.value.trim())return;
    text.value='Hola, Dele:\n\n'+reason.selectedOptions[0].dataset.start+'\n\n¡Gracias!';
    update();
    text.focus();
@@ -65,11 +69,15 @@
    if(!field)text.scrollTop=text.scrollHeight;
  };
  text.oninput=update;
- dialog.querySelector('#copyLetter').onclick=async()=>{
+ copy.onclick=async()=>{
+   if(!text.value.trim())return;
+   const requested=++revision;
+   status.textContent='';
    try {
      await navigator.clipboard.writeText('Para: '+email+'\nAsunto: '+subject()+'\n\n'+body());
-     status.textContent='Borrador copiado.';
+     if(dialog.open&&requested===revision)status.textContent='Borrador copiado.';
    } catch {
+     if(!dialog.open||requested!==revision)return;
      text.focus();text.select();
      status.textContent='Copia el texto seleccionado.';
    }
