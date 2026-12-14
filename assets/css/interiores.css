@@ -227,3 +227,14 @@ input[type=checkbox]{width:16px;height:16px}
  .service .actions{column-gap:12px}
  .service .actions a{font-size:14px}
 }
+.curricular .detail strong{color:var(--ink)}
+.curricular summary{font-size:clamp(17px,1.45vw,22px);padding-block:18px}
+.curricular .split .detail p{margin-block:0 12px}
+.curricular .detail a{display:inline-block}
+@media(max-width:800px){
+ .curricular .mast h1 em{display:block;width:fit-content}
+ .curricular .split{gap:16px}
+ .curricular .actions a{font-size:14px;gap:6px}
+ .curricular .split h2{font-size:28px}
+ .curricular .split h2+p{margin-top:8px}
+}
