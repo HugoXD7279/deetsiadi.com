@@ -30,9 +30,9 @@
 .row strong{display:block;font-size:clamp(20px,1.95vw,30px);letter-spacing:-.04em;line-height:1.15;text-wrap:balance}
 .row small,.people small{display:block;color:var(--muted);font-size:clamp(15px,1.24vw,18px);font-weight:500;line-height:1.34;margin-top:5px}
 .inside .row span{flex:1;min-width:0}.row i{font-style:normal;text-align:right;font-size:.92em;max-width:37%}
-.row.auto:after{content:'→';font:400 27px/1 Arial;transition:transform .3s var(--ease);color:var(--accent)}
+
 .row .icon{color:var(--accent)}.row:hover img{transform:rotate(-6deg) scale(1.05)}
-.row:hover .right,.row.auto:hover:after{transform:translateX(4px)}
+.row:hover .right{transform:translateX(4px)}
 .inside summary{font-size:clamp(19px,1.62vw,25px);padding-block:22px}
 .inside summary+div p:first-child{margin-top:0}.inside .detail{padding-left:0;margin-bottom:24px}.detail .links{margin-top:10px}
 .inside .area summary{padding:12px 0}
@@ -99,7 +99,7 @@ iframe.single{height:clamp(710px,64vw,850px)}
  .split>div:first-child>p{max-width:60ch}.facts{grid-template-columns:repeat(2,1fr)}
  .row small{font-size:15px}.inside .row{padding-block:16px}
  .inside .row i{max-width:none;flex-basis:100%;text-align:left;padding-left:74px}
- .inside .row:has(i){flex-wrap:wrap;row-gap:2px}.row.auto:has(i):after{display:none}
+ .inside .row:has(i){flex-wrap:wrap;row-gap:2px}
  .picker{gap:12px}.reader{max-width:610px}iframe{height:calc(90vw + 208px);max-height:710px}iframe.single{height:calc(100vw + 245px);max-height:800px}
 }
 @media(max-width:539px){
