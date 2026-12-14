@@ -196,3 +196,34 @@ input[type=checkbox]{width:16px;height:16px}
  .visit .actions .icon{display:none}
  .visit .actions .link,.visit .actions .pill{font-size:14px}
 }
+
+/* Trámites de la Delegación */
+.service .mast{padding-block:clamp(24px,3vw,48px)}
+.service .planet{max-width:246px}
+.service .copyhead>p{margin-top:16px!important;max-width:44ch!important}
+.inside .service .band{padding-block:clamp(28px,3.8vw,56px)}
+.locker-help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,7vw,104px)}
+.locker-help>div{display:flex;flex-direction:column;align-items:flex-start}
+.locker-help h2{font-size:clamp(26px,2.7vw,40px)}
+.inside .locker-help p{margin:12px 0;max-width:42ch}
+.locker-help .link{margin-top:auto;color:var(--accent)}
+.inside .lockers .archive{padding-block:12px}
+.lockers .archive details{border:0}
+.lockers .archive summary{font-size:17px}
+@media(max-width:800px){
+ .service .actions{gap:4px 16px}
+ .service .actions a{font-size:15px}
+ .service .pill{padding-inline:16px}
+ .service .mast .planet{top:22px;width:min(22vw,116px)}
+ .service .copyhead h1{min-height:clamp(64px,18vw,100px)}
+}
+@media(max-width:640px){
+ .locker-help{grid-template-columns:1fr;gap:16px}
+ .locker-help>div+div{padding-top:24px;border-top:1px solid var(--rule)}
+ .inside .locker-help p{margin:8px 0 0;max-width:none}
+}
+@media(max-width:365px){
+ .service .actions .icon{display:none}
+ .service .actions{column-gap:12px}
+ .service .actions a{font-size:14px}
+}
