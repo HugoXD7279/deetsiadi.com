@@ -363,7 +363,9 @@
 }
 @media(min-width:800px) and (max-height:575px){
  .home .hero{width:min(calc(100% - var(--pad)*2),860px)}
- .home .hero .art{width:min(97%,390px)}
+ .home .hero .art{width:min(97%,clamp(335px,calc((var(--space) - 50px)*1.18),390px))}
+ .home .hero h1{font-size:clamp(92px,calc(60svh - 196px),36.4cqw);height:1.4em;width:2.75em;margin-block:.13em .19em}
+ .home .hero h1 em{font-size:.77em}
  .home .hero-copy{max-width:328px}
 }
 @media(min-width:660px) and (max-aspect-ratio:9/10) and (min-height:820px){
