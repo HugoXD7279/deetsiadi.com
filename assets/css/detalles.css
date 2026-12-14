@@ -424,3 +424,53 @@
  .top #nav a:nth-child(2){border-top:0}
  .top #nav a{padding-block:8px}
 }
+
+/* Índices de titulaciones. */
+.study-list .mast{padding-block:clamp(24px,3vw,48px)}
+.study-list .mast .planet{max-width:245px}
+.study-list .copyhead>p{margin-top:16px!important;max-width:46ch!important}
+.study-list #pair{margin:0}
+.study-list .actions{margin-top:20px;gap:8px 20px}
+.inside .study-list section.band{padding-block:clamp(26px,3vw,44px)}
+.study-line{display:flex;align-items:center;justify-content:space-between;gap:4px 16px}
+.inside .study-line h2{font-size:clamp(24px,2.55vw,38px)}
+.inside .study-line p{font-size:16px;margin-top:8px}
+.study-line .link{flex-shrink:0;color:var(--accent)}
+.study-list .degree-filter{margin:18px 0 4px;gap:8px 14px}
+.study-list .degree-filter input{min-width:0;flex:1;max-width:420px;padding:12px 16px}
+.study-list .degree-filter span{font-variant-numeric:tabular-nums}
+.study-list .degree-filter:has(#showAll:not([hidden])) input{flex-basis:100%}
+.inside .study-list .discipline{padding-block:16px}
+.inside .study-list .discipline i{font-variant-numeric:tabular-nums}
+#compare .pair-actions a{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#compare .pair-actions .icon{width:1em}
+@media(max-width:800px){
+ .study-list .copyhead h1{min-height:clamp(64px,17vw,92px)}
+ .study-list .mast .planet{top:12px;width:min(22vw,108px)}
+ .study-list .actions{gap:6px 16px}
+ .study-list #pair{padding:10px 15px;gap:8px;font-size:15px}
+ .study-list .actions a.link{font-size:15px}
+ .study-line{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+ .study-line>div{display:contents}
+ .study-line h2{grid-column:1/-1}
+ .study-line .link{font-size:14px;min-height:38px;gap:4px}
+ .inside .study-line p{margin:0;font-size:14px}
+ .study-list .degree-filter{margin:8px 0}
+ .inside .study-list .discipline{display:grid;grid-template-columns:clamp(48px,15vw,74px) 1fr auto;gap:4px 12px}
+ .inside .study-list .discipline img{width:100%;grid-row:1/3}
+ .inside .study-list .discipline i{grid-column:2;padding:0;font-size:15px}
+ .inside .study-list .discipline strong{font-size:clamp(18px,4vw,22px)}
+ .inside .study-list .discipline:after{display:block;grid-column:3;grid-row:1/3;font-size:21px}
+}
+@media(max-width:365px){
+ .study-list #pair{padding-inline:10px;font-size:14px}
+ .study-list .actions{gap:6px 10px}
+ .study-list .actions .icon{display:none}
+ .inside .study-list .discipline{grid-template-columns:46px 1fr;gap:4px 10px}
+ .inside .study-list .discipline:after{display:none}
+}
+.study-list .discipline small span:first-child{margin-inline-end:10px;font-weight:700}
+.study-list .discipline i span+span{margin-inline-start:12px;font-weight:500;color:var(--ink)}
+@media(min-width:1000px){
+ .study-list .discipline i{display:grid;grid-template-columns:6em 12em;text-align:left}
+}

@@ -3,8 +3,8 @@
  if (!panel?.showModal) return;
  const trigger = document.querySelector('#pair');
  const rows = [...document.querySelectorAll('.discipline')].map(link => {
-   const [id, info] = link.querySelector('small').textContent.split(' · ');
-   const [entry, seats] = link.querySelector('i').textContent.split(' · ');
+   const [id, info] = [...link.querySelectorAll('small > span')].map(part=>part.textContent);
+   const [entry, seats] = [...link.querySelectorAll('i > span')].map(part=>part.textContent);
    return {id, info, entry, seats, name:link.querySelector('strong').textContent,
      url:link.href, image:link.querySelector('img').src, courses:link.dataset.courses};
  });
@@ -26,7 +26,7 @@
    panel.querySelectorAll('.pair-stat').forEach((el,k)=>el.children[i+1].textContent=values[k]);
    const link = panel.querySelectorAll('.pair-actions a')[i];
    link.href = item.url;
-   link.textContent = (grade?'Guía ':'UPV · ')+item.id+' '+(grade?'→':'↗');
+   link.querySelector('span').textContent = (grade?'Guía ':'UPV ')+item.id;
    status.textContent = '';
    panel.querySelector('#pairURL').hidden = true;
  }
@@ -36,7 +36,7 @@
    return url;
  }
  fields.forEach((select,i)=>{
-   rows.forEach(item=>select.add(new Option(item.id+' · '+item.name,item.id)));
+   rows.forEach(item=>select.add(new Option(item.id+', '+item.name,item.id)));
    let n=rows.findIndex(item=>item.id===requested[i]);
    if(n<0 || n===shown[0]) n=i===0?0:shown[0]===0?1:0;
    render(i,n);
