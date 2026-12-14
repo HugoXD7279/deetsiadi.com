@@ -414,7 +414,14 @@
 #equipo-unipersonales:target,.people:has(#equipo-deportes:target) [id^="equipo-deportes-"] figcaption{color:var(--accent)}
 
 /* Un directorio ilustrado, sin tarjetas. */
-.roll .long-name{font-size:3.3cqw;white-space:nowrap}
+.roll .long-name{font-size:3.6cqw;white-space:nowrap}
+@container (max-width:400px){
+ .turned .keepsake{transform:rotate(-1deg) rotateY(180deg) scale(1.09)}
+ .yearbook{padding:3% 3% 1.5%;gap:1%}
+ .roll{gap:1% 2.5%}
+ .art .roll a{font-size:4.4cqw;line-height:1.18}
+ .art .roll .long-name{font-size:3.95cqw}
+}
 .home .who{display:block;padding-block:clamp(44px,6vw,92px)}
 .home .who>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .home .who h2{margin:0;font-size:clamp(46px,6.1vw,88px)}
