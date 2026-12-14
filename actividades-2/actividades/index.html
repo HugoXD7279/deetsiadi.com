@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/assets/css/publica.css">
 <link rel="stylesheet" href="/assets/css/interiores.css">
 <link rel="stylesheet" href="/assets/css/paletas.css">
+<link rel="stylesheet" href="/assets/css/detalles.css">
 </head>
 <body id="inicio" class="inside">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -51,7 +52,7 @@
 <a class="brand" href="/" aria-label="DEETSIADI, inicio"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg> DEETSIADI</a>
 <button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <nav id="nav" aria-label="Principal">
-<a href="/etsiadi/">Estudios</a><a href="/herramientas/">Trámites</a><a href="/actividades-2/actividades/" aria-current="page">Actividades</a><a href="/areas/">Áreas</a><a href="/preguntas-frecuentes/">Dudas</a><a href="/contacto/">Contacto</a></nav>
+<a href="/etsiadi/">Estudios<small>Guías, horarios y aulas</small></a><a href="/herramientas/">Trámites<small>Evaluación y becas</small></a><a href="/actividades-2/actividades/" aria-current="page">Actividades<small>Agenda e Instagram</small></a><a href="/areas/">Áreas<small>A quién acudir</small></a><a href="/preguntas-frecuentes/">Dudas<small>Preguntas frecuentes</small></a><a href="/contacto/">Contacto<small>Despacho y correo</small></a></nav>
 <div class="top-actions">
 <button id="find" aria-label="Buscar en la web"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="theme" aria-label="Cambiar al modo claro"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
 <a class="intranet pill" href="https://intranet.deetsiadi.com/"><svg class="icon lock" aria-hidden="true"><use href="#i-lock"/></svg> Intranet</a>
@@ -68,19 +69,30 @@
 <div class="side"><div class="miniart"><img class="object" src="/assets/oficina/horario.svg" width="224" height="220" alt=""><svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg></div>
 <h1>Actividades <em>de la Dele<svg class="icon line" aria-hidden="true"><use href="#i-line"/></svg></em></h1>
 <p>Los planes, las fechas y las inscripciones se publican en <a href="https://www.instagram.com/deetsiadi/">@deetsiadi</a>.</p>
-<div class="actions"><a class="pill" href="/areas/actividades/?consulta=1">Proponer un plan <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a><a class="link" href="https://calendar.google.com/calendar/embed?src=248007792a322a09edb3aa1dcb6c77183b6f016dc5f13ffecfff6660a9527f27%40group.calendar.google.com&amp;ctz=Europe%2FMadrid">Calendario <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a></div></div>
+<div class="actions"><a class="pill" href="/areas/actividades/?consulta=1">Proponer un plan <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a><a class="link" href="https://calendar.google.com/calendar/embed?src=248007792a322a09edb3aa1dcb6c77183b6f016dc5f13ffecfff6660a9527f27%40group.calendar.google.com&amp;ctz=Europe%2FMadrid">Calendario <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a></div><a class="stub" id="nextSession" href="/actividades-2/actividades/#visitas">
+ <time datetime="2027-01-12"><b>12</b><span>ene 27</span></time>
+ <span><small class="micro">Campus de Vera · UPV</small><strong>Puertas abiertas</strong><span>Centros educativos · 9:30</span></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div>
 <div class="reader"><div class="picker"><label class="sr" for="posts">Ver en Instagram</label><select id="posts"><option value="deetsiadi">Últimas publicaciones</option><option value="p/Df4boF3CAMw">Torneo de Clash Royale</option><option value="p/DfzaQtkCP9Y">Tarjetas navideñas</option><option value="p/DfkNie-CNju">Cinefórum de Navidad</option></select>
 <a href="https://www.instagram.com/deetsiadi/" id="outside">Abrir en Instagram <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a></div>
 <div class="frame"><iframe title="Últimas publicaciones de @deetsiadi en Instagram" src="https://www.instagram.com/deetsiadi/embed/" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="notice">Si Instagram no carga, <a href="https://www.instagram.com/deetsiadi/" id="fallback" target="_blank" rel="noopener">abre las publicaciones en una pestaña nueva</a>.</p></div></section>
-<section class="band"><div class="wrap"><h2>Agenda del campus</h2><p class="intro">Puertas abiertas de la UPV en el campus de Vera. El itinerario 2 reúne los cinco grados de la ETSIADI en el edificio Nexus (6G).</p>
-<div id="agenda">
+<section class="band" id="visitas"><div class="wrap"><h2>Puertas abiertas</h2><p class="intro">Campus de Vera · Edificio Nexus (6G). Elige el itinerario 2 para conocer los cinco grados de la Escuela.</p>
+<div class="sessions" hidden>
+ <div><label for="session">Elige tu visita · 2027</label><select id="session"></select>
+ <div id="visitInfo" aria-live="polite"><strong></strong><p></p></div>
+ <div class="actions"><a class="pill" id="bookVisit">Inscripción en la UPV <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><a id="ical" class="link" download>Guardar en mi calendario ↓</a></div>
+ <small>Guardar la fecha no reserva plaza. Comprueba la disponibilidad en la UPV.</small></div>
+ <div class="pass" aria-hidden="true"><div class="micro">ETSIADI &nbsp; / &nbsp; Vera</div><b></b><span></span><i>Itinerario 2</i><div class="micro">Nexus · 6G</div></div></div>
+ <p id="pastVisit" hidden>Estas visitas ya han terminado. Consulta las próximas convocatorias de la UPV.</p>
+ <div id="agenda">
 <a class="event" href="https://www.upv.es/contenidos/jpa/sesiones-presenciales-para-centros-vera/" data-dates="01-12 01-19 01-26 02-02 02-09 02-16 02-18 02-23 03-02 03-09"><time datetime="2027-01-12">12 ene 2027</time><strong>Visitas para institutos y colegios</strong><span>9:30 · Nexus</span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a class="event" href="https://www.upv.es/contenidos/jpa/sesiones-presenciales-para-familias-vera/" data-dates="02-06 02-20 03-06 03-13 04-10"><time datetime="2027-02-06">6 feb 2027</time><strong>Jornadas para familias</strong><span>9:00 · Nexus</span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
 </div>
 </div></section>
-<section class="wrap archive"><details><summary>Archivo del curso 2025/26</summary><p>El 5 de marzo de 2026 organizamos un torneo de truc y el día 6 nos reunimos para el cinefórum.</p><a href="/assets/img/2026/02/torneo-truc.png"><img alt="Cartel del torneo de truc" class="snapshot" loading="lazy" src="/assets/img/2026/02/torneo-truc-724.png"></a></details></section>
+<section class="wrap archive" id="archivo"><details><summary>Archivo del curso 2025/26</summary><p>El 5 de marzo de 2026 organizamos un torneo de truc y el día 6 nos reunimos para el cinefórum.</p><a data-poster href="/assets/img/2026/02/torneo-truc.png"><img alt="Cartel del torneo de truc" class="snapshot" loading="lazy" src="/assets/img/2026/02/torneo-truc-724.png"></a></details></section>
 <div class="wrap handoff"><span>¿Necesitas ayuda?</span><a class="link" href="/areas/actividades/">Área de Actividades <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div></main>
+ <dialog id="albumView" aria-label="Visor de imágenes"><form method="dialog"><span></span><button aria-label="Cerrar imagen">×</button></form>
+ <img alt="" loading="lazy" src="/assets/img/2026/02/torneo-truc-724.png"><div><button aria-label="Imagen anterior">←</button><a class="link" target="_blank" rel="noopener">Ver original ↗</a><button aria-label="Imagen siguiente">→</button></div></dialog>
 <footer><div class="wrap foot">
 <div><a class="brand" href="/"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg> DEETSIADI</a><p>ETSIADI · Universitat Politècnica de València</p>
 <a href="/contacto/">Edificio 7B · Planta 0 · V.7B.0.021</a><a href="mailto:delegacion@etsiadi.upv.es">delegacion@etsiadi.upv.es</a></div>
@@ -89,4 +101,6 @@
 <nav aria-label="Delegación"><strong>La Dele</strong><a href="/areas/">Áreas de la Dele</a><a href="/equipo-nuevo/">Equipo 2025/26</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/contacto/">Contacto</a><a href="https://www.instagram.com/deetsiadi/">Instagram <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a></nav>
 </div><div class="wrap bottom"><span>Delegación de Estudiantes · ETSIADI</span><a href="/privacidad/">Privacidad</a></div></footer>
 <script defer src="/assets/publica.js"></script><script defer src="/assets/actividades.js"></script>
+<script defer src="/assets/agenda.js"></script>
+<script defer src="/assets/album.js"></script>
 </body></html>

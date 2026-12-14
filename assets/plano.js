@@ -213,7 +213,7 @@ function escuela(canvas, giro, altura, avance) {
         c.save();
         c.globalAlpha=rotulos;
         c.fillStyle=tinta;
-        c.font='44px "Bebas Neue", sans-serif';
+        c.font='44px Bebas, sans-serif';
         c.textAlign='center';
         c.textBaseline='middle';
         for(const [text,x] of [['7B',211],['7E',-211]]) c.fillText(text,...punto([x,239,z]),78);
@@ -310,6 +310,7 @@ function render(value){
  const opened=value>.86;
  pin.hidden=!opened;
  drawing.classList.toggle('open',value>.55);
+ drawing.classList.toggle('routed',value>.91);
  toggleMap.setAttribute('aria-expanded',String(opened));
  toggleMap.firstChild.textContent=opened?'Ver edificio 3D ':'Ver planta 0 ';
  canvas.setAttribute('aria-label',opened?'Planta 0. Trinquet arriba y hall abajo. Desde el hall toma el pasillo derecho del ala 7B. El despacho V.7B.0.021 está a la izquierda tras la pasarela.':desc);
@@ -352,4 +353,44 @@ window.addEventListener('resize',follow);
 motion.addEventListener('change',()=>{if(!motion.matches)follow();else seek(target)});
 if(location.pathname.startsWith('/contacto')||location.hash==='#ubicacion'){forced=1;target=1;render(1)}else{render(0);follow()}
 window.addEventListener('hashchange',()=>{if(location.hash==='#ubicacion')setMap(true)});
+const save=$('#saveMap');
+if(save && HTMLCanvasElement.prototype.toBlob && window.Path2D){
+ save.hidden=false;
+ save.onclick=async()=>{
+   await document.fonts.ready;
+   const image=document.createElement('canvas'),plan=document.createElement('canvas');
+   image.width=1455;image.height=1485;
+   plan.width=1455;plan.height=1050;
+   escuela(plan,0,0,1);
+   const ctx=image.getContext('2d');
+   ctx.fillStyle='#fff3e0';ctx.fillRect(0,0,image.width,image.height);
+   ctx.scale(1.5,1.5);
+   ctx.fillStyle='#202031';ctx.font='700 25px CourierP, monospace';
+   ctx.fillText('DEETSIADI   /   UPV   ·   CAMPUS DE VERA',58,62);
+   ctx.font='68px Bebas, sans-serif';ctx.fillText('Del hall a la Dele',56,135);
+   ctx.save();ctx.translate(0,130);
+   ctx.drawImage(plan,0,0,970,700);
+   ctx.strokeStyle=ctx.fillStyle='#ad0b30';
+   ctx.lineWidth=7;ctx.lineCap='round';
+   ctx.stroke(new Path2D($('#way').getAttribute('d')));
+   ctx.beginPath();ctx.arc(340,617,10,0,Math.PI*2);ctx.fill();
+   ctx.font='60px Bebas, sans-serif';ctx.fillText('V.7B.0.021',640,290);
+   ctx.font='700 26px DM, sans-serif';ctx.fillStyle='#202031';
+   ctx.fillText('7B · Planta 0',640,338);
+   ctx.restore();
+   ctx.font='500 29px DM, sans-serif';
+   ctx.fillText('Desde el hall, toma el pasillo de la derecha.',56,863);
+   ctx.fillText('Pasada la pasarela, mira a la izquierda.',56,905);
+   ctx.font='700 22px CourierP, monospace';
+   ctx.fillText('deetsiadi.com/contacto/     ·     963 879 189',56,956);
+   image.toBlob(blob=>{
+     if(!blob){location.assign(pin.href);return}
+     const link=document.createElement('a');
+     link.href=URL.createObjectURL(blob);
+     link.download='DEETSIADI-planta-0.png';
+     link.click();
+     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   });
+ };
+}
 })();

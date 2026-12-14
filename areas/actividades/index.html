@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/css/interiores.css">
 <link rel="stylesheet" href="/assets/css/areas.css">
 <link rel="stylesheet" href="/assets/css/paletas.css">
+<link rel="stylesheet" href="/assets/css/detalles.css">
 </head>
 <body id="inicio" class="inside">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -52,7 +53,7 @@
 <a class="brand" href="/" aria-label="DEETSIADI, inicio"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg> DEETSIADI</a>
 <button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <nav id="nav" aria-label="Principal">
-<a href="/etsiadi/">Estudios</a><a href="/herramientas/">Trámites</a><a href="/actividades-2/actividades/">Actividades</a><a href="/areas/" aria-current="true">Áreas</a><a href="/preguntas-frecuentes/">Dudas</a><a href="/contacto/">Contacto</a></nav>
+<a href="/etsiadi/">Estudios<small>Guías, horarios y aulas</small></a><a href="/herramientas/">Trámites<small>Evaluación y becas</small></a><a href="/actividades-2/actividades/">Actividades<small>Agenda e Instagram</small></a><a href="/areas/" aria-current="true">Áreas<small>A quién acudir</small></a><a href="/preguntas-frecuentes/">Dudas<small>Preguntas frecuentes</small></a><a href="/contacto/">Contacto<small>Despacho y correo</small></a></nav>
 <div class="top-actions">
 <button id="find" aria-label="Buscar en la web"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="theme" aria-label="Cambiar al modo claro"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
 <a class="intranet pill" href="https://intranet.deetsiadi.com/"><svg class="icon lock" aria-hidden="true"><use href="#i-lock"/></svg> Intranet</a>
@@ -73,15 +74,15 @@
  <img class="lettering" src="/assets/rotulos/actividades.svg" alt="">
  <img class="totem" src="/assets/mascotas/actividades.webp" width="360" height="360" alt="">
  <svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg><svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg><span class="scrawl">Actividades</span></div></div></div>
- <section class="band"><div class="wrap split"><div><h2>De la idea al plan</h2><p>Piensa a quién va dirigido, cuánta gente cabe y cuánto duraría. Si necesitas material o un aula concreta, inclúyelo en tu propuesta.</p></div><div><a href="/areas/comunicaciones/" class="row"><span><strong>Difundir un evento</strong><small>Para actividades con fecha y cartel</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/actividades-2/" class="row"><span><strong>Vida universitaria</strong><small>Servicios y deporte en el campus</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
+ <section class="band"><div class="wrap split"><div><h2>Del aula al torneo</h2><p>El 5 de marzo jugamos al truc en el aula S02. Al día siguiente, cinefórum. ¿Qué te apetece organizar entre clases?</p><a class="inline-note" href="/actividades-2/actividades/#archivo">Ver el cartel de truc <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div><div><a href="/areas/comunicaciones/" class="row"><span><strong>Difundir un evento</strong><small>Para actividades con fecha y cartel</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/actividades-2/" class="row"><span><strong>Vida universitaria</strong><small>Servicios y deporte en el campus</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
  <nav class="wrap siblings" aria-label="Otras áreas"><a href="/areas/infraestructuras/"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg><span>Infraestructuras</span></a><a href="/areas/" aria-label="Ver las siete áreas"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a><a href="/areas/deportes/"><span>Deportes</span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></nav>
  <dialog id="letter" aria-labelledby="letter-title">
  <form method="dialog"><h2 id="letter-title">Actividades</h2><button aria-label="Cerrar consulta">×</button></form>
- <p>Correo de la Delegación · <b>delegacion@etsiadi.upv.es</b>.</p>
- <label for="reason">Motivo</label><select id="reason"><option data-hint="Nombre de la actividad, fecha aproximada, duración, aforo y material necesario.">Propuesta de actividad</option><option data-hint="Actividad que te interesa, disponibilidad y cómo te gustaría ayudar.">Colaborar en un evento</option><option data-hint="Nombre y fecha del evento y duda sobre la inscripción.">Duda sobre una inscripción</option></select>
- <label for="bodyText">Tu mensaje</label><p id="hint" aria-live="polite"></p>
- <textarea id="bodyText" rows="4" maxlength="850" aria-describedby="hint" placeholder="Hola, os escribo porque…"></textarea>
- <p>Tú decides cuándo enviarlo desde tu correo.</p>
+ <p>Para <b>delegacion@etsiadi.upv.es</b></p>
+ <label for="reason">Motivo</label><select id="reason"><option data-start="Me apetece organizar [idea] para [grupo]. Había pensado en [fecha o hueco entre clases]. ¿Lo vemos juntos?" data-hint="Nombre de la actividad, fecha aproximada, duración, aforo y material necesario.">Propuesta de actividad</option><option data-start="Me gustaría ayudar con [actividad]. Tengo libre [horario]. ¿Qué os hace falta?" data-hint="Actividad que te interesa, disponibilidad y cómo te gustaría ayudar.">Colaborar en un evento</option><option data-start="Intento apuntarme a [actividad] y me pasa [qué ocurre]. ¿Me podéis orientar?" data-hint="Nombre y fecha del evento y duda sobre la inscripción.">Duda sobre una inscripción</option></select>
+ <div class="start-line"><label for="bodyText">Tu mensaje</label><button type="button" id="start" hidden>Ayúdame a empezar</button></div><p id="hint" aria-live="polite"></p>
+ <textarea id="bodyText" rows="4" maxlength="850" aria-describedby="hint" placeholder="Hola, os escribo porque…"></textarea><span id="incomplete" hidden>Completa los huecos entre corchetes antes de enviarlo.</span>
+ <p>Tú lo envías desde tu correo.</p>
  <div class="actions"><a class="pill" href="mailto:delegacion@etsiadi.upv.es?subject=Actividades%20%C2%B7%20Propuesta%20de%20actividad" id="mail">Abrir mi correo <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><button type="button" class="link" id="copyLetter">Copiar texto</button></div><p role="status" id="message"></p></dialog>
  </div>
 </main>

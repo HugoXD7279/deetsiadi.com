@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/css/interiores.css">
 <link rel="stylesheet" href="/assets/css/areas.css">
 <link rel="stylesheet" href="/assets/css/paletas.css">
+<link rel="stylesheet" href="/assets/css/detalles.css">
 </head>
 <body id="inicio" class="inside">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -52,7 +53,7 @@
 <a class="brand" href="/" aria-label="DEETSIADI, inicio"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg> DEETSIADI</a>
 <button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <nav id="nav" aria-label="Principal">
-<a href="/etsiadi/">Estudios</a><a href="/herramientas/">Trámites</a><a href="/actividades-2/actividades/">Actividades</a><a href="/areas/" aria-current="true">Áreas</a><a href="/preguntas-frecuentes/">Dudas</a><a href="/contacto/">Contacto</a></nav>
+<a href="/etsiadi/">Estudios<small>Guías, horarios y aulas</small></a><a href="/herramientas/">Trámites<small>Evaluación y becas</small></a><a href="/actividades-2/actividades/">Actividades<small>Agenda e Instagram</small></a><a href="/areas/" aria-current="true">Áreas<small>A quién acudir</small></a><a href="/preguntas-frecuentes/">Dudas<small>Preguntas frecuentes</small></a><a href="/contacto/">Contacto<small>Despacho y correo</small></a></nav>
 <div class="top-actions">
 <button id="find" aria-label="Buscar en la web"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="theme" aria-label="Cambiar al modo claro"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
 <a class="intranet pill" href="https://intranet.deetsiadi.com/"><svg class="icon lock" aria-hidden="true"><use href="#i-lock"/></svg> Intranet</a>
@@ -73,15 +74,15 @@
  <img class="lettering" src="/assets/rotulos/academicas.svg" alt="">
  <img class="totem" src="/assets/mascotas/academicas.webp" width="360" height="360" alt="">
  <svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg><svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg><span class="scrawl">Académicas</span></div></div></div>
- <section class="band"><div class="wrap split"><div><h2>Para revisar una nota</h2><p>Localiza en la guía docente el apartado de evaluación y apunta la fecha de la revisión. Si se acerca un plazo oficial, consulta con Secretaría sin esperar nuestra respuesta.</p></div><div><a href="https://www.upv.es/entidades/etsiadi/horarios-de-examenes/" class="row"><span><strong>Fechas de exámenes</strong><small>Calendarios de la Escuela</small></span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><a href="https://www.upv.es/entidades/etsiadi/contactar-con-secretaria/" class="row"><span><strong>Secretaría</strong><small>Trámites y plazos oficiales</small></span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a></div></div></section>
+ <section class="band"><div class="wrap split"><div><h2>¿Qué llevo a la revisión?</h2><p>Apunta el ejercicio que quieres revisar y el criterio de la guía docente que te genera dudas. Si vence un plazo, consulta a Secretaría sin esperar nuestra respuesta.</p></div><div><a href="https://www.upv.es/entidades/etsiadi/horarios-de-examenes/" class="row"><span><strong>Fechas de exámenes</strong><small>Calendarios de la Escuela</small></span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><a href="https://www.upv.es/entidades/etsiadi/contactar-con-secretaria/" class="row"><span><strong>Secretaría</strong><small>Trámites y plazos oficiales</small></span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a></div></div></section>
  <nav class="wrap siblings" aria-label="Otras áreas"><a href="/areas/unipersonales/"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg><span>Unipersonales</span></a><a href="/areas/" aria-label="Ver las siete áreas"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a><a href="/areas/infraestructuras/"><span>Infraestructuras</span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></nav>
  <dialog id="letter" aria-labelledby="letter-title">
  <form method="dialog"><h2 id="letter-title">Académicas</h2><button aria-label="Cerrar consulta">×</button></form>
- <p>Correo de la Delegación · <b>delegacion@etsiadi.upv.es</b>.</p>
- <label for="reason">Motivo</label><select id="reason"><option data-hint="Titulación y asignatura, fecha de la revisión y criterio que quieres consultar.">Revisión de examen</option><option data-hint="Asignatura, grupo, qué ocurrió y cuándo. Evita identificar a otros estudiantes.">Incidencia en clase</option><option data-hint="Plan de estudios, bloque y requisito que necesitas aclarar. No adjuntes el expediente.">Evaluación por currículum</option></select>
- <label for="bodyText">Tu mensaje</label><p id="hint" aria-live="polite"></p>
- <textarea id="bodyText" rows="4" maxlength="850" aria-describedby="hint" placeholder="Hola, os escribo porque…"></textarea>
- <p>Tú decides cuándo enviarlo desde tu correo.</p>
+ <p>Para <b>delegacion@etsiadi.upv.es</b></p>
+ <label for="reason">Motivo</label><select id="reason"><option data-start="Tengo la revisión de [asignatura] el [fecha]. He mirado la guía y no entiendo cómo se aplica [criterio]. ¿Me echáis una mano?" data-hint="Titulación y asignatura, fecha de la revisión y criterio que quieres consultar.">Revisión de examen</option><option data-start="En [asignatura y grupo], el [fecha] pasó [qué ocurrió]. ¿Con quién podemos hablarlo?" data-hint="Asignatura, grupo, qué ocurrió y cuándo. Evita identificar a otros estudiantes.">Incidencia en clase</option><option data-start="Estudio [titulación y plan]. Tengo una duda sobre el bloque [nombre] y el requisito de [requisito]. ¿Dónde puedo comprobarlo?" data-hint="Plan de estudios, bloque y requisito que necesitas aclarar. No adjuntes el expediente.">Evaluación por currículum</option></select>
+ <div class="start-line"><label for="bodyText">Tu mensaje</label><button type="button" id="start" hidden>Ayúdame a empezar</button></div><p id="hint" aria-live="polite"></p>
+ <textarea id="bodyText" rows="4" maxlength="850" aria-describedby="hint" placeholder="Hola, os escribo porque…"></textarea><span id="incomplete" hidden>Completa los huecos entre corchetes antes de enviarlo.</span>
+ <p>Tú lo envías desde tu correo.</p>
  <div class="actions"><a class="pill" href="mailto:delegacion@etsiadi.upv.es?subject=Acad%C3%A9micas%20%C2%B7%20Revisi%C3%B3n%20de%20examen" id="mail">Abrir mi correo <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><button type="button" class="link" id="copyLetter">Copiar texto</button></div><p role="status" id="message"></p></dialog>
  </div>
 </main>

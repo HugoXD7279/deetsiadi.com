@@ -27,8 +27,14 @@
  const status = dialog.querySelector('#message');
  const draftLink = dialog.querySelector('#mail');
  const subject = ()=>area+' · '+reason.value;
- const body = ()=>text.value.trim() || 'Hola, me gustaría consultar con el área de '+area+' el siguiente tema: '+reason.value.toLowerCase()+'.\n\n';
+ const start=dialog.querySelector('#start');
+ const drafts=new Map();
+ const body=()=>text.value.trim()||'Hola, Dele:\n\n';
  function update() {
+   drafts.set(reason.value,text.value);
+   start.hidden=text.value.length>0;
+   hint.hidden=!!text.value;
+   dialog.querySelector('#incomplete').hidden=!/\[[^\]]+\]/.test(text.value);
    hint.textContent = reason.selectedOptions[0].dataset.hint;
    draftLink.href='mailto:'+email+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body());
    status.textContent='';
@@ -39,7 +45,20 @@
    reason.focus({preventScroll:true});
  }
  trigger.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();open()}});
- reason.onchange=update;
+ reason.onchange=()=>{
+   text.value=drafts.get(reason.value)||'';
+   update();
+ };
+ start.onclick=()=>{
+   if(text.value)return;
+   text.value='Hola, Dele:\n\n'+reason.selectedOptions[0].dataset.start+'\n\n¡Gracias!';
+   update();
+   text.focus();
+   const field=text.value.match(/\[[^\]]+\]/);
+   if(field)text.setSelectionRange(field.index,field.index+field[0].length);
+   else text.setSelectionRange(text.value.length,text.value.length);
+   text.scrollTop=0;
+ };
  text.oninput=update;
  dialog.querySelector('#copyLetter').onclick=async()=>{
    try {

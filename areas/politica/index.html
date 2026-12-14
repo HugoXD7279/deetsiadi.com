@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/css/interiores.css">
 <link rel="stylesheet" href="/assets/css/areas.css">
 <link rel="stylesheet" href="/assets/css/paletas.css">
+<link rel="stylesheet" href="/assets/css/detalles.css">
 </head>
 <body id="inicio" class="inside">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -52,7 +53,7 @@
 <a class="brand" href="/" aria-label="DEETSIADI, inicio"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg> DEETSIADI</a>
 <button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <nav id="nav" aria-label="Principal">
-<a href="/etsiadi/">Estudios</a><a href="/herramientas/">Trámites</a><a href="/actividades-2/actividades/">Actividades</a><a href="/areas/" aria-current="true">Áreas</a><a href="/preguntas-frecuentes/">Dudas</a><a href="/contacto/">Contacto</a></nav>
+<a href="/etsiadi/">Estudios<small>Guías, horarios y aulas</small></a><a href="/herramientas/">Trámites<small>Evaluación y becas</small></a><a href="/actividades-2/actividades/">Actividades<small>Agenda e Instagram</small></a><a href="/areas/" aria-current="true">Áreas<small>A quién acudir</small></a><a href="/preguntas-frecuentes/">Dudas<small>Preguntas frecuentes</small></a><a href="/contacto/">Contacto<small>Despacho y correo</small></a></nav>
 <div class="top-actions">
 <button id="find" aria-label="Buscar en la web"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="theme" aria-label="Cambiar al modo claro"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg> <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
 <a class="intranet pill" href="https://intranet.deetsiadi.com/"><svg class="icon lock" aria-hidden="true"><use href="#i-lock"/></svg> Intranet</a>
@@ -73,15 +74,15 @@
  <img class="lettering" src="/assets/rotulos/politica.svg" alt="">
  <img class="totem" src="/assets/mascotas/politica.webp" width="360" height="360" alt="">
  <svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg><svg class="icon spark" aria-hidden="true"><use href="#i-spark"/></svg><span class="scrawl">Política Universitaria</span></div></div></div>
- <section class="band"><div class="wrap split"><div><h2>Cómo plantear un cambio</h2><p>Explica a qué colectivo afecta, describe un ejemplo y propón una mejora concreta. Para una incidencia individual con una nota, consulta primero con Académicas.</p></div><div><a href="https://www.upv.es/entidades/etsiadi/organos-de-gobierno-2/" class="row"><span><strong>Órganos de gobierno</strong><small>Junta de Escuela y comisiones</small></span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><a href="/areas/academicas/" class="row"><span><strong>Incidencias de evaluación</strong><small>Revisiones y criterios docentes</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/equipo-nuevo/" class="row"><span><strong>Equipo de la Delegación</strong><small>Representantes del curso 2025/26</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
+ <section class="band"><div class="wrap split"><div><h2>¿Os pasa a varios grupos?</h2><p>Si os coinciden dos prácticas, por ejemplo, anotad las asignaturas, los grupos y las fechas. Así podemos plantearlo sin dar nombres.</p><a class="inline-note" href="/areas/politica/?consulta=3">Contar un problema de grupo <svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div><div><a href="https://www.upv.es/entidades/etsiadi/organos-de-gobierno-2/" class="row"><span><strong>Órganos de gobierno</strong><small>Junta de Escuela y comisiones</small></span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><a href="/areas/academicas/" class="row"><span><strong>Incidencias de evaluación</strong><small>Revisiones y criterios docentes</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/equipo-nuevo/" class="row"><span><strong>Equipo de la Delegación</strong><small>Representantes del curso 2025/26</small></span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></div></div></section>
  <nav class="wrap siblings" aria-label="Otras áreas"><a href="/areas/comunicaciones/"><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg><span>Comunicaciones</span></a><a href="/areas/" aria-label="Ver las siete áreas"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a><a href="/areas/unipersonales/"><span>Unipersonales</span><svg class="icon right" aria-hidden="true"><use href="#i-right"/></svg></a></nav>
  <dialog id="letter" aria-labelledby="letter-title">
  <form method="dialog"><h2 id="letter-title">Política Universitaria</h2><button aria-label="Cerrar consulta">×</button></form>
- <p>Correo de la Delegación · <b>delegacion@etsiadi.upv.es</b>.</p>
- <label for="reason">Motivo</label><select id="reason"><option data-hint="Qué cambiarías, a qué grupo afecta y qué solución propones.">Propuesta para la Junta</option><option data-hint="Titulación, curso y órgano de representación que te interesa.">Consulta sobre representación</option><option data-hint="Qué ocurre, desde cuándo y a qué cursos afecta. No incluyas nombres de terceros.">Problema colectivo</option></select>
- <label for="bodyText">Tu mensaje</label><p id="hint" aria-live="polite"></p>
- <textarea id="bodyText" rows="4" maxlength="850" aria-describedby="hint" placeholder="Hola, os escribo porque…"></textarea>
- <p>Tú decides cuándo enviarlo desde tu correo.</p>
+ <p>Para <b>delegacion@etsiadi.upv.es</b></p>
+ <label for="reason">Motivo</label><select id="reason"><option data-start="Nos gustaría llevar a la Junta una propuesta sobre [tema]. Nos afecta a [grupo] y creemos que ayudaría [cambio]. ¿Cómo la planteamos?" data-hint="Qué cambiarías, a qué grupo afecta y qué solución propones.">Propuesta para la Junta</option><option data-start="¿Quién representa a [grupo o titulación] en [órgano]? Queremos consultar [tema]." data-hint="Titulación, curso y órgano de representación que te interesa.">Consulta sobre representación</option><option data-start="A varios grupos nos está pasando [problema]. Por ejemplo, [caso y fecha]. ¿Podemos hablarlo con vosotros?" data-hint="Qué ocurre, desde cuándo y a qué cursos afecta. No incluyas nombres de terceros.">Problema colectivo</option></select>
+ <div class="start-line"><label for="bodyText">Tu mensaje</label><button type="button" id="start" hidden>Ayúdame a empezar</button></div><p id="hint" aria-live="polite"></p>
+ <textarea id="bodyText" rows="4" maxlength="850" aria-describedby="hint" placeholder="Hola, os escribo porque…"></textarea><span id="incomplete" hidden>Completa los huecos entre corchetes antes de enviarlo.</span>
+ <p>Tú lo envías desde tu correo.</p>
  <div class="actions"><a class="pill" href="mailto:delegacion@etsiadi.upv.es?subject=Pol%C3%ADtica%20Universitaria%20%C2%B7%20Propuesta%20para%20la%20Junta" id="mail">Abrir mi correo <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a><button type="button" class="link" id="copyLetter">Copiar texto</button></div><p role="status" id="message"></p></dialog>
  </div>
 </main>
