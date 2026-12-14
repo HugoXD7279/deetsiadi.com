@@ -364,8 +364,19 @@ if(courseFilter){
   if(!matches.length){
    matches=entries.filter(({tokens})=>words.every(word=>tokens.some(t=>t.includes(word)||near(word,t))));
   }
-  entries.forEach(entry=>entry.row.hidden=!matches.includes(entry));
   const size=matches.length;
+  entries.forEach(entry=>{
+   const row=entry.row;
+   row.hidden=!matches.includes(entry);
+   const short=row.querySelector('.short-name');
+   if(!short)return;
+   // Si la abreviatura omite la palabra buscada, muestra el nombre completo.
+   const full=row.querySelector('strong');
+   const expand=size===1&&!row.hidden&&words.some(word=>
+    word.length>2&&!clean(short.textContent).includes(word)&&clean(full.textContent).includes(word));
+   full.hidden=!expand;
+   short.hidden=expand;
+  });
   $('#showAll').hidden=!!size;
   list.classList.toggle('single-match',size===1);
   status.classList.toggle('sr',size===1);
