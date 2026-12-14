@@ -546,7 +546,10 @@
 .study-list #showAll{grid-area:2/2/3/4;justify-self:end;min-height:44px;font-size:15px}
 .constellation:not(:has(.discipline:not([hidden]))){margin-top:0}
 .constellation{--count:3;--gutter:24px;display:flex;justify-content:center;flex-wrap:wrap;gap:40px var(--gutter);margin-top:32px}
-#comparar .constellation{--count:5}
+@media(min-width:1100px){
+ .study-list .constellation{--count:5;row-gap:32px}
+ .study-list .discipline .orbit img{width:80%}
+}
 .discipline{display:flex;flex-direction:column;align-items:center;text-align:center;flex:0 0 calc((100% + var(--gutter)) / var(--count) - var(--gutter));min-width:0;line-height:1.24;text-wrap:balance;position:relative}
 .discipline .orbit{width:min(94%,244px);margin-bottom:16px}
 .discipline .orbit img{width:72%}
@@ -561,14 +564,14 @@
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
  .discipline:is(:hover,:focus-visible) img{transform:translateY(-5px) rotate(-5deg)}
 }
-@media(max-width:1099px){#comparar .constellation{--count:3}}
+
 @media(max-width:800px){
  .study-line{gap:4px 12px}
  .study-line .link{margin-left:auto;font-size:14px;min-height:32px}
  .study-list .degree-filter{width:100%;margin-top:8px}
 }
 @media(max-width:680px){
- #comparar .constellation,.constellation{--count:2;--gutter:16px;row-gap:32px;margin-top:24px}
+ .constellation{--count:2;--gutter:16px;row-gap:32px;margin-top:24px}
  .discipline .orbit{width:min(98%,192px);margin-bottom:12px}
  .discipline .orbit img{width:78%}
  .discipline :is(strong,.short-name){font-size:clamp(15px,4.2vw,17px);margin-bottom:8px;overflow-wrap:anywhere}
