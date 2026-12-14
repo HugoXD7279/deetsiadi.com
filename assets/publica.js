@@ -190,7 +190,18 @@ function filter(){
  }));
  results.scrollTop=0;
 }
-$('#find').onclick=()=>{showMenu(false);query.value='';query.placeholder='Buscar en la Dele';filter();fitSearch();viewport?.addEventListener('resize',fitSearch);modal.showModal();query.focus()};
+$('#find').onclick=()=>{
+ // El navegador devuelve el foco al elemento activo antes de abrir el diálogo.
+ if(nav.contains(document.activeElement)&&menu.offsetWidth)menu.focus({preventScroll:true});
+ showMenu(false);
+ query.value='';
+ query.placeholder='Buscar en la Dele';
+ filter();
+ fitSearch();
+ viewport?.addEventListener('resize',fitSearch);
+ modal.showModal();
+ query.focus();
+};
 modal.addEventListener('click',e=>{if(e.target===modal){
  const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 }});
