@@ -6,9 +6,8 @@
    const [id, info] = [...link.querySelectorAll('small > span')].map(part=>part.textContent);
    const [entry, seats] = [...link.querySelectorAll('i > span')].map(part=>part.textContent);
    return {id, info, entry, seats, name:link.querySelector('strong').textContent,
-     url:link.href, image:link.querySelector('img').src, courses:link.dataset.courses};
+     url:link.href, image:link.querySelector('img').src};
  });
- const grade = !!rows[0].courses;
  const params = new URLSearchParams(location.search);
  const requested = (params.get('comparar') || '').toUpperCase().split(',');
  const fields = [...panel.querySelectorAll('select')];
@@ -22,11 +21,11 @@
    side.dataset.id = item.id;
    side.querySelector('img').src = item.image;
    side.querySelector('strong').textContent = item.name;
-   const values = [item.entry,item.seats,item.info,item.courses];
+   const values = [item.entry,item.seats,item.info];
    panel.querySelectorAll('.pair-stat').forEach((el,k)=>el.children[i+1].textContent=values[k]);
    const link = panel.querySelectorAll('.pair-actions a')[i];
    link.href = item.url;
-   link.querySelector('span').textContent = (grade?'Guía ':'UPV ')+item.id;
+   link.querySelector('span').textContent = 'Recursos '+item.id;
    status.textContent = '';
    panel.querySelector('#pairURL').hidden = true;
  }

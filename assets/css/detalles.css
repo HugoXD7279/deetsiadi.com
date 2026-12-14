@@ -88,14 +88,6 @@
 #compare p{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.35}
 #compare p:empty{margin:0}
 #sharePair{width:auto;height:auto;font-size:16px}
-.credits{width:100%;display:flex;gap:4px}
-.credits span{height:8px;border-radius:4px;background:var(--rule);transition:background .3s}
-.credits .filled{background:var(--accent)}
-.periods,.keep{font-size:15px;white-space:pre-wrap;color:var(--muted)}
-.periods{width:100%}
-.inside .keep{font-size:14px;margin-top:12px}
-.sum button:disabled{opacity:.64;cursor:default}
-.inside tr:has(input:checked){background:var(--band)}
 @media(max-width:580px){#pair{margin:0;order:-1}.pair-head,.pair-actions,.pair-stat{column-gap:12px}.pair-head img{width:56px}.pair-stat{padding:7px 0}}
 /* Visitas a Vera */
 .sessions{display:grid;align-items:center;gap:32px 10%;grid-template-columns:1fr;padding-top:32px}
@@ -482,28 +474,13 @@
 .degree-guide .facts dd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .degree-guide .facts small{font:600 14px/1.2 DM,sans-serif}
 .degree-guide .facts dt{margin-top:4px}
-.degree-guide .periods{white-space:normal;display:flex;flex-wrap:wrap;gap:4px 20px;font-variant-numeric:tabular-nums}
-.degree-guide td label{min-height:40px}
-.degree-guide td{padding-block:5px}
-.degree-guide td:not(:nth-child(2)){font-variant-numeric:tabular-nums}
-.degree-guide tbody tr:has(:checked){background:color-mix(in srgb,var(--accent) 10%,transparent)}
 @media(min-width:620px){.degree-guide .facts{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:800px){
  .degree-guide .mast{padding-block:24px 32px}
  .degree-guide .facts dt{font-size:15px}
- .degree-guide .copyhead>p{margin-top:16px!important}
  .degree-guide .actions{gap:8px 16px}
  .degree-guide .actions a{font-size:15px}
  .degree-guide .actions .pill{padding-inline:14px}
- .degree-guide .split{gap:12px}
-}
-.degree-guide th:first-child{padding-right:10px}
-.degree-guide th:nth-child(3){padding-right:8px}
-.degree-guide th abbr{text-decoration:none}
-@media(max-width:540px){
- .degree-guide th{letter-spacing:0;font:700 13px/1.2 DM,sans-serif;text-transform:none}
- .degree-guide .periods{gap:6px 12px;font-size:14px}
- .degree-guide td label{gap:6px}
 }
 @media(max-width:365px){
  .degree-guide .actions{gap:8px 12px}
