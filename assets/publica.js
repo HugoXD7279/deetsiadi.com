@@ -164,6 +164,9 @@ document.addEventListener('keydown',e=>{
 const courseFilter=$('#filter');
 if(courseFilter){
  const rows=all('.discipline');
+ const bar=$('.degree-filter');
+ bar.prepend($('#find svg').cloneNode(true));
+ courseFilter.placeholder=bar.querySelector('label').textContent;
  const entries=rows.map(row=>{
    const item=catalog.find(entry=>entry.url===row.getAttribute('href'));
    return {row,code:clean(row.querySelector('small span').textContent),tokens:tokenize(row.textContent).concat(item?.tokens||[])};
@@ -176,11 +179,11 @@ if(courseFilter){
    matches=entries.filter(({tokens})=>words.every(word=>tokens.some(t=>t.includes(word)||near(word,t))));
   }
   entries.forEach(entry=>entry.row.hidden=!matches.includes(entry));
-  const size=rows.filter(row=>!row.hidden).length;
+  const size=matches.length;
   $('#showAll').hidden=!!size;
-  $('.degree-filter [role=status]').textContent=size?size+' de '+rows.length:'Sin resultados';
+  bar.querySelector('[role=status]').textContent=!words.length?'':size?size+' de '+rows.length:'Sin resultados';
  };
- $('.degree-filter').hidden=false;
+ bar.hidden=false;
  courseFilter.oninput=updateCourses;
  $('#showAll').onclick=()=>{courseFilter.value='';updateCourses();courseFilter.focus()};
  window.addEventListener('pageshow',updateCourses);
