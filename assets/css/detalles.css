@@ -425,6 +425,11 @@
 .people figure:target img{outline:2px solid var(--accent);outline-offset:4px}
 .people figure:target,#equipo-deportes:target{scroll-margin-top:clamp(72px,24svh,240px)}
 #equipo-unipersonales{scroll-margin-top:32px}
+@media(min-width:540px) and (max-height:540px){
+ .people figure:target,#equipo-deportes:target{scroll-margin-top:8px}
+ .people img{max-width:clamp(108px,100svh - 158px,300px);margin-inline:auto}
+ .people figcaption{margin-top:10px}
+}
 #equipo-unipersonales:target,.people:has(#equipo-deportes:target) [id^="equipo-deportes-"] figcaption{color:var(--accent)}
 
 /* Un directorio ilustrado, sin tarjetas. */
