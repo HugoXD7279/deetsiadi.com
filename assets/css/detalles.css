@@ -457,8 +457,8 @@
 .discipline{display:flex;flex-direction:column;align-items:center;text-align:center;flex:0 0 calc((100% + var(--gutter)) / var(--count) - var(--gutter));min-width:0;line-height:1.24;text-wrap:balance;position:relative}
 .discipline .orbit{width:min(94%,244px);margin-bottom:16px}
 .discipline .orbit img{width:72%}
-.discipline .orbit:before{opacity:.55}
-.discipline .orbit:after{top:26%;left:94%}
+.discipline .orbit:before{opacity:.55;width:92%;left:4%}
+.discipline .orbit:after{top:26%;left:91%}
 .discipline small{display:contents}
 .discipline small span:first-child{font:bold clamp(18px,1.6vw,24px)/1.2 DM,sans-serif;letter-spacing:-.03em}
 .discipline .icon{position:absolute;top:0;right:0;color:var(--accent);opacity:0;transition:opacity .2s}
@@ -485,7 +485,7 @@
 #compare .pair-actions a{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 #compare .pair-actions .icon{width:1em}
 @media(max-width:800px){
- .study-list .copyhead h1{min-height:clamp(64px,17vw,92px)}
+ .study-list .copyhead h1{font-size:clamp(31px,9.7vw,60px);min-height:clamp(64px,17vw,92px)}
  .study-list .mast .planet{top:12px;width:min(22vw,108px)}
  .study-list .actions{gap:6px 16px}
  .study-list #pair{padding:10px 15px;gap:8px;font-size:15px}
