@@ -351,3 +351,16 @@ input[type=checkbox]{width:16px;height:16px}
  .study-index{grid-template-columns:1fr}
  .inside .study-index .row{padding-block:12px}
 }
+
+.feed .picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.feed .picker select{width:100%;max-width:320px;font-size:16px}
+.feed .picker a,.feed .notice a{min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.feed .notice{margin:0;text-align:right}
+.feed .notice a{font-size:14px;color:var(--accent)}
+@media(max-width:540px){
+ .feed .picker select{padding-inline:6px}
+ .feed .picker a{font-size:14px}
+ .feed .picker{margin-bottom:8px}
+ .feed .stub{margin-top:20px}
+ .feed .stub>span{padding-block:0}
+}

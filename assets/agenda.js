@@ -24,19 +24,20 @@
    if(!event)return;
    const {date,name,kind,url,begin,finish,start}=event;
    const families=kind==='familias';
-   const time=families?'9:00 · Fin previsto entre las 13:30 y las 14:00':'9:30 – 13:45';
-   const note=families?'Inscripciones desde el 15 de diciembre de 2026.':'La reserva la tramita tu centro.';
+   const time=families?'Empieza a las 9:00':'De 9:30 a 13:45';
+   const note=families?'Salida prevista entre las 13:30 y las 14:00.':'La reserva la tramita tu centro.';
+   $('.sessions small').textContent=families?'Inscripciones en la UPV desde el 15 de diciembre de 2026.':'Guardar la fecha no reserva plaza.';
    const language=['2027-01-26','2027-02-23','2027-03-09'].includes(date)?' Sesión principalmente en valenciano.':'';
    const priority=['2027-02-16','2027-02-18'].includes(date)?' Prioridad para centros de fuera de la ciudad de València.':'';
    $('#visitInfo strong').textContent=time;
    $('#visitInfo p').textContent=note+language+priority;
    $('#bookVisit').href=url;
    $('.pass b').textContent=local(event,{day:'numeric',month:'short'});
-   $('.pass span').textContent=name+' · '+start;
+   $('.pass span').textContent=name+' a las '+start;
    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DEETSIADI//Vera//ES','BEGIN:VEVENT',
      'UID:vera-'+date+'@deetsiadi.com','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(begin),'DTEND:'+stamp(finish),
-     'SUMMARY:Puertas abiertas UPV · ETSIADI · '+name,
-     'LOCATION:Edificio Nexus (6G) · Campus de Vera\\, València',
+     'SUMMARY:Puertas abiertas ETSIADI ('+name+')',
+     'LOCATION:Edificio Nexus (6G) en el campus de Vera\\, València',
      'DESCRIPTION:Itinerario 2. Requiere inscripción previa.'+(families?' Fin estimado.':''),
      'URL:'+url.slice(0,68)+'\r\n '+url.slice(68),'END:VEVENT','END:VCALENDAR',''];
    if(lastFile)URL.revokeObjectURL(lastFile);
@@ -52,7 +53,7 @@
      ticket.querySelector('time').dateTime=first.date;
      ticket.querySelector('time b').textContent=local(first,{day:'numeric'});
      ticket.querySelector('time span').textContent=local(first,{month:'short'})+' 27';
-     ticket.querySelector('span span').textContent=first.name+' · '+first.start;
+     ticket.querySelector('span span').textContent=(first.kind==='centros'?'Centros':'Familias')+' a las '+first.start;
      ticket.href='#visitas';
      ticket.onclick=e=>{
        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -69,7 +70,7 @@
    $('.sessions').hidden=!first;
    $('#pastVisit').hidden=!!first;
    if(!first){$('.intro').hidden=true;return}
-   picker.replaceChildren(...available.map(event=>new Option(local(event,{weekday:'short',day:'numeric',month:'long'})+' · '+event.name,event.date)));
+   picker.replaceChildren(...available.map(event=>new Option(local(event,{weekday:'short',day:'numeric',month:'short'})+' ('+(event.kind==='centros'?'Centros':'Familias')+')',event.date)));
    if(available.some(event=>event.date===selected))picker.value=selected;
    display();
  }
