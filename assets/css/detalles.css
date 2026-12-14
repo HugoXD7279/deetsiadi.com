@@ -478,7 +478,9 @@
 
 /* En vertical, el titular y la foto se reparten la altura disponible. */
 @media(max-width:659px){
- .home .top{height:clamp(60px,8.5svh,76px)}
+ .home{--cap:clamp(60px,8.5svh,76px)}
+ .home .top{height:var(--cap)}
+ .home .hero{min-height:calc(100svh - var(--cap) - 24px);align-content:space-evenly}
  .home .hero{padding-block:clamp(16px,3svh,32px) 12px;gap:clamp(16px,2.4svh,28px)}
  .home .hero-copy{width:100%;margin-inline:auto;text-align:center}
  .home .hero h1{width:min(96cqw,40svh);height:min(51cqw,21.25svh);font-size:min(34cqw,14.16svh);margin:clamp(14px,2svh,22px) auto clamp(12px,1.8svh,24px)}
@@ -489,6 +491,11 @@
  .home .hero .art{width:min(103%,max(280px,44svh));margin:6px auto 0;justify-self:center}
  .home .hero .flight{top:-3%}
  .home .quick{margin-top:16px}
+}
+/* Reservar el margen de la onda (16), el relleno (6) y la primera fila completa (56). */
+@media(max-width:659px) and (min-height:790px){
+ .home .hero{min-height:calc(100svh - var(--cap) - 78px);padding-block:16px 8px;gap:14px}
+ .home .hero .art{width:min(103%,41svh,calc(80svh - 322px))}
 }
 @media(max-width:659px) and (max-height:620px){
  .home .hero{padding-block:12px;gap:12px}
