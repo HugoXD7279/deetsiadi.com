@@ -101,7 +101,7 @@
  if(picker)picker.onchange=()=>{
    picker.querySelector('option:disabled')?.remove();
    display();
-   history.replaceState(null,'','?fecha='+picker.value+'#visitas');
+   history.replaceState(history.state,'','?fecha='+picker.value+'#visitas');
  };
  refresh();
  window.addEventListener('pageshow',refresh);

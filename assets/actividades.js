@@ -67,7 +67,13 @@
      }),6500);
    }
  }
- picker.addEventListener('change', syncPost);
+ // Recupera la publicación antes de que el navegador restaure el desplazamiento.
+ const saved=history.state?.post;
+ if([...picker.options].some(option=>option.value===saved))picker.value=saved;
+ picker.addEventListener('change',()=>{
+   history.replaceState({...history.state,post:picker.value},'');
+   syncPost();
+ });
  // El navegador puede restaurar la selección al volver desde Instagram.
  window.addEventListener('pageshow', syncPost);
  syncPost();
