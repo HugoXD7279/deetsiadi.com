@@ -213,15 +213,16 @@ function escuela(canvas, giro, altura, avance) {
         c.save();
         c.globalAlpha=rotulos;
         c.fillStyle=tinta;
-        c.font='44px Bebas, sans-serif';
+        const compact=canvas.clientWidth<440;
+        c.font=compact?'54px Bebas, sans-serif':'44px Bebas, sans-serif';
         c.textAlign='center';
         c.textBaseline='middle';
-        for(const [text,x] of [['7B',211],['7E',-211]]) c.fillText(text,...punto([x,239,z]),78);
+        for(const [text,x] of [['7B',211],['7E',-211]]) c.fillText(text,...punto([x,235,z]),78);
         for(const [text,y,dir] of [['Trinquet',448,-1],['Hall',204,1]]) {
           const [u,v]=punto([0,y,z]);
-          c.fillText(text,u,v,168);
+          c.fillText(text,u,v,compact?184:168);
           c.beginPath();
-          c.moveTo(u,v+dir*31);
+          c.moveTo(u,v+dir*(compact?36:31));
           c.lineTo(u,v+dir*82);
           c.moveTo(u-16,v+dir*65);
           c.lineTo(u,v+dir*82);
@@ -368,6 +369,12 @@ window.addEventListener('resize',()=>{
 motion.addEventListener('change',()=>{if(!motion.matches)follow();else seek(target)});
 if(contact||location.hash==='#ubicacion'){forced=1;target=1;render(1)}else{render(0);follow()}
 window.addEventListener('hashchange',()=>{if(location.hash==='#ubicacion')setMap(true)});
+// El texto del lienzo no se actualiza al terminar de cargar la fuente.
+if(!document.fonts.check('44px Bebas')){
+ document.fonts.load('44px Bebas').then(()=>{
+   if(progress>.68)escuela(canvas,0,0,progress);
+ }).catch(()=>{}); // El plano sigue disponible con la fuente de sistema.
+}
 const save=$('#saveMap');
 if(save && HTMLCanvasElement.prototype.toBlob && window.Path2D){
  save.hidden=false;
