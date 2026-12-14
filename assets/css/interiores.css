@@ -303,3 +303,23 @@ input[type=checkbox]{width:16px;height:16px}
  .questions .detail{padding-right:12px}
  .questions .faq-contact{margin-top:24px}
 }
+
+.inside .desk{padding-block:clamp(32px,4vw,64px)}
+.inside .desk h1{font-size:clamp(40px,7vw,100px)}
+.desk-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-block:32px}
+.inside .desk-links .row{display:grid;grid-template-columns:1fr auto;gap:16px 8px;padding:8px 0 24px}
+.inside .desk-links .object{grid-column:1/-1;width:clamp(112px,10vw,156px);margin-left:-6px}
+.desk-links .row strong{font-size:clamp(21px,1.9vw,28px)}
+.desk-school{display:flex;flex-wrap:wrap;gap:8px 40px}
+.desk-school a{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
+.desk-school a:hover{text-decoration:underline;text-underline-offset:5px}
+.desk-school .icon{width:18px;color:var(--accent)}
+@media(max-width:860px){
+ .inside .desk{padding-block:24px 32px}
+ .inside .desk h1{font-size:clamp(36px,10vw,72px)}
+ .desk-links{display:block;margin-block:24px 16px}
+ .inside .desk-links .row{display:flex;padding-block:16px;gap:12px}
+ .inside .desk-links .object{width:clamp(54px,17vw,96px);margin:0}
+ .desk-links .row strong{font-size:clamp(18px,4.8vw,24px)}
+ .desk-school{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+}
