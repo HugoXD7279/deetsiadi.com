@@ -272,7 +272,7 @@ $('#find').onclick=()=>{
  if(nav.contains(document.activeElement)&&menu.offsetWidth)menu.focus({preventScroll:true});
  showMenu(false);
  query.value='';
- query.placeholder='Buscar en la Dele';
+ query.placeholder='Buscar';
  filter();
  fitSearch();
  viewport?.addEventListener('resize',fitSearch);
