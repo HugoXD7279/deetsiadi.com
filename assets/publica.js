@@ -41,7 +41,7 @@ const directory=[
  ['Secretaría de la ETSIADI','https://www.upv.es/entidades/etsiadi/contactar-con-secretaria/','matrícula certificados expediente correo teléfono email contacto secretaría escuela cita'],
  ['Prácticas en empresa','https://www.upv.es/entidades/etsiadi/encuentra-tu-practica/','empresas prácticas externas'],
  ['TFG y TFM','https://www.upv.es/entidades/etsiadi/tfg-tfm/','trabajo fin grado fin máster proyecto defensa'],
- ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail está encontrar encontraros delegación oficina visitaros llamar','contacto'],
+ ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización ubicación mapa donde despacho dirección 7b llegar mail está encontrar encontraros delegación estudiantes deetsiadi oficina visitaros llamar','contacto'],
  ['Deportes y Trofeo UPV','/actividades-2/deportes/','selección pruebas equipos fútbol baloncesto voleibol'],
  ['Equipo 2025/26','/equipo-nuevo/','delegados coordinadores archivo'],
  ['Áreas de la Dele','/areas/','equipo contactar participar'],
@@ -122,6 +122,7 @@ function score(row,terms){
  // Un prefijo genérico no debe desplegar las nueve titulaciones.
  if(terms.length===1){
    const term=terms[0];
+   if(row.url==='/contacto/'&&['correo','telefono','email','mail','contacto'].includes(term))return 10;
    if('grados'.startsWith(term)){
      if(row.url==='/grados/')return 10;
      if(row.badge?.startsWith('grados/')||row.name==='TFG y TFM')return 0;
@@ -159,6 +160,9 @@ function filter(){
  clearQuery.hidden=!query.value;
  const q=clean(query.value);
  const words=searchTerms(q);
+ const locationQuery=/\b(donde|ubicacion|mapa|plano|localizacion|llegar|despacho|oficina|encontraros|visitaros|direccion)\b/.test(q)
+  &&!words.some(t=>['telefono','correo','email','mail','llamar'].includes(t));
+ if(locationQuery&&words.length===1&&['dele','delegacion','deetsiadi'].includes(words[0]))words.push('ubicacion');
  const initial=!words.length||words.every(word=>word.length<2);
  const found=initial?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(!found.length||initial);
@@ -173,8 +177,9 @@ function filter(){
  results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(row=>{
    const {name,url}=row;
    const link=document.createElement('a'),caption=document.createElement('span');
-   caption.textContent=name;
-   link.href=url;
+   const showMap=url==='/contacto/'&&locationQuery&&found.length&&!initial;
+   caption.textContent=showMap?'Cómo llegar a la Dele':name;
+   link.href=showMap?'/contacto/#ubicacion':url;
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
    const use=document.createElementNS(icon.namespaceURI,'use');
    icon.setAttribute('class','icon');

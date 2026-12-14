@@ -297,8 +297,7 @@ function escuela(canvas, giro, altura, avance) {
 }
 
 
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const root=document.documentElement;
+const $=s=>document.querySelector(s);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const canvas=$('#school'),drawing=$('.drawing'),pin=$('#pin'),toggleMap=$('#togglemap');
 const desc=canvas.getAttribute('aria-label');
@@ -341,7 +340,12 @@ toggleMap.onclick=()=>{
  const r=drawing.getBoundingClientRect();
  if(r.bottom>innerHeight-8||r.top<0)drawing.scrollIntoView({block:'center'});
 };
-all('.locate').forEach(a=>a.addEventListener('click',()=>setMap(true)));
+// El mismo fragmento no vuelve a disparar hashchange si ya estamos en el plano.
+$('#results').addEventListener('click',e=>{
+ if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const link=e.target.closest('a[href]');
+ if(link?.origin===location.origin&&link.pathname===location.pathname&&link.hash==='#ubicacion')setMap(true);
+});
 let scrolling=false;
 if(!contact)window.addEventListener('scroll',()=>{
  if(!scrolling)requestAnimationFrame(()=>{
