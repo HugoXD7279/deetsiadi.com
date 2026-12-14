@@ -81,6 +81,18 @@ const directory=[
 const modal=$('#searchBox'),query=$('#query'),results=$('#results');
 modal.querySelector('button').textContent='Cerrar';
 modal.prepend($('#find svg').cloneNode(true));
+const clearQuery=document.createElement('button');
+clearQuery.id='clearQuery';
+clearQuery.type='button';
+clearQuery.hidden=true;
+clearQuery.setAttribute('aria-label','Borrar búsqueda');
+query.after(clearQuery);
+clearQuery.addEventListener('mousedown',e=>e.preventDefault());
+clearQuery.onclick=()=>{
+ query.value='';
+ query.focus({preventScroll:true});
+ filter();
+};
 const clean=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const stop=new Set('a al algo con cual cuando como de del el en es esta estan ha hay he la las lo los me mi mis no o para por puedo que quiero se son tengo un una y donde necesito hacer ir ver'.split(' '));
 function tokenize(q){return clean(q).split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w))}
@@ -140,11 +152,12 @@ function searchTerms(q){
  return specific;
 }
 function filter(){
+ clearQuery.hidden=!query.value;
  const q=clean(query.value);
  const words=searchTerms(q);
  const initial=!words.length||words.every(word=>word.length<2);
  const found=initial?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
- results.dataset.empty=String(!found.length||(initial&&!!q));
+ results.dataset.empty=String(!found.length||initial);
  const hits=$('#hits');
  hits.classList.toggle('count',!!found.length&&!initial);
  hits.replaceChildren();
@@ -181,6 +194,7 @@ modal.addEventListener('click',e=>{if(e.target===modal){
 const viewport=window.visualViewport;
 function fitSearch(){
  if(!viewport||viewport.scale!==1)return;
+ modal.classList.toggle('compact-search',viewport.height<190);
  modal.style.setProperty('--visible',viewport.height+'px');
 }
 modal.addEventListener('close',()=>viewport?.removeEventListener('resize',fitSearch));
