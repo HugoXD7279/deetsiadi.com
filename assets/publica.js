@@ -27,32 +27,32 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))showMenu(false)});
 matchMedia('(min-width:1060px)').addEventListener('change',()=>showMenu(false));
 const directory=[
- ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donación llave candado taquilla recoger renovar solicitar pido pedir solicitud llaves','taquilla'],
- ['Evaluación curricular','/herramientas/evaluacion-curricular/','simulador media compensar notas bloque curricular exc requisitos currículum curriculum','curriculum'],
- ['Becas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca ayudas pedir pido solicitar solicitud','beca'],
- ['Horarios','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo subgrupo prácticas clases horario clase upv clase','horario'],
+ ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donar donación recogida llave candado taquilla recoger renovar solicitar pido pedir solicitud llaves','taquilla'],
+ ['Evaluación curricular','/herramientas/evaluacion-curricular/','simulador calculadora calcular media ponderada compensar notas bloque curricular exc requisitos currículum curriculum','curriculum'],
+ ['Becas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca ayudas mec ministerio gva generalitat convocatoria pedir pido solicitar solicitud','beca'],
+ ['Horarios','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo subgrupo prácticas clases horario clase upv','horario'],
  ['Exámenes','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen upv fechas','examen'],
  ['Actividades','/actividades-2/actividades/','planes eventos agenda cine truc insta calendario torneo cineforum instagram','vida'],
  ['Estudios ETSIADI','/etsiadi/','escuela edificios horarios estudios campus'],
- ['Mapa de aulas','https://www.upv.es/entidades/etsiadi/localizacion-de-aulas/','aula donde encontrar edificio ocupación S04 7b 7e escuela etsiadi localización'],
+ ['Mapa de aulas','https://www.upv.es/entidades/etsiadi/localizacion-de-aulas/','aula donde encontrar edificio ocupación S02 S04 7b 7e escuela etsiadi localización'],
  ['Planos de la Escuela','https://www.upv.es/entidades/etsiadi/localizacion-y-planos/','planta edificio 7b 7e etsiadi'],
  ['Taller Henry Ford','https://www.upv.es/entidades/etsiadi/talleres/','N04 horario protocolo'],
  ['PoliLabs y VPN','https://www.upv.es/entidades/etsiadi/configurar-acceder-a-polilabs-y-vpn/','acceso casa remoto configurar'],
- ['Secretaría de la ETSIADI','https://www.upv.es/entidades/etsiadi/contactar-con-secretaria/','matrícula certificados expediente secretaría escuela cita'],
+ ['Secretaría de la ETSIADI','https://www.upv.es/entidades/etsiadi/contactar-con-secretaria/','matrícula certificados expediente correo teléfono email contacto secretaría escuela cita'],
  ['Prácticas en empresa','https://www.upv.es/entidades/etsiadi/encuentra-tu-practica/','empresas prácticas externas'],
  ['TFG y TFM','https://www.upv.es/entidades/etsiadi/tfg-tfm/','trabajo fin grado fin máster proyecto defensa'],
- ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail está encontrar encontraros oficina visitaros llamar','contacto'],
+ ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail está encontrar encontraros delegación oficina visitaros llamar','contacto'],
  ['Deportes y Trofeo UPV','/actividades-2/deportes/','selección pruebas equipos fútbol baloncesto voleibol'],
  ['Equipo 2025/26','/equipo-nuevo/','delegados coordinadores archivo'],
  ['Áreas de la Dele','/areas/','equipo contactar participar'],
- ["Área de Académicas", "/areas/academicas/", "revisar reclamar suspenso examen revision nota profesor incidencia guía docente notas Revisar un examen"],
- ["Área de Infraestructuras", "/areas/infraestructuras/", "aula aulas avería va falla abre instalaciones roto averiada atasca funciona llave llave rota perdido perder batas taquillas taquilla Pedir una taquilla"],
+ ["Área de Académicas", "/areas/academicas/", "pedir solicitar revisar reclamar suspenso examen revision nota profesor incidencia guía docente notas Revisar un examen"],
+ ["Área de Infraestructuras", "/areas/infraestructuras/", "aula aulas avería va falla abre instalaciones roto averiada atasca funciona llave devolución devolver llaves rota perdido perder batas taquillas taquilla Pedir una taquilla"],
  ["Área de Actividades", "/areas/actividades/", "evento taller inscripciones cine torneo fiesta proponer plan Proponer un plan"],
  ["Área de Deportes", "/areas/deportes/", "competir equipos entrenamiento partido deporte prueba selección Jugar con la Escuela"],
  ["Área de Comunicaciones", "/areas/comunicaciones/", "cartel redes instagram difundir publicar aviso comunicación Difundir un evento"],
  ["Área de Política Universitaria", "/areas/politica/", "junta propuestas representante comisión gobierno política Llevar una propuesta a la Junta"],
  ["Área de Unipersonales", "/areas/unipersonales/", "participar unirme equipo colaborar secretaría delegado apuntar apuntarme colaborar ayudar participar ayudaros mano entrar venir coordinación Unirme a la Dele"],
- ['Grados y notas de corte','/grados/','grado comparar plazas créditos estudios'],
+ ['Grados y notas de corte','/grados/','grado comparar plazas créditos estudios acceso'],
  ['Ingeniería Aeroespacial','/grados/ingenieria-aeroespacial/','gia grado aero',null,'grados/gia.webp'],
  ['Ingeniería en Diseño Industrial y Desarrollo de Productos','/grados/diseno-industrial-desarrollo-productos/','gididp grado',null,'grados/gididp.webp'],
  ['Ingeniería Eléctrica','/grados/ingenieria-electrica/','giel grado',null,'grados/giel.webp'],
@@ -106,7 +106,11 @@ function score(row,terms){
  // Un prefijo genérico no debe desplegar las nueve titulaciones.
  if(terms.length===1){
    const term=terms[0];
-   if('grados'.startsWith(term)&&row.url==='/grados/')return 10;
+   if('grados'.startsWith(term)){
+     if(row.url==='/grados/')return 10;
+     if(row.badge?.startsWith('grados/')||row.name==='TFG y TFM')return 0;
+   }
+   if(term==='insta'&&!row.tokens.includes('instagram'))return 0;
    if('masteres'.startsWith(term)||term==='masters'){
      if(row.url==='/masteres/')return 10;
      if(row.url.includes('/estudios/master/')&&!row.tokens.some(t=>t!=='master'&&t.startsWith(term)))return 0;
@@ -123,9 +127,21 @@ function score(row,terms){
  }
  return points+(row.title===terms.join(' ')?2:0);
 }
+function searchTerms(q){
+ const terms=tokenize(q).slice(0,12);
+ const specific=terms.filter(t=>t!=='upv'&&t!=='etsiadi');
+ if(!specific.length)return terms;
+ // La Escuela publica los horarios y exámenes de los cinco grados en dos páginas comunes.
+ const resources=specific.filter(t=>/^(horarios?|examen|examenes|fechas)$/.test(t));
+ if(resources.length){
+   const rest=specific.filter(t=>!resources.includes(t));
+   if(rest.length&&catalog.some(row=>row.badge?.startsWith('grados/')&&rest.every(t=>row.tokens.includes(t))))return resources;
+ }
+ return specific;
+}
 function filter(){
  const q=clean(query.value);
- const words=tokenize(q).slice(0,12);
+ const words=searchTerms(q);
  const initial=!words.length||words.every(word=>word.length<2);
  const found=initial?catalog.filter(row=>row.art):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(!found.length||(initial&&!!q));
