@@ -192,12 +192,8 @@ footer{border-top:1px solid var(--rule)}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:24px;padding:24px;width:min(94%,600px);max-height:80dvh;margin:10dvh auto auto}
 dialog::backdrop{background:#010a1bbe;backdrop-filter:blur(4px)}
-dialog form,#results a{display:flex;align-items:center;justify-content:space-between;gap:16px}
-dialog form{font-size:1.2rem;font-weight:700}dialog button{width:40px;height:40px;font-size:28px}
-#query{font:500 18px DM,sans-serif;color:var(--ink);background:var(--band);width:100%;padding:16px;border:0;border-radius:12px;margin:12px 0 16px}
-#hits{color:var(--muted);font-size:15px;padding-block:8px}
-#results a{min-height:48px;border-bottom:1px solid var(--rule);padding:8px 0}
-#results a:after{content:'→';color:var(--accent)}
+dialog form{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:1.2rem;font-weight:700}
+dialog button{width:40px;height:40px;font-size:28px}
 @media(max-width:1080px){
  .quick .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 24px}
  .quick a{padding:8px 0;border-bottom:1px solid var(--rule)}.quick .icon{margin-left:auto}

@@ -135,11 +135,33 @@
  #nav a:after{content:'→';grid-row:1/3;grid-column:2;font-size:21px;color:var(--accent)}
  #nav a[aria-current]{color:var(--accent)}
 }
-#results a{padding:12px 6px;min-height:52px}
-#results a:is(:hover,:focus-visible){color:var(--accent);background:var(--band)}
-#results a[href^="https:"]:after{content:'↗'}
-#results small{display:block;font-size:14px;color:var(--muted)}
-@media(max-width:540px){#letter,#searchBox{padding:16px}}
+/* Buscador: la consulta permanece visible al recorrer los enlaces. */
+#searchBox[open]{
+ display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);
+ width:min(92%,560px);margin-top:min(12dvh,96px);max-height:82dvh;
+ padding:12px 16px 16px;border:0;border-radius:20px;box-shadow:0 20px 70px #08051f35
+}
+#searchBox form{display:contents}
+#searchBox label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#searchBox button{grid-area:1/3;align-self:center;padding:0 6px;width:auto;height:44px;color:var(--accent);border-radius:8px;font:700 14px/1 DM,sans-serif}
+#searchBox button:hover{background:var(--band)}
+#searchBox>.icon{grid-area:1/1;align-self:center;margin-left:8px;width:20px;height:20px;color:var(--muted)}
+#query{grid-area:1/2;min-width:0;width:100%;padding:12px 8px;font:500 20px/1.3 DM,sans-serif;letter-spacing:-.03em;color:var(--ink);background:none;border:0;caret-color:var(--accent)}
+#query:focus{outline:none}
+#query::placeholder{color:var(--muted);opacity:1}
+#hits{grid-column:1/-1;color:var(--muted);font:500 14px/1.4 DM,sans-serif;margin:4px 8px 0;padding:16px 0 6px;border-top:1px solid var(--rule)}
+#searchBox:has(#query:focus) #hits{border-color:var(--accent)}
+#results{grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain}
+#results a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 8px;min-height:46px;font:500 17px/1.25 DM,sans-serif;letter-spacing:-.02em;border-radius:10px}
+#results .icon{width:17px;color:var(--accent)}
+#results a:is(:hover,:focus-visible){background:var(--band);outline-offset:-3px}
+@media(max-height:560px),(max-width:540px){
+ #searchBox[open]{margin-top:3dvh;max-height:94dvh;padding:8px 10px 12px}
+ #hits{padding-top:10px}
+ #query{font-size:18px}
+ #results a{font-size:16px}
+}
+@media(max-width:540px){#letter{padding:16px}}
 
 .flips{flex-wrap:wrap}
 .allPlans{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--accent);margin-left:8px;font-size:clamp(15px,1.3vw,18px)}

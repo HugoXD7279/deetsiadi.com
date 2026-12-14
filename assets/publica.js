@@ -30,15 +30,15 @@ const directory=[
  ['Taquillas y llaves','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donación llave candado taquilla recoger renovar'],
  ['Evaluación por currículum','/herramientas/evaluacion-curricular/','simulador media compensar notas bloque curricular exc requisitos'],
  ['Becas y ayudas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca'],
- ['Horarios de clase · UPV','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo clases horario clase'],
- ['Fechas de exámenes · UPV','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen'],
+ ['Horarios de clase','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo clases horario clase upv'],
+ ['Fechas de exámenes','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen upv'],
  ['Actividades e Instagram','/actividades-2/actividades/','eventos agenda cine truc insta calendario torneo cineforum'],
  ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail está encontrar encontraros oficina visitaros llamar'],
  ['Deportes y Trofeo UPV','/actividades-2/deportes/','selección pruebas equipos fútbol baloncesto voleibol'],
  ['Equipo 2025/26','/equipo-nuevo/','delegados coordinadores archivo'],
  ['Áreas de la Dele','/areas/','equipo contactar participar'],
  ["Área de Académicas", "/areas/academicas/", "revisar reclamar suspenso examen revision nota profesor incidencia guía docente notas Revisar un examen"],
- ["Área de Infraestructuras", "/areas/infraestructuras/", "aula aulas avería instalaciones roto averiada atasca funciona llave llave rota perdido perder batas taquillas taquilla Pedir una taquilla"],
+ ["Área de Infraestructuras", "/areas/infraestructuras/", "aula aulas avería va falla abre instalaciones roto averiada atasca funciona llave llave rota perdido perder batas taquillas taquilla Pedir una taquilla"],
  ["Área de Actividades", "/areas/actividades/", "evento taller inscripciones cine torneo fiesta proponer plan Proponer un plan"],
  ["Área de Deportes", "/areas/deportes/", "competir equipos entrenamiento partido deporte prueba selección Jugar con la Escuela"],
  ["Área de Comunicaciones", "/areas/comunicaciones/", "cartel redes instagram difundir publicar aviso comunicación Difundir un evento"],
@@ -55,12 +55,14 @@ const directory=[
  ['Trámites y herramientas','/herramientas/','gestiones documentos'],
  ['Vida universitaria','/actividades-2/','campus servicios'],
  ['Preguntas frecuentes','/preguntas-frecuentes/','dudas faq incidencias problemas'],
- ['Puertas abiertas · UPV','/actividades-2/actividades/#visitas','visita instituto familia familias centros itinerario jornadas'],
+ ['Puertas abiertas','/actividades-2/actividades/#visitas','upv visita instituto familia familias centros itinerario jornadas'],
  ['Comparar dos grados','/grados/?comparar=giel,gieia','comparador'],
  ['Intranet' ,'https://intranet.deetsiadi.com/','acceso login'],
  ['Privacidad','/privacidad/','datos personales']
 ];
 const modal=$('#searchBox'),query=$('#query'),results=$('#results');
+modal.querySelector('button').textContent='Cerrar';
+modal.prepend($('#find svg').cloneNode(true));
 const clean=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const stop=new Set('a al algo con cual cuando como de del el en es esta estan ha hay he la las lo los me mi mis no o para por puedo que quiero se son tengo un una y donde necesito hacer ir ver'.split(' '));
 function tokenize(q){return clean(q).split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w))}
@@ -88,28 +90,23 @@ function filter(){
  const words=tokenize(q).slice(0,12);
  const found=!q?catalog.slice(0,7):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(found.length===0);
- $('#hits').textContent=!q?'Accesos frecuentes':!found.length?'No lo encontramos. Prueba otra palabra o escríbenos.':found.length===1?'1 resultado':found.length+' resultados';
+ $('#hits').textContent=!q?'Accesos frecuentes':!found.length?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
  results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(({name,url})=>{
    const link=document.createElement('a'),caption=document.createElement('span');
    caption.textContent=name;
    link.href=url;
-   const note=document.createElement('small');
-   const help={
-     '/actividades-2/taquillas/':'Solicitudes, incidencias y donación de batas',
-     '/contacto/':'Edificio 7B, planta 0 · Teléfono y correo',
-     '/herramientas/evaluacion-curricular/':'Requisitos y simulador de la UPV',
-     '/areas/infraestructuras/':'Problemas con llaves, taquillas y aulas',
-     '/areas/academicas/':'Revisiones y criterios de evaluación',
-     '/areas/unipersonales/':'Cómo empezar a colaborar',
-     '/actividades-2/actividades/':'Publicaciones y actividades de la Dele'
-   };
-   if(help[url]){note.textContent=help[url];caption.append(note)}
-   link.append(caption);
+   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   const use=document.createElementNS(icon.namespaceURI,'use');
+   icon.setAttribute('class','icon');
+   icon.setAttribute('aria-hidden','true');
+   use.setAttribute('href',link.origin===location.origin?'#i-right':'#i-ext');
+   icon.append(use);
+   link.append(caption,icon);
    return link;
  }));
- modal.scrollTop=0;
+ results.scrollTop=0;
 }
-$('#find').onclick=()=>{showMenu(false);query.value='';filter();modal.showModal();query.focus()};
+$('#find').onclick=()=>{showMenu(false);query.value='';query.placeholder='Buscar en la Dele';filter();modal.showModal();query.focus()};
 modal.addEventListener('click',e=>{if(e.target===modal){
  const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 }});
