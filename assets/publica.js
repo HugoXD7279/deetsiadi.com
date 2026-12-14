@@ -318,6 +318,13 @@ results.addEventListener('click',e=>{
  if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  if(link.origin===location.origin)modal.close();
 });
+// El último acceso ocupa las dos columnas. Al subir, vuelve por la de entrada.
+let shortcutColumn=0;
+results.addEventListener('focusin',e=>{
+ if(e.target!==results.lastElementChild)return;
+ const from=[...results.children].indexOf(e.relatedTarget);
+ shortcutColumn=from>0?from%2:0;
+});
 results.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||!e.key.startsWith('Arrow'))return;
  const links=[...results.children],index=links.indexOf(e.target);
@@ -326,7 +333,7 @@ results.addEventListener('keydown',e=>{
  const last=links.length-1;
  let next;
  if(e.key==='ArrowDown')next=Math.min(index+columns,last);
- if(e.key==='ArrowUp')next=index-columns;
+ if(e.key==='ArrowUp')next=index-columns+(columns===2&&index===last?shortcutColumn:0);
  if(columns===2&&index!==last){
    if(e.key==='ArrowLeft'&&index%2===1)next=index-1;
    if(e.key==='ArrowRight'&&index%2===0)next=index+1;
