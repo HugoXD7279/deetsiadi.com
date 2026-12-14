@@ -26,6 +26,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false)});
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))showMenu(false)});
 matchMedia('(min-width:1060px)').addEventListener('change',()=>showMenu(false));
+const generalInquiry='/areas/unipersonales/?consulta=2';
 const directory=[
  ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donar donación recogida llave candado taquilla recoger renovar solicitar pido pedir solicitud llaves','taquilla'],
  ['Evaluación curricular','/herramientas/evaluacion-curricular/','simulador calculadora calcular media ponderada compensar notas bloque curricular exc requisitos currículum curriculum','curriculum'],
@@ -72,6 +73,7 @@ const directory=[
  ].map(([code,title,terms])=>['Máster en '+title,'https://www.upv.es/estudios/master/'+code+'/',code+' '+terms,null,'masteres/'+code+'.webp']),
  ['Trámites y herramientas','/herramientas/','gestiones documentos'],
  ['Vida universitaria','/actividades-2/','campus servicios'],
+ ['Consulta general',generalInquiry,'otra duda escribir preguntar preguntanos','contacto'],
  ['Preguntas frecuentes','/preguntas-frecuentes/','dudas faq incidencias problemas'],
  ['Puertas abiertas','/actividades-2/actividades/#visitas','upv visita instituto familia familias centros itinerario jornadas'],
  ['Comparar dos grados','/grados/?comparar=giel,gieia','comparador'],
@@ -204,7 +206,7 @@ function filter(){
    label.textContent=!found.length?'Sin resultados':found.length===1?'1 resultado':found.length+' resultados';
    hits.append(label);
  }
- results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(row=>{
+ results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url===generalInquiry)]).map(row=>{
    const {name,url}=row;
    const link=document.createElement('a');
    const showMap=url==='/contacto/'&&locationQuery&&found.length&&!initial;
@@ -256,7 +258,7 @@ function fitSearch(){
 }
 modal.addEventListener('close',()=>viewport?.removeEventListener('resize',fitSearch));
 query.oninput=filter;
-query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&results.dataset.empty==='false')results.firstElementChild?.click();if(e.key==='ArrowDown'){e.preventDefault();results.firstElementChild?.focus()}};
+query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&results.dataset.empty==='false'){e.preventDefault();results.firstElementChild?.click()}if(e.key==='ArrowDown'){e.preventDefault();results.firstElementChild?.focus()}};
 // El navegador puede resolver un enlace de la misma página sin descargarla.
 results.addEventListener('click',e=>{
  const link=e.target.closest('a');

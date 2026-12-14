@@ -104,6 +104,16 @@
      bind(link,()=>index);
    }
  }
+ // El buscador genera sus enlaces después de cargar la página.
+ document.querySelector('#results')?.addEventListener('click',e=>{
+   const link=e.target.closest('a');
+   if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   if(link.origin!==location.origin||link.pathname!==location.pathname)return;
+   const index=Number(new URL(link.href).searchParams.get('consulta'))-1;
+   if(!reason.options[index])return;
+   e.preventDefault();
+   open(index,document.querySelector('#find'));
+ });
  reason.onchange=restore;
  start.onclick=()=>{
    if(text.value.trim())return;
