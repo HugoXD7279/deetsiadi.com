@@ -787,3 +787,8 @@
 @container (max-width:385px){
  #pin small span{display:block;margin-left:0}
 }
+
+.gmap{padding-block:clamp(32px,4vw,64px)}
+.gmap-frame{margin-block:24px 16px;border:1px solid currentColor;border-radius:14px;overflow:hidden;aspect-ratio:16/9;max-height:460px;width:100%}
+.gmap-frame iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:799px){.gmap-frame{aspect-ratio:4/5;max-height:420px}}
