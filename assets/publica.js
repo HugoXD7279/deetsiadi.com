@@ -145,8 +145,12 @@ function score(row,terms){
  }
  return points+(row.title===terms.join(' ')?2:0);
 }
-function searchTerms(q){
+function courseTerms(q){
  const terms=tokenize(q).slice(0,12);
+ return terms.includes('master')||terms.includes('grado')?terms.filter(t=>t!=='universitario'):terms;
+}
+function searchTerms(q){
+ const terms=courseTerms(q);
  const specific=terms.filter(t=>t!=='upv'&&t!=='etsiadi');
  if(!specific.length)return terms;
  // La Escuela publica los horarios y exámenes de los cinco grados en dos páginas comunes.
@@ -154,6 +158,14 @@ function searchTerms(q){
  if(resources.length){
    const rest=specific.filter(t=>!resources.includes(t));
    if(rest.length&&catalog.some(row=>row.badge?.startsWith('grados/')&&rest.every(t=>row.tokens.includes(t))))return resources;
+ }
+ // Las notas de corte y las plazas están en la ficha de cada grado.
+ if(specific.includes('corte')||specific.includes('plazas')){
+   const degree=specific.filter(t=>!['nota','notas','corte','plazas'].includes(t));
+   if(!degree.length)return ['grados'];
+   if(catalog.some(row=>row.badge?.startsWith('grados/')&&degree.every(t=>row.tokens.some(token=>token.startsWith(t))))){
+     return degree.includes('grado')?degree:['grado',...degree];
+   }
  }
  return specific;
 }
@@ -179,7 +191,10 @@ function filter(){
   &&!words.some(t=>['telefono','correo','email','mail','llamar'].includes(t));
  if(locationQuery&&words.length===1&&['dele','delegacion','deetsiadi'].includes(words[0]))words.push('ubicacion');
  const initial=!words.length||words.every(word=>word.length<2);
- const found=initial?shortcuts:catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
+ const code=words.filter(t=>t!=='grado'&&t!=='master');
+ const exact=code.length===1&&catalog.find(row=>row.badge?.endsWith('/'+code[0]+'.webp')
+   &&words.every(word=>row.tokens.includes(word)));
+ const found=initial?shortcuts:exact?[exact]:catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(!found.length||initial);
  const hits=$('#hits');
  hits.classList.toggle('count',!!found.length&&!initial);
@@ -280,7 +295,7 @@ if(courseFilter){
  });
  const updateCourses=()=>{
   clearCourse.hidden=!courseFilter.value;
-  const words=tokenize(courseFilter.value).filter(t=>t!=='upv'&&t!=='etsiadi').slice(0,12);
+  const words=courseTerms(courseFilter.value).filter(t=>t!=='upv'&&t!=='etsiadi').slice(0,12);
   const exact=entries.find(entry=>words.includes(entry.code));
   let matches=exact?[exact]:entries.filter(({tokens})=>words.every(word=>tokens.some(t=>t.includes(word))));
   if(!matches.length){
