@@ -164,7 +164,7 @@
 /* Buscador: la consulta permanece visible al recorrer los enlaces. */
 #searchBox[open]{
  display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);
- width:min(92%,560px);margin-top:min(12dvh,96px);max-height:82dvh;
+ width:min(92%,560px);margin-top:min(calc(var(--visible,100dvh) * .12),96px);max-height:calc(var(--visible,100dvh) * .82);
  padding:12px 16px 16px;border:0;border-radius:20px;box-shadow:0 20px 70px #08051f35
 }
 #searchBox form{display:contents}
@@ -179,10 +179,13 @@
 #searchBox:has(#query:focus) #hits{border-color:var(--accent)}
 #results{grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain}
 #results a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 8px;min-height:46px;font:500 17px/1.25 DM,sans-serif;letter-spacing:-.02em;border-radius:10px}
-#results .icon{width:17px;color:var(--accent)}
+#hits:empty{padding:0 0 6px}
+#results img{flex:none;filter:drop-shadow(0 1px 0 #fff8)}
+#results a:has(img){justify-content:start;padding-block:6px;gap:12px}
+#results .icon{margin-left:auto;flex:none;width:17px;color:var(--accent)}
 #results a:is(:hover,:focus-visible){background:var(--band);outline-offset:-3px}
 @media(max-height:560px),(max-width:540px){
- #searchBox[open]{margin-top:3dvh;max-height:94dvh;padding:8px 10px 12px}
+ #searchBox[open]{margin-top:calc(var(--visible,100dvh) * .03);max-height:calc(var(--visible,100dvh) * .94);padding:8px 10px 12px}
  #hits{padding-top:10px}
  #query{font-size:18px}
  #results a{font-size:16px}

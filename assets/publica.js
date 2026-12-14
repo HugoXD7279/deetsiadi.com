@@ -27,13 +27,13 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false
 document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))showMenu(false)});
 matchMedia('(min-width:1060px)').addEventListener('change',()=>showMenu(false));
 const directory=[
- ['Taquillas y llaves','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donación llave candado taquilla recoger renovar'],
- ['Evaluación por currículum','/herramientas/evaluacion-curricular/','simulador media compensar notas bloque curricular exc requisitos'],
- ['Becas y ayudas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca'],
- ['Horarios de clase','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo clases horario clase upv'],
- ['Fechas de exámenes','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen upv'],
- ['Actividades e Instagram','/actividades-2/actividades/','eventos agenda cine truc insta calendario torneo cineforum'],
- ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail está encontrar encontraros oficina visitaros llamar'],
+ ['Taquillas','/actividades-2/taquillas/','infraestructuras contrato formulario alquiler batas bata donación llave candado taquilla recoger renovar llaves','taquilla'],
+ ['Evaluación curricular','/herramientas/evaluacion-curricular/','simulador media compensar notas bloque curricular exc requisitos currículum curriculum','curriculum'],
+ ['Becas','/herramientas/buscador-de-becas-y-ayudas/','buscador oportunidades beca ayudas','beca'],
+ ['Horarios','https://www.upv.es/entidades/etsiadi/horarios-y-calendarios/','calendario grupo clases horario clase upv clase','horario'],
+ ['Exámenes','https://www.upv.es/entidades/etsiadi/horarios-de-examenes/','horarios examen upv fechas','examen'],
+ ['Actividades','/actividades-2/actividades/','eventos agenda cine truc insta calendario torneo cineforum instagram','vida'],
+ ['Contacto y plano de la Dele','/contacto/','correo teléfono email localización donde despacho dirección 7b llegar mail está encontrar encontraros oficina visitaros llamar','contacto'],
  ['Deportes y Trofeo UPV','/actividades-2/deportes/','selección pruebas equipos fútbol baloncesto voleibol'],
  ['Equipo 2025/26','/equipo-nuevo/','delegados coordinadores archivo'],
  ['Áreas de la Dele','/areas/','equipo contactar participar'],
@@ -66,7 +66,7 @@ modal.prepend($('#find svg').cloneNode(true));
 const clean=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const stop=new Set('a al algo con cual cuando como de del el en es esta estan ha hay he la las lo los me mi mis no o para por puedo que quiero se son tengo un una y donde necesito hacer ir ver'.split(' '));
 function tokenize(q){return clean(q).split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w))}
-const catalog=directory.map(([name,url,keywords])=>({name,url,title:clean(name),tokens:tokenize(name+' '+keywords)}));
+const catalog=directory.map(([name,url,keywords,art])=>({name,url,art,title:clean(name),tokens:tokenize(name+' '+keywords)}));
 function near(a,b){
  if(a.length<5||Math.abs(a.length-b.length)>1)return false;
  let i=0;
@@ -90,8 +90,8 @@ function filter(){
  const words=tokenize(q).slice(0,12);
  const found=!q?catalog.slice(0,7):catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(found.length===0);
- $('#hits').textContent=!q?'Accesos frecuentes':!found.length?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
- results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(({name,url})=>{
+ $('#hits').textContent=!q?'':!found.length?'Sin resultados. ¿Te ayudamos?':found.length===1?'1 resultado':found.length+' resultados';
+ results.replaceChildren(...(found.length?found:[catalog.find(r=>r.url==='/contacto/')]).map(({name,url,art})=>{
    const link=document.createElement('a'),caption=document.createElement('span');
    caption.textContent=name;
    link.href=url;
@@ -101,15 +101,28 @@ function filter(){
    icon.setAttribute('aria-hidden','true');
    use.setAttribute('href',link.origin===location.origin?'#i-right':'#i-ext');
    icon.append(use);
+   if(!q&&art){
+     const drawing=new Image(36,36);
+     drawing.alt='';
+     drawing.src='/assets/oficina/'+art+'.svg';
+     link.append(drawing);
+   }
    link.append(caption,icon);
    return link;
  }));
  results.scrollTop=0;
 }
-$('#find').onclick=()=>{showMenu(false);query.value='';query.placeholder='Buscar en la Dele';filter();modal.showModal();query.focus()};
+$('#find').onclick=()=>{showMenu(false);query.value='';query.placeholder='Buscar en la Dele';filter();fitSearch();viewport?.addEventListener('resize',fitSearch);modal.showModal();query.focus()};
 modal.addEventListener('click',e=>{if(e.target===modal){
  const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 }});
+// El teclado virtual puede reducir la zona visible sin cambiar las unidades dvh.
+const viewport=window.visualViewport;
+function fitSearch(){
+ if(!viewport||viewport.scale!==1)return;
+ modal.style.setProperty('--visible',viewport.height+'px');
+}
+modal.addEventListener('close',()=>viewport?.removeEventListener('resize',fitSearch));
 query.oninput=filter;
 query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&results.dataset.empty==='false')results.firstElementChild?.click();if(e.key==='ArrowDown'){e.preventDefault();results.firstElementChild?.focus()}};
 results.addEventListener('keydown',e=>{
