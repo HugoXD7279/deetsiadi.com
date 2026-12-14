@@ -123,3 +123,16 @@
  .kinds small{font-size:14px}
  .atlas .stack{max-width:min(48vh,400px)}
 }
+.people-note{display:inline-flex;align-items:center;gap:14px;margin-top:28px;line-height:1.35;letter-spacing:-.02em;font-size:16px}
+.people-note small{display:block;color:var(--muted);font-size:14px;font-weight:500}
+.people-note span:first-child{display:flex;flex:none}
+.people-note img{width:50px;height:53px;object-fit:cover;border:3px solid #fff4df;box-shadow:1px 3px 6px #10092032;transform:rotate(-6deg);transition:transform .34s var(--ease)}
+.people-note img+img{margin-left:-12px;transform:rotate(5deg)}
+.people-note img:nth-child(3){transform:rotate(10deg)}
+.people-note:hover img{transform:rotate(0) translateY(-4px)}
+.profile .feature h1:after{display:none}
+@media(max-width:680px){.people-note{grid-column:1/-1;margin-top:20px;font-size:15px}.people-note img{width:42px;height:46px}}
+.profile .sheet .spark{display:none}
+.profile .sheet .inkmark{position:absolute;top:14%;right:5%;width:18%;rotate:11deg;stroke:#18233a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;z-index:3;transition:rotate .4s var(--ease)}
+.profile .sheet:hover .inkmark{rotate:-2deg}
+.people-note .icon{width:.9em;height:.9em}

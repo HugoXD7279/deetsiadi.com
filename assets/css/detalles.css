@@ -272,3 +272,86 @@
  .home .quick .wrap{grid-template-columns:repeat(3,1fr);gap:0 16px}
  .home .quick a:nth-last-child(-n+3){border:0}
 }
+
+/* La foto de la promoción, con los nombres al dorso. */
+.art{perspective:1500px;--plane:#ffdd91}
+.flight{position:absolute;top:-3%;width:112%;left:-13%;color:var(--mint);overflow:visible}
+.flight g{color:var(--bg)}
+.hero h1 .spark,.art:before{display:none}
+.keepsake{position:absolute;inset:15.5% 4.8% auto;transform:rotate(3.8deg);transform-style:preserve-3d;transition:transform .75s cubic-bezier(.27,.64,.24,1)}
+.keepsake .print,.yearbook{width:100%;backface-visibility:hidden;transform:rotateY(0);rotate:none!important;animation:none;left:auto;top:auto;margin:0;box-shadow:0 12px 28px #0709143d}
+.keepsake .print{position:relative;padding:2%;text-align:center}
+.turn{display:inline-flex;align-items:center;gap:1cqw;font:400 4.25cqw/1.35 Yellowtail;color:#30273b;pointer-events:auto;margin-top:1cqw}
+.turn svg{width:7cqw;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.turn:after{content:'';position:absolute;inset:0}
+.turn:focus-visible:after{outline:4px solid #883431;outline-offset:3px}
+.turn:hover,.yearbook :is(a,button):hover{color:#953d29}
+.yearbook{position:absolute;inset:0;background:#fff2dc;color:#21263e;transform:rotateY(180deg);display:grid;grid-template-rows:1fr auto;padding:5.2% 4% 2%;gap:3%;pointer-events:auto}
+.yearbook :focus-visible{outline-color:#933f32;outline-offset:1px}
+.roll{display:grid;grid-template-columns:repeat(5,1fr);gap:3% 3.5%;align-items:center}
+.roll a{font:400 3.7cqw/1.25 Yellowtail;text-align:center;transition:transform .26s var(--ease);transform:rotate(-3deg)}
+.roll img{width:100%;aspect-ratio:1;object-fit:cover;border:solid .38cqw #fff;box-shadow:0 2px 6px #37282630}
+.roll a:nth-child(even){transform:rotate(4deg)}
+.roll a:is(:hover,:focus-visible){transform:translateY(-3%) rotate(0) scale(1.09)}
+.backline{display:flex;justify-content:space-between;font:700 clamp(12px,2.7cqw,20px) DM;border-top:1px dashed #73584370}
+.backline>*{display:grid;align-items:center;min-height:max(30px,5.5cqw)}
+.art .bow,.art .tape,.art .mascot{transition:translate .55s var(--ease),opacity .3s}
+.turned .keepsake{transform:rotate(-2deg) rotateY(180deg)}
+.turned .bow,.turned .tape{opacity:0}
+.turned .mascot{translate:29% 42%;opacity:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .art:not(.turned):has(.turn:hover) .keepsake{transform:rotate(2deg) rotateY(-7deg) translateZ(8px)}
+ .art:has(.turn:hover) .flight g{translate:2% -2%}
+ .flight g{transition:translate .5s var(--ease)}
+}
+@media(max-width:659px){.hero .art{margin-top:16px}.flight{width:97%;left:0;top:-6%}.turn{font-size:5cqw}.roll a{font-size:4.2cqw}}
+@media(min-width:660px) and (max-width:799px){.hero .flight{width:98%;left:0}}
+@media(min-width:800px) and (max-width:1000px){.home .hero .actions{gap:12px}.home .hero .pill{padding-inline:14px}}
+.upstairs{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.upstairs span{font:400 clamp(18px,1.8vw,25px)/1.2 Yellowtail;transform:rotate(-4deg)}
+.campus-sketch{width:clamp(120px,17vw,248px);fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.bottom:has(.upstairs){padding-block:14px}
+@media(max-width:400px){.upstairs{gap:6px}.campus-sketch{width:94px}.upstairs span{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.upstairs:hover .campus-sketch{transform:translateY(-3px)}.campus-sketch{transition:transform .32s var(--ease)}}
+.people figure:target img{outline:3px solid var(--accent);outline-offset:4px}
+
+/* Un directorio ilustrado, sin tarjetas. */
+.roll .long-name{font-size:3.3cqw;white-space:nowrap}
+.home .who{display:block;padding-block:clamp(44px,6vw,92px)}
+.home .who>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home .who h2{margin:0;font-size:clamp(46px,6.1vw,88px)}
+.home .who h2 em{left:0}
+.home .tasks{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:24px 0;margin-top:clamp(24px,3vw,48px)}
+.home .tasks a{flex-direction:column;align-items:center;text-align:center;border:none;gap:14px;width:calc(100% / 7);padding:0 4px;--spot:var(--team-night)}
+[data-theme=light] .home .tasks a{--spot:var(--team-day)}
+.home .tasks a strong{color:var(--ink);font:700 clamp(16px,1.42vw,21px)/1.14 DM;letter-spacing:-.04em;text-transform:none;text-wrap:balance}
+.home .tasks a small{order:0;color:var(--muted);font:500 clamp(14px,1.05vw,16px)/1.28 DM;letter-spacing:-.02em;text-wrap:balance}
+.home .tasks a:is(:hover,:focus-visible) strong{color:var(--spot)}
+.home .tasks a .right{display:none}
+.home .tasks i{display:grid;place-items:center;position:relative;isolation:isolate;width:min(94%,150px);aspect-ratio:1;flex:none}
+.home .tasks i:before,.home .tasks i:after{content:'';position:absolute;z-index:-1;inset:23% 0 14%;border-radius:51% 49% 56% 44%;transform:rotate(-25deg);border:1.5px solid var(--spot);opacity:.45;transition:transform .4s var(--ease)}
+.home .tasks i:after{inset:9% 12%;border:none;background:var(--spot);opacity:.115;transform:rotate(15deg)}
+.home .tasks a:nth-child(even) i:before{transform:rotate(22deg)}
+.home .tasks img{width:88%;position:relative;filter:drop-shadow(0 5px 3px #10071c26)}
+.home .tasks a:is(:hover,:focus-visible) i:before{transform:rotate(0) scale(1.05)}
+.home .tasks a:is(:hover,:focus-visible) img{transform:translateY(-5px) rotate(-5deg) scale(1.07)}
+@media(max-width:1199px){.home .tasks a{width:25%}.home .tasks i{width:min(85%,128px)}}
+@media(max-width:680px){
+ .home .who>div{align-items:center}
+ .home .who .link{font-size:15px;gap:4px}
+ .home .who h2{font-size:clamp(36px,8.5vw,52px)}
+ .home .tasks{gap:0}
+ .home .tasks a{width:100%;flex-direction:row;text-align:left;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule)}
+ .home .tasks a:last-child{border-bottom:0}
+ .home .tasks i{width:clamp(62px,17vw,80px)}
+ .home .tasks a strong{font-size:19px}
+ .home .tasks a small{font-size:15px}
+ .home .tasks a .right{display:block;color:var(--spot)}
+}
+@media(max-width:405px){.home .who .link{font-size:0;gap:5px}.home .who .link:before{content:'Áreas';font-size:15px}.home .who .link .right{font-size:16px}}
+@media(min-width:1200px) and (min-height:720px){.home .quick .object{width:clamp(42px,3.8vw,60px)}}
+@media(min-width:1200px){
+ .home .tasks a strong{font-size:clamp(16px,1.26vw,18px)}
+ .home .tasks a[data-key="politica"]{width:16.5%}
+ .home .tasks a[data-key="deportes"],.home .tasks a[data-key="academicas"]{width:13%}
+}
