@@ -356,3 +356,25 @@
  .home .tasks a[data-key="politica"]{width:16.5%}
  .home .tasks a[data-key="deportes"],.home .tasks a[data-key="academicas"]{width:13%}
 }
+
+/* En vertical, el titular y la foto se reparten la altura disponible. */
+@media(max-width:659px){
+ .home .top{height:clamp(60px,8.5svh,76px)}
+ .home .hero{padding-block:clamp(16px,3svh,32px) 12px;gap:clamp(16px,2.4svh,28px)}
+ .home .hero-copy{width:100%;margin-inline:auto;text-align:center}
+ .home .hero h1{width:min(96cqw,40svh);height:min(51cqw,21.25svh);font-size:min(34cqw,14.16svh);margin:clamp(14px,2svh,22px) auto clamp(12px,1.8svh,24px)}
+ .home .hero h1 em{font-size:.77em;left:13%;top:32%}
+ .home .hero .lead{font-size:clamp(16px,4.2vw,20px);line-height:1.38;text-wrap:balance}
+ .home .hero .lead br{display:block}
+ .home .hero .actions{justify-content:center;margin-top:clamp(14px,2.4svh,24px);gap:clamp(20px,7vw,36px)}
+ .home .hero .art{width:min(103%,max(280px,44svh));margin:6px auto 0;justify-self:center}
+ .home .hero .flight{top:-3%}
+ .home .quick{margin-top:16px}
+}
+@media(max-width:659px) and (max-height:620px){
+ .home .hero{padding-block:12px;gap:12px}
+ .home .hero .art{width:min(100%,max(260px,43svh));margin-top:0}
+ .home .hero h1{height:19svh;font-size:12.8svh;margin-block:12px 8px}
+ .home .hero .actions{margin-top:12px}
+ .home .hero .pill{min-height:44px;padding-block:10px}
+}
