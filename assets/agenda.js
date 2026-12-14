@@ -103,6 +103,34 @@
    display();
    history.replaceState(history.state,'','?fecha='+picker.value+'#visitas');
  };
+ // Al volver de la inscripción, conserva la posición del selector en la misma pantalla.
+ if(picker){
+   $('#bookVisit').addEventListener('click',e=>{
+     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+     const top=picker.getBoundingClientRect().top;
+     const visit={top,width:innerWidth,height:innerHeight};
+     history.replaceState({...history.state,visit},'');
+   });
+   window.addEventListener('pageshow',e=>{
+     const visit=history.state?.visit;
+     if(!visit)return;
+     const state={...history.state};
+     delete state.visit;
+     history.replaceState(state,'');
+     if(e.persisted||performance.getEntriesByType('navigation')[0]?.type!=='back_forward'
+        ||visit.width!==innerWidth||visit.height!==innerHeight||visit.top<0||visit.top>=innerHeight)return;
+     const guard=new AbortController();
+     for(const type of ['pointerdown','wheel','keydown','touchstart']){
+       window.addEventListener(type,()=>guard.abort(),{passive:true,signal:guard.signal});
+     }
+     requestAnimationFrame(()=>{
+       if(guard.signal.aborted)return;
+       guard.abort();
+       const delta=picker.getBoundingClientRect().top-visit.top;
+       if(picker.offsetHeight&&Math.abs(delta)>1)scrollBy({top:delta,behavior:'instant'});
+     });
+   });
+ }
  refresh();
  window.addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
