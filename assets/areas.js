@@ -26,22 +26,25 @@
  const area = dialog.querySelector('h2').textContent;
  const status = dialog.querySelector('#message');
  const draftLink = dialog.querySelector('#mail');
- const subject = ()=>area+' · '+reason.value;
+ const subject = ()=>area+', '+reason.value;
  const start=dialog.querySelector('#start');
  const drafts=new Map();
  const body=()=>text.value.trim()||'Hola, Dele:\n\n';
  function update() {
    drafts.set(reason.value,text.value);
    start.hidden=text.value.length>0;
-   hint.hidden=!!text.value;
    dialog.querySelector('#incomplete').hidden=!/\[[^\]]+\]/.test(text.value);
-   hint.textContent = reason.selectedOptions[0].dataset.hint;
+   if(hint.textContent!==reason.selectedOptions[0].dataset.hint){
+     hint.textContent=reason.selectedOptions[0].dataset.hint;
+     text.placeholder=hint.textContent;
+   }
    draftLink.href='mailto:'+email+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body());
    status.textContent='';
  }
  function open() {
    update();
    dialog.showModal();
+   dialog.scrollTop=0;
    reason.focus({preventScroll:true});
  }
  trigger.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();open()}});
@@ -57,16 +60,16 @@
    const field=text.value.match(/\[[^\]]+\]/);
    if(field)text.setSelectionRange(field.index,field.index+field[0].length);
    else text.setSelectionRange(text.value.length,text.value.length);
-   text.scrollTop=0;
+   if(!field)text.scrollTop=text.scrollHeight;
  };
  text.oninput=update;
  dialog.querySelector('#copyLetter').onclick=async()=>{
    try {
      await navigator.clipboard.writeText('Para: '+email+'\nAsunto: '+subject()+'\n\n'+body());
-     status.textContent='Borrador copiado. Pégalo en tu aplicación de correo.';
+     status.textContent='Borrador copiado.';
    } catch {
      text.focus();text.select();
-     status.textContent='No se ha podido copiar. Selecciona y copia el mensaje manualmente.';
+     status.textContent='Copia el texto seleccionado.';
    }
  };
  dialog.addEventListener('click',e=>{
