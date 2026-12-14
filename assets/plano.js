@@ -302,6 +302,7 @@ const root=document.documentElement;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const canvas=$('#school'),drawing=$('.drawing'),pin=$('#pin'),toggleMap=$('#togglemap');
 const desc=canvas.getAttribute('aria-label');
+const contact=location.pathname.startsWith('/contacto');
 let progress=-1,forced=null,target=0,raf=0,previous=0;
 function render(value){
  if(Math.abs(progress-value)<.0002)return;
@@ -335,13 +336,14 @@ function follow(){
 }
 function setMap(open){forced=open?1:0;seek(forced)}
 toggleMap.onclick=()=>{
- setMap(target<.5);
+ // A mitad del recorrido automático, actuar según la etiqueta visible.
+ setMap(forced===null?pin.hidden:forced===0);
  const r=drawing.getBoundingClientRect();
  if(r.bottom>innerHeight-8||r.top<0)drawing.scrollIntoView({block:'center'});
 };
 all('.locate').forEach(a=>a.addEventListener('click',()=>setMap(true)));
 let scrolling=false;
-window.addEventListener('scroll',()=>{
+if(!contact)window.addEventListener('scroll',()=>{
  if(!scrolling)requestAnimationFrame(()=>{
   scrolling=false;follow();
   const r=canvas.getBoundingClientRect();
@@ -349,9 +351,18 @@ window.addEventListener('scroll',()=>{
  });
  scrolling=true;
 },{passive:true});
-window.addEventListener('resize',follow);
+// El grosor de las líneas depende del tamaño de la vista, incluso con plano fijo.
+let narrow=canvas.clientWidth<440;
+window.addEventListener('resize',()=>{
+ const next=canvas.clientWidth<440;
+ if(next!==narrow){
+   narrow=next;
+   escuela(canvas,0,0,progress);
+ }
+ follow();
+});
 motion.addEventListener('change',()=>{if(!motion.matches)follow();else seek(target)});
-if(location.pathname.startsWith('/contacto')||location.hash==='#ubicacion'){forced=1;target=1;render(1)}else{render(0);follow()}
+if(contact||location.hash==='#ubicacion'){forced=1;target=1;render(1)}else{render(0);follow()}
 window.addEventListener('hashchange',()=>{if(location.hash==='#ubicacion')setMap(true)});
 const save=$('#saveMap');
 if(save && HTMLCanvasElement.prototype.toBlob && window.Path2D){
