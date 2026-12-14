@@ -488,3 +488,4 @@
  .degree-guide .actions .link .icon{display:none}
  .degree-guide .actions .pill{padding-inline:10px}
 }
+.study-list .master-links{margin-block:0;padding-block:16px;justify-content:center;gap:8px 24px;flex-wrap:wrap}
