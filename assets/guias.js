@@ -1,13 +1,4 @@
 (() => {
-  const theme = document.querySelector('#theme');
-  const root = document.documentElement;
-  const refresh = () => theme.textContent = root.dataset.theme === 'light' ? 'Modo oscuro' : 'Modo claro';
-  refresh();
-  theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    refresh();
-    try { localStorage.setItem('deetsiadi-a1', root.dataset.theme); } catch {}
-  });
   const result = document.querySelector('output');
   if (!result) return;
   const boxes = Array.from(document.querySelectorAll('tbody input'));
