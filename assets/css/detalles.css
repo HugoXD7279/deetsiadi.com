@@ -187,6 +187,11 @@
 #results a{display:flex;align-items:center;gap:var(--space);padding:6px var(--gutter);min-height:46px;font:500 1.0625rem/1.25 DM,sans-serif;letter-spacing:-.02em;border-radius:10px}
 #hits:empty,#hits.count{padding:0 0 6px}
 #hits.count span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+/* Con varias coincidencias, Intro abre la primera. */
+@media(hover:hover) and (pointer:fine){
+ #query:focus~#hits.count+#results:not(:has(a:hover)) a:first-child:not(:only-child){background:var(--band)}
+ #query:focus~#hits.count+#results:not(:has(a:hover)) a:first-child:not(:only-child) use{visibility:visible}
+}
 @media(hover:hover){
  #results a:not(:hover,:focus-visible) use[href="#i-right"]{visibility:hidden}
 }
