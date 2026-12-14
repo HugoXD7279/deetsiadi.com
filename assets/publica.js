@@ -185,6 +185,18 @@ function resultTitle(title,terms){
  }
  return caption;
 }
+// Solo abrir una consulta cuando la intención está clara.
+function lockerInquiry(q){
+ const base='/areas/infraestructuras/?consulta=';
+ if(/\bbatas?\b/.test(q)){
+   if(/\b(donar|dono|donacion|entregar)\b/.test(q))return {url:base+'4',name:'Donar una bata',art:'taquilla'};
+   if(/\b(pedir|solicitar|necesito|busco|conseguir)\b/.test(q))return {url:base+'5',name:'Pedir una bata',art:'taquilla'};
+ }
+ if(/\b(taquillas?|llaves?|cerradura|candado)\b/.test(q)&&!/\baulas?\b/.test(q)
+   &&/\b(incidencias?|atasc[a-z]*|averia[a-z]*|rot[ao]s?|perdi[a-z]*|perder|problemas?|falla|no (se )?(abre|cierra|funciona|va)|no puedo (abrir|cerrar))\b/.test(q)){
+   return {url:base+'2',name:'Incidencia en una taquilla',art:'taquilla'};
+ }
+}
 function filter(){
  clearQuery.hidden=!query.value;
  const q=clean(query.value);
@@ -194,7 +206,7 @@ function filter(){
  if(locationQuery&&words.length===1&&['dele','delegacion','deetsiadi'].includes(words[0]))words.push('ubicacion');
  const initial=!words.length||words.every(word=>word.length<2);
  const code=words.filter(t=>t!=='grado'&&t!=='master');
- const exact=code.length===1&&catalog.find(row=>row.badge?.endsWith('/'+code[0]+'.webp')
+ const exact=lockerInquiry(q)||code.length===1&&catalog.find(row=>row.badge?.endsWith('/'+code[0]+'.webp')
    &&words.every(word=>row.tokens.includes(word)));
  const found=initial?shortcuts:exact?[exact]:catalog.map(r=>({...r,rank:score(r,words)})).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank);
  results.dataset.empty=String(!found.length||initial);
@@ -210,7 +222,8 @@ function filter(){
    const {name,url}=row;
    const link=document.createElement('a');
    const showMap=url==='/contacto/'&&locationQuery&&found.length&&!initial;
-   const title=!found.length?'Pregúntanos':showMap?'Cómo llegar a la Dele':name;
+   const coats=url==='/actividades-2/taquillas/'&&words.some(t=>t==='bata'||t==='batas');
+   const title=!found.length?'Pregúntanos':showMap?'Cómo llegar a la Dele':coats?'Taquillas y batas':name;
    const caption=resultTitle(title,initial||found.length<2?[]:words);
    if(initial&&row.art==='curriculum'){
      const prefix=document.createElement('span');
