@@ -81,18 +81,22 @@ const directory=[
 const modal=$('#searchBox'),query=$('#query'),results=$('#results');
 modal.querySelector('button').textContent='Cerrar';
 modal.prepend($('#find svg').cloneNode(true));
-const clearQuery=document.createElement('button');
-clearQuery.id='clearQuery';
-clearQuery.type='button';
-clearQuery.hidden=true;
-clearQuery.setAttribute('aria-label','Borrar búsqueda');
-query.after(clearQuery);
-clearQuery.addEventListener('mousedown',e=>e.preventDefault());
-clearQuery.onclick=()=>{
- query.value='';
- query.focus({preventScroll:true});
- filter();
-};
+function addClearButton(input,id,refresh){
+ const button=document.createElement('button');
+ button.id=id;
+ button.type='button';
+ button.hidden=true;
+ button.setAttribute('aria-label','Borrar búsqueda');
+ input.after(button);
+ button.addEventListener('mousedown',e=>e.preventDefault());
+ button.onclick=()=>{
+  input.value='';
+  input.focus({preventScroll:true});
+  refresh();
+ };
+ return button;
+}
+const clearQuery=addClearButton(query,'clearQuery',filter);
 const clean=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const stop=new Set('a al algo con cual cuando como de del el en es esta estan ha hay he la las lo los me mi mis no o para por puedo que quiero se son tengo un una y donde necesito hacer ir ver'.split(' '));
 function tokenize(q){return clean(q).split(/[^a-z0-9]+/).filter(w=>w&&!stop.has(w))}
@@ -237,7 +241,8 @@ if(courseFilter){
    return {row,code:clean(row.querySelector('small span').textContent),tokens:tokenize(row.textContent).concat(item?.tokens||[])};
  });
  const updateCourses=()=>{
-  const words=tokenize(courseFilter.value).slice(0,12);
+  clearCourse.hidden=!courseFilter.value;
+  const words=tokenize(courseFilter.value).filter(t=>t!=='upv'&&t!=='etsiadi').slice(0,12);
   const exact=entries.find(entry=>words.includes(entry.code));
   let matches=exact?[exact]:entries.filter(({tokens})=>words.every(word=>tokens.some(t=>t.includes(word))));
   if(!matches.length){
@@ -248,9 +253,10 @@ if(courseFilter){
   $('#showAll').hidden=!!size;
   bar.querySelector('[role=status]').textContent=!words.length?'':size?size+' de '+rows.length:'Sin resultados';
  };
+ const clearCourse=addClearButton(courseFilter,'clearCourse',updateCourses);
  bar.hidden=false;
  courseFilter.oninput=updateCourses;
- $('#showAll').onclick=()=>{courseFilter.value='';updateCourses();courseFilter.focus()};
+ $('#showAll').onclick=clearCourse.onclick;
  window.addEventListener('pageshow',updateCourses);
  updateCourses();
 }
