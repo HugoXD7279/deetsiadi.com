@@ -12,9 +12,9 @@
 .focus-link{display:inline-flex;align-items:center;gap:12px;padding:18px 4px 8px;line-height:1.16;font-size:clamp(17px,1.6vw,23px)}
 .focus-link:hover .right{transform:translateX(5px)}
 @media(min-width:861px){
- .kinds .chosen{color:var(--inkArea)}
+ .kinds .chosen{color:var(--team-night)}
  .kinds .chosen .right{transform:translateX(-4px) rotate(-35deg)}
- [data-theme=light] .kinds .chosen{color:var(--pink)}
+ [data-theme=light] .kinds .chosen{color:var(--team-day)}
  .kinds .chosen:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor;transform-origin:left}
 }
 .join .wrap,.siblings,.siblings a{display:flex;align-items:center;gap:12px 28px}
@@ -22,8 +22,8 @@
 .inside .join h2{flex:1;font-size:clamp(30px,3vw,46px)}
 /* Láminas de las camisetas */
 .stack{width:min(94%,440px);aspect-ratio:1/1;position:relative;isolation:isolate;margin:32px auto;container-type:inline-size}
-.stack:before,.stack:after{content:'';position:absolute;inset:1% 0;background:#92b8ec;transform:rotate(-7deg);box-shadow:0 10px 30px #04132721}
-.stack:after{background:#ffbed0;transform:rotate(-2.5deg)}
+.stack:before,.stack:after{content:'';position:absolute;inset:1% 0;background:var(--detail);transform:rotate(-7deg);box-shadow:0 10px 30px #04132721}
+.stack:after{background:#ffedd5;transform:rotate(-2.5deg)}
 .sheet{position:absolute;z-index:1;inset:0;rotate:4deg;background-color:var(--sheet);color:#152544;box-shadow:0 9px 16px #04132723;isolation:isolate}
 .sheet:after{content:'';position:absolute;inset:0;background-image:radial-gradient(#17274b32 .7px, transparent .9px);background-size:4px 4px;opacity:.5;pointer-events:none;z-index:-1}
 .sheet:before{content:'';width:30%;height:8.5%;position:absolute;left:35%;top:-4%;rotate:-10deg;z-index:4;background:#ffe19ae6;clip-path:polygon(0 0,100% 0,99% 8%,100% 18%,99% 28%,100% 38%,99% 56%,100% 75%,99% 88%,100% 100%,0 100%,1% 80%,0 75%,1% 52%,0 40%,1% 23%)}
@@ -40,16 +40,16 @@
 .feature .stack{max-width:380px}
 .inside .feature h1{font-size:clamp(62px,7vw,106px);letter-spacing:-.012em}
 .inside .profile-infraestructuras h1{font-size:clamp(52px,6.15vw,96px)}
-.feature p.eyebrow{color:var(--inkArea);margin-top:0;font-size:16px}
+.feature p.eyebrow{color:var(--accent);margin-top:0;font-size:16px}
 .feature h1+p{font-size:clamp(18px,1.55vw,24px);max-width:48ch!important}
-.profile .pill{background:var(--inkArea);color:#122443}
+.profile .pill{background:var(--accent);color:#122443}
 .profile .pill:hover{background:var(--ink);color:var(--bg)}
-[data-theme=light] .feature p.eyebrow{color:var(--blue)}
+[data-theme=light] .feature p.eyebrow{color:var(--detail)}
 [data-theme=light] .profile .pill{color:var(--bg);background:var(--ink)}
-[data-theme=light] .profile .pill:hover{background:var(--pink)}
+[data-theme=light] .profile .pill:hover{background:var(--accent)}
 .siblings{padding-block:32px;justify-content:space-between}
 .siblings a{gap:10px;min-height:44px}
-.siblings a:first-child .icon{rotate:180deg}.siblings a:nth-child(2){color:var(--pink);padding-inline:10px}
+.siblings a:first-child .icon{rotate:180deg}.siblings a:nth-child(2){color:var(--accent);padding-inline:10px}
 #letter{padding:clamp(18px,3vw,32px);max-height:90dvh;margin:5dvh auto auto;overscroll-behavior:contain}
 #letter h2{font-size:clamp(24px,4.6vw,34px);letter-spacing:-.038em}
 #letter p{font-size:15px;margin-top:8px;line-height:1.4}

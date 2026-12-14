@@ -8,7 +8,7 @@ function updateTheme(){
  const label=light?'Cambiar al modo oscuro':'Cambiar al modo claro';
  theme.setAttribute('aria-label',label);
  theme.title=label;
- $('meta[name=theme-color]').content=light?'#c1e2fb':'#101d34';
+ $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 theme.onclick=()=>{
  root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
