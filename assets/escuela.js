@@ -5,11 +5,12 @@
 const clamp=t=>Math.max(0,Math.min(1,t));
 function ease(t) { t=clamp(t); return t*t*(3-2*t); }
 function escuela(canvas, giro, altura, avance) {
-  const abrir=ease(avance/.51), cerca=ease((avance-.39)/.56);
-  const foco=ease((avance-.31)/.24), escala=1+cerca*3.6;
+  const abrir=ease(avance/.51), cenital=ease((avance-.32)/.56);
+  const foco=ease((avance-.5)/.26), rotulos=ease((avance-.68)/.2);
   giro*=1-abrir;
-  altura=altura*(1-abrir)+cerca*.56;
+  altura*=1-abrir;
   const c=canvas.getContext('2d');
+  const trazo=1+cenital*(canvas.clientWidth<440?1.7:.85);
   c.setTransform(canvas.width/970,0,0,canvas.height/700,0,0);
   c.globalAlpha=1;
   c.clearRect(0,0,970,700);
@@ -18,26 +19,24 @@ function escuela(canvas, giro, altura, avance) {
   // El eje x=0 une el centro del acceso, el patio y la pasarela.
   const frente=-13, fondoHall=94, inicioAlas=frente+fondoHall;
   const largoAlas=590-inicioAlas;
-  // Giro alrededor del eje vertical del patio, antes de proyectar cada vértice.
+  // La proyección pasa de axonométrica a ortogonal. El hall queda abajo
+  // y Trinquet arriba. Reservamos el margen derecho para la leyenda.
   function punto([x,y,z]) {
     const X=x*cos-(y-295)*sen, Y=x*sen+(y-295)*cos;
-    return [491.5+X*1.035+Y*.50,417.25+(X*.27-Y*.45)*(1+altura)-z];
+    const u=491.5+X*1.035+Y*.50, v=417.25+(X*.27-Y*.45)*(1+altura)-z;
+    return [u+(340+x-u)*cenital, v+(635.5-y-v)*cenital];
   }
-  // Centro del despacho V.7B.0.021. La cámara se aproxima sobre la planta real.
-  const [u0,v0]=punto([124.5,358.5,47]);
-  c.translate(485,350+cerca*90);
-  c.scale(escala,escala);
-  c.translate(-485-(u0-485)*cerca,-350-(v0-350)*cerca);
   function linea(vertices, relleno, grosor=0.9, color=tinta) {
     c.beginPath();
     for(const v of vertices) c.lineTo(...punto(v));
     if(relleno) { c.closePath(); c.fillStyle=relleno; c.fill(); }
-    c.lineWidth=grosor/Math.sqrt(escala); c.strokeStyle=color; c.stroke();
+    c.lineWidth=grosor*trazo; c.strokeStyle=color; c.stroke();
   }
   function plano(x,y,z,a,b,color,grosor) {
     linea([[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z]],color,grosor);
   }
   function pared(x,y,z,a,b,h,color,grosor) {
+    if(cenital===1) return;
     linea([[x,y,z],[x+a,y+b,z],[x+a,y+b,z+h],[x,y,z+h]],color,grosor);
   }
   function cuerpo(x,y,z,a,b,h) {
@@ -141,18 +140,21 @@ function escuela(canvas, giro, altura, avance) {
   // P0, primera página del plano oficial de la escuela. Vista desde el hall.
   // El patio queda entre las alas. La pasarela cruza antes del despacho.
   function plantaCero() {
-    const z=35, alto=11*abrir;
+    const z=35, alto=11*abrir*(1-cenital);
     function sala(x,y,a,b,color) {
       plano(x,y,z,a,b,color,1.1);
       if (!alto) return;
+      c.save();
+      c.globalAlpha*=1-cenital;
       pared(x,y+b,z,a,0,alto,'#b1d1e6',.72);
       pared(x,y,z,0,b,alto,'#8eb7d5',.72);
       linea([[x,y,z+alto],[x,y+b,z+alto],[x+a,y+b,z+alto]],null,2.4,'#f8fcff');
+      c.restore();
     }
     for (const x of [-258,104]) {
       pared(x,81,0,154,0,z,luz);
       pared(x+154,81,0,0,509,z,sombra);
-      for(let j=0;j<17;j++) {
+      for(let j=0;cenital<1 && j<17;j++) {
         const y=83+29.85*j;
         pared(x+154,y,2,0,25.9,30,'#709ec0');
         for(const h of [10,18,26]) linea([[x+154,y,h],[x+154,y+26,h]],null,.65,'#d7eaf6');
@@ -193,7 +195,7 @@ function escuela(canvas, giro, altura, avance) {
     for(const x of [-221,-190,-159]) pared(x,frente,22,3,0,13,'#386680');
     for(const y of [30,39,48]) pared(271,y,13,0,7,10,'#749dbb');
     pared(-104,18,0,208,0,z,'#39698d');
-    for(let i=0;i<7;i++) {
+    for(let i=0;cenital<1 && i<7;i++) {
       const x=-104+29.714*i;
       pared(x,18,0,2.4,0,z,'#b8d7e9');
       linea([[x+16,18,0],[x+16,18,28]],null,.85,luz);
@@ -207,13 +209,30 @@ function escuela(canvas, giro, altura, avance) {
       sala(168,frente,103,63,'#c7e4f6');
       sala(-271,frente,87,72,'#c7e4f6');
       sala(-184,frente,78,33,'#c7e4f6');
-      c.save();
-      c.globalAlpha=abrir;
-      c.font='bold 22px Nunito, sans-serif';
-      c.textAlign='center';
-      c.fillStyle=tinta;
-      for(const [text,x,y] of [['7B',209,217],['7E',-209,189],['Hall',0,50]]) c.fillText(text,...punto([x,y,z+1]));
-      c.restore();
+      if(rotulos>0) {
+        c.save();
+        c.globalAlpha=rotulos;
+        c.fillStyle=tinta;
+        c.font='44px "Bebas Neue", sans-serif';
+        c.textAlign='center';
+        c.textBaseline='middle';
+        for(const [text,x] of [['7B',211],['7E',-211]]) c.fillText(text,...punto([x,239,z]),78);
+        for(const [text,y,dir] of [['Trinquet',448,-1],['Hall',204,1]]) {
+          const [u,v]=punto([0,y,z]);
+          c.fillText(text,u,v,168);
+          c.beginPath();
+          c.moveTo(u,v+dir*31);
+          c.lineTo(u,v+dir*82);
+          c.moveTo(u-16,v+dir*65);
+          c.lineTo(u,v+dir*82);
+          c.lineTo(u+16,v+dir*65);
+          c.strokeStyle=tinta;
+          c.lineWidth=6;
+          c.lineCap='round';
+          c.stroke();
+        }
+        c.restore();
+      }
     }
     if(foco>0){
       c.save();
@@ -224,9 +243,20 @@ function escuela(canvas, giro, altura, avance) {
       plano(104,345,roof,41,27,'#ff485a',1.6);
       linea([[104,345,roof],[145,345,roof],[145,372,roof],[104,372,roof],[104,345,roof]],null,1.8,'#a30e32');
       const [px,py]=punto([124.5,358.5,roof]);
+      // V.7B.0.021. La línea une el despacho con el enlace al plano oficial.
+      if(rotulos>0) {
+        c.save();
+        c.globalAlpha=rotulos;
+        c.beginPath();
+        c.moveTo(px+21,py);
+        c.lineTo(622,py);
+        c.strokeStyle='#ad0b30';
+        c.lineWidth=4;
+        c.stroke();
+        c.restore();
+      }
       c.translate(px,py);
-      const k=(1.7+cerca*.5)/escala;
-      c.scale(k,k);
+      c.scale(1.38,1.38);
       c.fillStyle='#be1034';
       c.strokeStyle='white';c.lineWidth=3;
       c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-3,-8,-21,-19,-21,-33);
@@ -239,11 +269,12 @@ function escuela(canvas, giro, altura, avance) {
 
 
   c.lineJoin='round';
-  c.globalAlpha=.48;
+  c.globalAlpha=.48*(1-cenital);
   for(const x of [-258,-104,104,258]) linea([[x,-90,0],[x,678,0]],null,.8);
   for(const y of [0,266,590]) linea([[-332,y,0],[337,y,0]],null,.8);
-  c.globalAlpha=1;
+  c.globalAlpha=1-cenital;
   plano(-308,-55,0,615,681,'#d9edf9',.65);
+  c.globalAlpha=1;
   plano(-258,0,0,516,590,'#c6e7f5');
   plano(-92,94,0,184,210,'#acd5d9');
   plantaCero();
@@ -272,6 +303,8 @@ const section=tour.firstElementChild;
 const motion=matchMedia('(prefers-reduced-motion: no-preference)');
 const button=tour.querySelector('.localizar');
 const label=tour.querySelector('.ubicacion');
+const vistaInicial=canvas.getAttribute('aria-label');
+const vistaPlanta='Planta 0 de la ETSIADI, con el Trinquet arriba y el Hall abajo. Desde el Hall, sigue el pasillo de la derecha del ala 7B. La delegación está a la izquierda justo después de la pasarela.';
 let x=0,y=0,tx=0,ty=0,raf=0,start=0,distance=1,manual=true;
 let progress=-1;
 
@@ -303,7 +336,8 @@ function draw(){
   progress=p;
   escuela(canvas,x*.135,y*.12,p);
   const open=p>.84;
-  label.style.opacity=ease((p-.76)/.19);
+  label.style.opacity=ease((p-.72)/.16);
+  if(open!==tour.classList.contains('abierta')) canvas.setAttribute('aria-label',open?vistaPlanta:vistaInicial);
   label.inert=!open;
   tour.classList.toggle('abierta',open);
   const title=open?'Ver edificio completo':'Ver la delegación';
@@ -325,5 +359,6 @@ window.addEventListener('scroll',request,{passive:true});
 window.addEventListener('resize',resize);
 window.addEventListener('load',resize);
 new ResizeObserver(resize).observe(section);
+document.fonts.ready.then(resize);
 resize();
 })();
